@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà Xanh Studio – Dựng video quảng bá căn hộ ngay trên trình duyệt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f9d5c;--g2:#c8f560;--d:#0b3d2e;--bg:#f3faf5;--card:#fff;--mut:#5b7268;--line:#d8eadf;--warn:#b45309;--err:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#16302a;font-size:14px}
+header{background:linear-gradient(120deg,#0b3d2e,#1f9d5c 60%,#7ed957);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1}
+header p{margin:0;opacity:.9;font-size:13px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;padding:16px;max-width:1500px;margin:auto}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}.side{position:static!important}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--d);font-family:inherit;font-size:13px}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel.on{display:block}
+h2{font-family:"Baloo 2",sans-serif;margin:0 0 6px;font-size:21px;color:var(--d)}
+h3{margin:16px 0 6px;font-size:15px;color:var(--d)}
+.hint{color:var(--mut);font-size:12.5px;margin:4px 0 10px;line-height:1.5}
+.warn{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.5;margin:8px 0}
+.ok{background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;border-radius:10px;padding:8px 12px;font-size:12.5px;margin:8px 0}
+label{font-weight:600;font-size:12.5px;color:var(--d);display:block;margin:8px 0 3px}
+input[type=text],input[type=url],input[type=password],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:13.5px;background:#fbfffc}
+textarea{resize:vertical;min-height:60px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:#e6f5ec;color:var(--d)}
+.btn.warm{background:#f59e0b}
+.btn.red{background:#dc2626}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.drop{border:2px dashed #9fd8b5;border-radius:14px;padding:22px;text-align:center;background:#f6fff9;cursor:pointer;color:var(--d)}
+.drop.over{background:#dcfce7}
+.media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.mi{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.mi .th{height:90px;background:#e7f3ec center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.mi .th video,.mi .th img{width:100%;height:100%;object-fit:cover}
+.mi .meta{padding:5px 7px;font-size:11px;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.mi .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi .bad{position:absolute;inset:0;background:rgba(185,28,28,.82);color:#fff;font-size:11px;padding:8px;display:flex;align-items:center;text-align:center}
+.mi .tools{display:flex;gap:2px}
+.mi .tools button{border:0;background:#eef7f1;border-radius:6px;cursor:pointer;font-size:11px;padding:2px 5px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
+.cc{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfffc;cursor:pointer;position:relative}
+.cc:hover{border-color:var(--g)}
+.cc.on{border:2px solid var(--g);background:#ecfdf3}
+.cc b{display:block;font-size:13.5px}
+.cc small{color:var(--mut);font-size:11.5px;line-height:1.4;display:block;margin-top:3px}
+.cc .used{position:absolute;top:6px;right:8px;font-size:10px;background:#fde68a;color:#78350f;border-radius:999px;padding:1px 7px}
+.scene{border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;background:#fcfffd;display:grid;grid-template-columns:96px 1fr;gap:10px}
+.scene .sth{width:96px;height:96px;border-radius:10px;background:#e7f3ec center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);overflow:hidden}
+.scene .sth video{width:100%;height:100%;object-fit:cover}
+.scene .hd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--d)}
+.scene .hd .k{background:var(--g);color:#fff;border-radius:999px;padding:1px 9px;font-size:11px}
+.scene .hd .dur{color:var(--mut);font-weight:600}
+.scene .hd .vb{background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 8px;font-size:11px}
+.scene textarea{min-height:52px;font-size:13px}
+.scene input,.scene select{font-size:12.5px;padding:6px 8px}
+.scene .mini{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;margin-top:6px}
+@media(max-width:640px){.scene{grid-template-columns:1fr}.scene .mini{grid-template-columns:1fr 1fr}}
+.side{position:sticky;top:12px;align-self:start}
+.pv{background:#0b1f18;border-radius:18px;padding:12px;color:#d7f5e3}
+.cvwrap{display:flex;justify-content:center;align-items:center;background:#06130e;border-radius:12px;overflow:hidden;height:min(62vh,640px)}
+canvas#cv{max-width:100%;max-height:100%;display:block;background:#123}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:10px}
+.ctrl input[type=range]{flex:1}
+.time{font-variant-numeric:tabular-nums;font-size:12px;min-width:88px;text-align:right}
+.status{font-size:12px;margin-top:8px;min-height:18px;color:#bff0d2}
+.dl{margin-top:8px}
+.dl a{color:#c8f560;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{background:#ecfdf3;color:var(--d)}
+td a{color:#0f766e;font-weight:700;word-break:break-all}
+.tag{display:inline-block;background:#e6f5ec;border-radius:999px;padding:1px 8px;font-size:11px;margin:1px}
+.star{color:#b45309;font-weight:800}
+.range-row{display:flex;gap:8px;align-items:center}
+.range-row input{flex:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#ecfdf3;color:var(--d);font-size:11.5px;margin:2px}
+.hist{font-size:12px;color:var(--mut);max-height:120px;overflow:auto;background:#f8fbf9;border-radius:8px;padding:6px 10px}
+.webimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin-top:8px}
+.webimgs label{margin:0;position:relative;font-weight:400}
+.webimgs img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block;background:#e7f3ec}
+.webimgs input{position:absolute;top:4px;left:4px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.sw.on{border-color:#111}
+kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:34px">🌿</div>
+  <div>
+    <h1>Nhà Xanh Studio</h1>
+    <p>Dựng video quảng bá căn hộ vui tươi, xanh mát, ngay trên trình duyệt. Không cần cài đặt, ảnh và video của bạn không rời khỏi máy.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="p1">① Tư liệu</button>
+    <button class="tab" data-t="p2">② Thông tin dự án</button>
+    <button class="tab" data-t="p3">③ Ý tưởng &amp; kịch bản</button>
+    <button class="tab" data-t="p4">④ Giọng đọc</button>
+    <button class="tab" data-t="p5">⑤ Phong cách &amp; xuất video</button>
+    <button class="tab" data-t="p6">📚 Repo GitHub</button>
+  </div>
+
+  <!-- ① MEDIA -->
+  <section class="panel on" id="p1">
+    <h2>① Tư liệu hình ảnh và video</h2>
+    <p class="hint">Kéo thả ảnh hoặc video tự quay (JPG, PNG, WEBP, MP4, MOV, WEBM). Mỗi tư liệu sẽ thành một cảnh. Dùng nút ◀ ▶ để đổi thứ tự.</p>
+    <div class="drop" id="drop">📷🎬 <b>Kéo thả file vào đây</b> hoặc bấm để chọn<br><small>Nên quay video ngang hoặc dọc ổn định, mỗi đoạn 5–15 giây</small></div>
+    <input type="file" id="fileIn" multiple accept="image/*,video/*" hidden>
+    <h3>Thêm bằng đường link có sẵn</h3>
+    <p class="hint">Mỗi dòng một link trực tiếp tới file ảnh hoặc video (kết thúc bằng .jpg, .png, .mp4…). Link YouTube, TikTok, Facebook và Google Drive không đọc trực tiếp được: hãy tải file về rồi kéo thả vào.</p>
+    <textarea id="urlIn" placeholder="https://.../phong-khach.jpg&#10;https://.../flycam.mp4"></textarea>
+    <div class="row"><button class="btn sec" id="addUrls">➕ Thêm link</button><span class="hint" style="margin:0">Nếu link bị chặn (lỗi CORS), điền "CORS proxy" ở tab ② để thử lại.</span></div>
+    <div class="media-list" id="mediaList"></div>
+  </section>
+
+  <!-- ② INFO -->
+  <section class="panel" id="p2">
+    <h2>② Thông tin dự án</h2>
+    <h3>Lấy nội dung từ website</h3>
+    <div class="grid2">
+      <div><label>Link trang dự án</label><input type="url" id="webUrl" placeholder="https://du-an-cua-ban.vn"></div>
+      <div><label>CORS proxy (tùy chọn)</label><input type="text" id="proxy" placeholder="vd: https://corsproxy.io/?url="></div>
+    </div>
+    <div class="row"><button class="btn sec" id="fetchWeb">🌐 Đọc website</button><span class="hint" style="margin:0">Trình duyệt thường chặn đọc trang của website khác. Nếu không đọc được, hãy copy nội dung trang rồi dán vào ô bên dưới.</span></div>
+    <div class="webimgs" id="webImgs"></div>
+    <div class="row" id="webImgRow" style="display:none"><button class="btn sec sm" id="addWebImgs">➕ Thêm ảnh đã chọn vào tư liệu</button></div>
+    <label>Hoặc dán nội dung giới thiệu dự án (brochure, bài đăng, mô tả…)</label>
+    <textarea id="webText" style="min-height:110px" placeholder="Dán văn bản mô tả dự án vào đây, rồi bấm 'Tự trích thông tin'"></textarea>
+    <div class="row"><button class="btn sec" id="parseText">✨ Tự trích thông tin</button></div>
+
+    <h3>Thông tin dùng trong kịch bản</h3>
+    <div class="grid2">
+      <div><label>Tên dự án / căn hộ</label><input type="text" id="f_ten" placeholder="vd: The Green Garden"></div>
+      <div><label>Vị trí</label><input type="text" id="f_vitri" placeholder="vd: mặt tiền đường Nguyễn Văn Linh, Quận 7"></div>
+      <div><label>Diện tích</label><input type="text" id="f_dt" placeholder="vd: 55–85m²"></div>
+      <div><label>Số phòng ngủ</label><input type="text" id="f_pn" placeholder="vd: 2–3 phòng ngủ"></div>
+      <div><label>Giá (để trống nếu không muốn nói giá)</label><input type="text" id="f_gia" placeholder="vd: 2,5 tỷ"></div>
+      <div><label>Hotline</label><input type="text" id="f_hotline" placeholder="vd: 0909 123 456"></div>
+      <div><label>Chủ đầu tư</label><input type="text" id="f_cdt"></div>
+      <div><label>Tên MC dẫn chuyện</label><input type="text" id="f_mc" value="Mây"></div>
+    </div>
+    <label>Tiện ích xanh nổi bật (cách nhau bằng dấu phẩy)</label>
+    <input type="text" id="f_ti" placeholder="vd: công viên nội khu, hồ bơi tràn bờ, đường dạo bộ ven sông, vườn BBQ">
+    <label>Slogan (tùy chọn)</label>
+    <input type="text" id="f_slogan" placeholder="vd: Sống xanh giữa lòng thành phố">
+  </section>
+
+  <!-- ③ SCRIPT -->
+  <section class="panel" id="p3">
+    <h2>③ Ý tưởng và kịch bản</h2>
+    <p class="hint">Có 13 ý tưởng, mỗi ý tưởng có lối dẫn chuyện, khung hình, hiệu ứng và màu sắc riêng. Công cụ ghi nhớ những ý tưởng, câu thoại và bản nhạc đã dùng trên máy này, nên mỗi lần bấm <b>🎲 Ý tưởng mới</b> sẽ ra một video khác.</p>
+    <div class="row">
+      <button class="btn warm" id="genNew">🎲 Ý tưởng mới (không trùng)</button>
+      <button class="btn sec" id="genSame">🔄 Viết lại câu thoại cùng ý tưởng</button>
+      <button class="btn sec" id="clearMem" title="Xóa bộ nhớ chống trùng">🧹 Xóa lịch sử</button>
+    </div>
+    <div class="concepts" id="concepts"></div>
+    <details><summary style="cursor:pointer;font-weight:700;color:var(--d)">🤖 Muốn kịch bản do AI viết? (ChatGPT, Claude, Gemini…)</summary>
+      <p class="hint">Bấm tạo prompt, dán vào AI bạn hay dùng, rồi dán kết quả trở lại ô bên dưới. Prompt đã gồm thông tin dự án, danh sách tư liệu, giọng văn MC nữ miền Nam và các ý tưởng đã dùng để AI tránh lặp lại.</p>
+      <div class="row"><button class="btn sec sm" id="mkPrompt">📋 Tạo và copy prompt</button></div>
+      <textarea id="promptOut" style="min-height:90px" readonly></textarea>
+      <label>Dán kịch bản AI trả về (mỗi cảnh một dòng: <code>Cảnh N | Chữ trên màn hình | Lời thoại</code>)</label>
+      <textarea id="aiIn" style="min-height:90px"></textarea>
+      <div class="row"><button class="btn sec sm" id="useAi">✅ Dùng kịch bản này</button></div>
+    </details>
+    <h3>Các cảnh <span id="sceneCount" class="pill"></span></h3>
+    <p class="hint">Bạn có thể sửa chữ trên màn hình và lời thoại của từng cảnh. Với mỗi cảnh: 🔊 nghe thử bằng giọng trình duyệt, 🎙 tự thu âm, 📁 tải file giọng đọc lên, 🤖 tạo giọng bằng FPT.AI hoặc máy chủ TTS của bạn (cài ở tab ④).</p>
+    <div id="sceneList"><div class="hint">Chưa có kịch bản. Bấm <b>🎲 Ý tưởng mới</b> nhé.</div></div>
+  </section>
+
+  <!-- ④ VOICE -->
+  <section class="panel" id="p4">
+    <h2>④ Giọng đọc nữ miền Nam</h2>
+    <div class="warn"><b>Lưu ý quan trọng:</b> giọng đọc có sẵn của trình duyệt (Web Speech) chỉ dùng để <b>nghe thử</b>. Trình duyệt không cho thu giọng này vào file video. Để video xuất ra có giọng đọc, hãy dùng một trong ba cách sau: <b>(1)</b> tạo giọng bằng FPT.AI (giọng nữ miền Nam <i>Lan Nhi</i> hoặc <i>Linh San</i>), <b>(2)</b> tự thu âm hoặc nhờ MC đọc qua micro, <b>(3)</b> tải lên file giọng đọc làm từ công cụ khác.</div>
+    <label>Cách tạo giọng mặc định cho nút 🤖</label>
+    <select id="vProv">
+      <option value="fpt">FPT.AI Text-to-Speech v5 (có giọng nữ miền Nam)</option>
+      <option value="custom">Máy chủ TTS riêng (VieNeu-TTS, viXTTS, F5-TTS…)</option>
+    </select>
+    <div id="vFpt">
+      <h3>FPT.AI</h3>
+      <p class="hint">Lấy API key miễn phí hoặc trả phí tại console.fpt.ai. Key chỉ được lưu trong trình duyệt này. Nếu trình duyệt báo lỗi CORS, hãy tạo file MP3 trên trang FPT.AI Voice Maker rồi dùng nút 📁 tải lên.</p>
+      <div class="grid3">
+        <div><label>API key</label><input type="password" id="fptKey" placeholder="api-key"></div>
+        <div><label>Giọng</label><select id="fptVoice"><option value="lannhi">Lan Nhi – nữ miền Nam</option><option value="linhsan">Linh San – nữ miền Nam</option><option value="banmai">Ban Mai – nữ miền Bắc</option><option value="myan">Mỹ An – nữ miền Trung</option></select></div>
+        <div><label>Tốc độ (-3 → +3)</label><input type="number" id="fptSpeed" value="0" min="-3" max="3" step="1"></div>
+      </div>
+    </div>
+    <div id="vCustom" style="display:none">
+      <h3>Máy chủ TTS riêng</h3>
+      <p class="hint">Công cụ gửi <code>POST {text, voice, speed}</code> dạng JSON và nhận lại file âm thanh, hoặc JSON có <code>audio_url</code> / <code>audio_base64</code>. Phù hợp khi bạn tự chạy VieNeu-TTS hoặc viXTTS với giọng mẫu nữ miền Nam (xem tab Repo GitHub). Máy chủ cần bật CORS.</p>
+      <div class="grid3">
+        <div><label>Endpoint</label><input type="url" id="ttsUrl" placeholder="http://localhost:8000/tts"></div>
+        <div><label>Voice / speaker</label><input type="text" id="ttsVoice" placeholder="vd: nu_mien_nam"></div>
+        <div><label>Tốc độ</label><input type="number" id="ttsSpeed" value="1" step="0.05"></div>
+      </div>
+    </div>
+    <div class="row"><button class="btn" id="ttsAll">🤖 Tạo giọng cho tất cả cảnh chưa có giọng</button></div>
+
+    <h3>Giọng trình duyệt (chỉ để nghe thử nhanh)</h3>
+    <div class="grid3">
+      <div><label>Giọng tiếng Việt</label><select id="wsVoice"></select></div>
+      <div><label>Tốc độ</label><input type="number" id="wsRate" value="1.08" step="0.02" min="0.6" max="1.6"></div>
+      <div><label>Cao độ</label><input type="number" id="wsPitch" value="1.15" step="0.05" min="0.5" max="2"></div>
+    </div>
+    <div class="row"><label style="margin:0;font-weight:400"><input type="checkbox" id="wsPreview" checked> Đọc lời thoại bằng giọng trình duyệt khi xem thử (với cảnh chưa có giọng thu)</label></div>
+
+    <h3>Hoặc tải lên MỘT file giọng đọc cho cả video</h3>
+    <p class="hint">Ví dụ bạn đã thu âm cả bài. Thời lượng các cảnh sẽ được chia theo độ dài lời thoại cho khớp với file.</p>
+    <div class="row"><input type="file" id="fullVoiceIn" accept="audio/*"><button class="btn sec sm" id="fullVoiceClr">Bỏ file</button><span id="fullVoiceInfo" class="pill"></span></div>
+    <h3>Mẹo để giọng đọc "như MC truyền hình"</h3>
+    <ul class="hint">
+      <li>Câu ngắn, có dấu phẩy để ngắt hơi. Thêm "nè", "nha", "luôn á" ở cuối câu để giọng tươi hơn (kịch bản tự sinh đã có sẵn).</li>
+      <li>FPT.AI: tốc độ 0 hoặc +1 nghe hoạt bát nhất. Tránh câu dài quá 35 chữ.</li>
+      <li>Tự thu: để điện thoại cách miệng khoảng 20cm, phòng có rèm hoặc nệm để đỡ vang, mỉm cười khi đọc để giọng sáng hơn.</li>
+      <li>Nhân bản giọng (voice cloning) một MC thật chỉ nên làm khi có sự đồng ý của người đó.</li>
+    </ul>
+  </section>
+
+  <!-- ⑤ STYLE & EXPORT -->
+  <section class="panel" id="p5">
+    <h2>⑤ Phong cách và xuất video</h2>
+    <div class="grid3">
+      <div><label>Khung hình</label><select id="aspect"><option value="9:16">9:16 – TikTok, Reels, Shorts</option><option value="16:9">16:9 – YouTube, website</option><option value="1:1">1:1 – Facebook feed</option><option value="4:5">4:5 – Instagram feed</option></select></div>
+      <div><label>Chất lượng</label><select id="quality"><option value="720">720p (xuất nhanh)</option><option value="1080">1080p (nét hơn, cần máy khỏe)</option></select></div>
+      <div><label>Bảng màu</label><select id="theme"><option value="auto">Theo ý tưởng</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label style="margin:0;font-weight:400"><input type="checkbox" id="optSubs" checked> Phụ đề lời thoại</label>
+      <label style="margin:0;font-weight:400"><input type="checkbox" id="optFx" checked> Hiệu ứng lá bay, nắng, bướm</label>
+      <label style="margin:0;font-weight:400"><input type="checkbox" id="optBar" checked> Thanh tiến trình kiểu story</label>
+    </div>
+    <h3>Nhạc nền</h3>
+    <div class="grid3">
+      <div><label>Nguồn nhạc</label><select id="musicMode"><option value="gen">Tự sáng tác (vui tươi, không lo bản quyền)</option><option value="file">Tải file nhạc của bạn</option><option value="none">Không nhạc</option></select></div>
+      <div><label>Âm lượng nhạc</label><input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.45"></div>
+      <div><label>Âm lượng giọng</label><input type="range" id="voiceVol" min="0" max="2" step="0.05" value="1.1"></div>
+    </div>
+    <div class="row">
+      <button class="btn sec sm" id="newMusic">🎲 Đổi giai điệu</button>
+      <input type="file" id="musicIn" accept="audio/*" style="display:none">
+      <span id="musicInfo" class="pill"></span>
+    </div>
+    <p class="hint">Nhạc tự sáng tác được tạo theo hạt giống ngẫu nhiên, với tempo, tông, vòng hợp âm và giai điệu khác nhau mỗi lần. Nhạc tự giảm âm lượng khi có giọng đọc.</p>
+    <h3>Xuất file</h3>
+    <div class="row">
+      <button class="btn" id="exportBtn">🎬 Xuất video</button>
+      <button class="btn sec" id="srtBtn">💬 Tải phụ đề .srt</button>
+      <button class="btn sec" id="txtBtn">📝 Tải kịch bản .txt</button>
+    </div>
+    <p class="hint">Video được dựng theo thời gian thực: video 60 giây cần khoảng 60 giây để xuất. Hãy giữ tab này mở trong lúc xuất. Chrome và Edge bản mới xuất được MP4, trình duyệt khác xuất WebM (đổi sang MP4 bằng HandBrake, CapCut hoặc ffmpeg).</p>
+  </section>
+
+  <!-- ⑥ REPOS -->
+  <section class="panel" id="p6">
+    <h2>📚 Các repo GitHub liên quan</h2>
+    <p class="hint">Chưa có repo mã nguồn mở nào đáp ứng trọn bộ tiêu chí: chuyên video bất động sản, dựng từ ảnh/video/link/website, giọng nữ miền Nam và ý tưởng không lặp. Vì vậy công cụ này ghép các ý tưởng tốt nhất lại. Bảng dưới đây là các repo nên dùng kèm hoặc dùng để nâng cấp. Độ phù hợp: ★ = 1 điểm, tối đa 5.</p>
+    <div style="overflow:auto"><table id="repoTable"></table></div>
+  </section>
+</main>
+
+<aside class="side">
+  <div class="pv">
+    <div class="cvwrap"><canvas id="cv" width="720" height="1280"></canvas></div>
+    <div class="ctrl">
+      <button class="btn sm" id="playBtn">▶ Xem thử</button>
+      <input type="range" id="seek" min="0" max="10" step="0.01" value="0">
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="status" id="status">Thêm tư liệu, rồi bấm 🎲 Ý tưởng mới để bắt đầu.</div>
+    <div class="dl" id="dl"></div>
+  </div>
+</aside>
+</div>
+
+<script>
+'use strict';
+/* =================== TIỆN ÍCH =================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+const E={out:t=>1-Math.pow(1-t,3),inOut:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back:t=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)},
+  elastic:t=>t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*(2*Math.PI)/3)+1};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const status=(m)=>{$('#status').textContent=m};
+const capFirst=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+function slug(s){return (s||'video').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'video'}
+
+/* =================== BỘ NHỚ CHỐNG TRÙNG =================== */
+const MEM_KEY='nhaxanh_mem_v1';
+let mem;try{mem=JSON.parse(localStorage.getItem(MEM_KEY))}catch(e){}
+if(!mem||!mem.lines)mem={c:0,lines:{},concepts:[],music:[]};
+function saveMem(){try{const ks=Object.keys(mem.lines);if(ks.length>3000){ks.sort((a,b)=>mem.lines[a]-mem.lines[b]).slice(0,ks.length-2000).forEach(k=>delete mem.lines[k])}localStorage.setItem(MEM_KEY,JSON.stringify(mem))}catch(e){}}
+function pickFresh(arr,rnd,mark=true){arr=[].concat(arr);let best=[],bs=Infinity;for(const s of arr){const sc=mem.lines[hash(s)]||0;if(sc<bs){bs=sc;best=[s]}else if(sc===bs)best.push(s)}const s=best[Math.floor(rnd()*best.length)];if(mark)mem.lines[hash(s)]=++mem.c;return s}
+const pick=(arr,rnd)=>{arr=[].concat(arr);return arr[Math.floor(rnd()*arr.length)]};
+
+/* =================== DỮ LIỆU NGÔN NGỮ (giọng miền Nam) =================== */
+const WOW=['Trời ơi','Ui chu choa','Nói thiệt nha','Wow','Mê ghê','Ôi dễ thương xỉu','Ủa alo','Trời đất ơi','Ê công nhận','Thiệt tình'];
+const ADJ=['xanh mướt','mát rượi','thoáng ơi là thoáng','chill hết nấc','xịn xò','đẹp dữ thần','yên bình ghê','tươi rói','sáng choang','dễ thương hết sảy','mát mắt dữ lắm','trong lành quá trời'];
+const END=['nha','nè','luôn á','đó nha','nhen','á','luôn nè'];
+const DEFAULT_AMEN=['công viên nội khu','hồ bơi','đường dạo bộ rợp bóng cây','sân chơi cho bé','vườn thiền','khu BBQ ngoài trời'];
+const EXTRAS=['{wow}, nhìn {amen} nè, {adj} {end}!','Góc này là {amen}, sáng sáng ra đây hít thở là khỏe re {end}.','Mỗi góc nhỏ ở {ten} đều được phủ xanh, đi đâu cũng thấy {adj}.','Thêm một điểm cộng nè: {amen} {adj}, cả nhà ai cũng mê.','Ở đây, thiên nhiên hổng ở đâu xa, nó ngay dưới nhà mình luôn {end}.','Không gian mở, gió trời lồng lộng, ở là thấy {adj} liền.','Chiều nay rảnh hông? Ra {amen} ngồi chơi với {mc} nè!','Ánh sáng tự nhiên tràn ngập, nhìn đâu cũng {adj} {end}.','Bé nhà mình chắc chắn sẽ mê {amen} cho coi.','Chụp một tấm ở đây là lên hình {adj} hết nấc {end}.','Từng chi tiết nhỏ đều được chăm chút, nhìn là biết có tâm {end}.','Đi một vòng {amen} xong là quên luôn mệt mỏi {end}.','{wow}, chỗ này mà ngồi đọc sách thì hết ý {end}.','Cây xanh, nắng nhẹ, gió mát, ba thứ đó ở {ten} có đủ hết {end}.'];
+const EXTRA_CAPS=['{Amen}','Sống {adj}','Góc xanh mỗi ngày','Chill tại {ten}','Mảng xanh khắp nơi','Gió trời lồng lộng','Xanh từ cửa nhà','Thở cùng thiên nhiên'];
+
+/* =================== 13 Ý TƯỞNG =================== */
+const CONCEPTS=[
+{id:'mot-ngay',emoji:'🌅',name:'Một ngày xanh',desc:'Theo chân cư dân từ bình minh tới tối, mỗi cảnh là một khung giờ.',theme:'la-non',frame:'clock',cap:'pill',anim:'slide',fx:['sunrays','leaves','butterflies'],tr:['fade','leaf','circle'],ordered:true,
+ intro:['Chào cả nhà, {mc} đây nè! Hôm nay mình thử sống trọn một ngày ở {ten} coi nó xanh cỡ nào nha!','Một ngày của cư dân {ten} bắt đầu ra sao ta? Đi theo {mc} liền nè!','Bạn có tò mò một ngày bình yên giữa phố thị trông như thế nào hông? Để {mc} kể cho nghe nè!'],
+ introCap:['24 giờ sống xanh','Một ngày ở {ten}'],
+ beats:[
+  {badge:'06:00',cap:'Đón nắng sớm',fx:['sunrays','leaves'],tint:'warm',t:['Sáu giờ sáng, mở rèm ra là nắng sớm ùa vô, gió mát rượi, nghe chim hót líu lo luôn á.','Sáu giờ sáng, thức dậy hổng cần báo thức, vì đã có nắng sớm với tiếng chim gọi rồi nè.']},
+  {badge:'08:00',cap:'Vận động buổi sáng',t:['Tám giờ, xuống {amen} tập thể dục chút xíu, hít toàn không khí trong lành, sảng khoái gì đâu!','Tám giờ sáng, chạy bộ một vòng {amen}, mồ hôi ra mà người thì nhẹ tênh.']},
+  {badge:'12:00',cap:'Trưa mát rượi',t:['Trưa nắng hả? Hổng sao! Căn hộ {dt} thoáng ơi là thoáng, nắng vô tràn ngập mà vẫn mát rượi nè.','Giữa trưa, ngoài đường nắng chang chang, còn trong nhà mình thì mát rượi, sáng sủa luôn á.']},
+  {badge:'15:00',cap:'Trà chiều ban công',t:['Ba giờ chiều, pha ly trà, ngồi ban công ngắm mảng xanh trải dài, chill hết nấc luôn.','Ba giờ chiều, một ly cà phê sữa đá, một góc ban công đầy cây, vậy là đủ vui rồi.']},
+  {badge:'17:30',cap:'Giờ vui của cả nhà',tint:'warm',t:['Năm giờ rưỡi, tụi nhỏ ra {amen} chơi, ba mẹ thì đi dạo dưới hàng cây, ai cũng cười tươi rói.','Chiều tà, cả nhà rủ nhau ra {amen}, nắng vàng nhẹ, gió hiu hiu, thương gì đâu.']},
+  {badge:'21:00',cap:'Đêm bình yên',fx:['fireflies'],tint:'night',t:['Chín giờ tối, gió đêm nhè nhẹ, thành phố lên đèn lung linh, còn mình thì về tổ ấm yên bình.','Tối về, đèn vàng ấm áp, ngoài kia lung linh, trong này yên ả, ngủ một giấc ngon lành.']}],
+ outro:['Một ngày xanh như vầy, bạn có muốn sống mỗi ngày hông? Gọi {hotline} để {mc} dẫn đi tham quan nha!','Ngày nào cũng xanh, ngày nào cũng vui. Gọi ngay {hotline} để đặt lịch xem nhà nha!'],outroCap:['Sống xanh mỗi ngày','Hẹn bạn ngày mai']},
+
+{id:'ban-tin',emoji:'📺',name:'Bản tin thời tiết xanh',desc:'Giả làm bản tin truyền hình: dự báo độ mát, độ vui, chỉ số hạnh phúc.',theme:'mint',frame:'news',cap:'stamp',anim:'stamp',fx:['bokeh'],tr:['slide','blinds','zoom'],
+ intro:['Xin chào quý vị và các bạn! Chào mừng đến với Bản tin Thời tiết Xanh, phát trực tiếp từ {ten}!','Kính chào quý khán giả! {mc} xin gửi tới quý vị bản tin dự báo, độ hạnh phúc tại {ten} hôm nay!','Tin nóng, tin nóng! {mc} đang có mặt tại {ten} với bản tin thời tiết đặc biệt nè!'],
+ introCap:['BẢN TIN THỜI TIẾT XANH','TRỰC TIẾP TỪ {TEN}'],
+ beats:[
+  {cap:'NHIỆT ĐỘ: MÁT RƯỢI',t:['Nhiệt độ hôm nay tại {ten}: mát rượi cả ngày, nhờ mảng cây xanh phủ khắp nội khu.','Về nhiệt độ: ngoài phố ba mươi lăm độ, vô tới {ten} là dịu liền, mát rượi luôn á.']},
+  {cap:'CHỈ SỐ NẮNG: ĐẸP DA',t:['Chỉ số nắng: nắng sớm dịu dàng chiếu vô từng căn {dt}, đẹp da mà còn đẹp tâm trạng.','Chỉ số ánh sáng tự nhiên: rất cao, căn hộ {dt} sáng choang từ sáng tới chiều.']},
+  {cap:'GIÓ: MANG THEO TIN VUI',t:['Hướng gió: gió trời lồng lộng, thổi từ {amen} vô tận cửa nhà.','Gió hôm nay cấp độ dễ chịu, mang theo hương lá cây từ {amen}.']},
+  {cap:'ĐỘ ẨM: VỪA ĐỦ YÊU',t:['Độ ẩm vừa phải, không khí trong lành, phổi được nghỉ ngơi thiệt sự.','Độ ẩm lý tưởng, hít một hơi là thấy phổi cảm ơn mình liền.']},
+  {cap:'CẢNH BÁO: DỄ MÊ',t:['Cảnh báo khẩn: tại khu vực {amen}, khả năng bạn mê luôn là chín mươi chín phần trăm!','Cảnh báo đỏ: tiện ích {amenlist} có thể khiến bạn hổng muốn đi đâu nữa!']},
+  {cap:'TẦM NHÌN: XA TÍT TẮP',t:['Tầm nhìn: thoáng đãng, nhìn ra là thấy một vùng xanh mướt mắt.','Tầm nhìn xa, xa tới tương lai tươi sáng của cả gia đình mình luôn nè.']},
+  {cap:'GIAO THÔNG: THUẬN LỢI',t:['Tình hình giao thông: {ten} nằm ngay {vitri}, đi đâu cũng thuận lợi.','Giao thông thông suốt, từ {ten} đi làm, đi học đều tiện ơi là tiện.']}],
+ extras:['Cập nhật thêm: {amen} đang {adj}, mời quý vị tới kiểm chứng {end}.','Tin vắn: cư dân {ten} vừa ghi nhận thêm một ngày {adj}.','Phóng viên {mc} xác nhận: {amen} {adj}, đúng như dự báo {end}.'],
+ outro:['Bản tin tới đây là hết. Muốn trải nghiệm thời tiết đẹp này mỗi ngày, gọi ngay {hotline}. {mc} chào tạm biệt và hẹn gặp lại!','Cảm ơn quý vị đã theo dõi. Đặt lịch tham quan qua hotline {hotline} nha. Hẹn gặp lại trong bản tin kế tiếp!'],outroCap:['HẸN GẶP LẠI','ĐẶT LỊCH THAM QUAN']},
+
+{id:'top',emoji:'🔢',name:'Đếm ngược lý do',desc:'Đếm ngược những lý do phải sống ở đây, số lớn trên màn hình, nhịp nhanh.',theme:'nhiet-doi',frame:'countdown',cap:'pill',anim:'pop',fx:['leaves','bokeh'],tr:['zoom','slideUp','circle'],keepLast:true,
+ intro:['{N} lý do khiến ai tới {ten} cũng hổng muốn về! Đếm ngược nè!','Vì sao ai cũng nhắc tới {ten}? {mc} chỉ ra {N} lý do liền nha!','Chuẩn bị tinh thần nha, {N} lý do sắp làm bạn mê {ten} nè!'],
+ introCap:['{N} LÝ DO','Top {N} điều đáng yêu'],
+ beats:[
+  {cap:'Vị trí đắc địa',t:['Số {n}: vị trí ngay {vitri}, đi đâu cũng gần, mà về nhà thì yên.','Lý do số {n}: kết nối dễ dàng, từ {vitri} đi đâu cũng tiện.']},
+  {cap:'Xanh khắp nơi',t:['Số {n}: không gian xanh khắp nơi, {amen} xanh mướt mắt.','Lý do số {n}: cây xanh phủ kín, đi bộ dưới nhà mà như đi công viên.']},
+  {cap:'Căn hộ thông minh',t:['Số {n}: căn hộ {dt}, thiết kế thông minh, phòng nào cũng đón nắng đón gió.','Lý do số {n}: diện tích {dt}, {pn}, bố trí gọn gàng mà rộng rãi.']},
+  {cap:'Tiện ích quá trời',t:['Số {n}: tiện ích quá trời quá đất: {amenlist}.','Lý do số {n}: chơi hoài hổng chán với {amenlist}.']},
+  {cap:'Hàng xóm dễ thương',t:['Số {n}: cộng đồng văn minh, hàng xóm thân thiện, tụi nhỏ có bạn chơi.','Lý do số {n}: hàng xóm dễ thương, gặp nhau là chào hỏi rôm rả.']},
+  {cap:'Giá dễ thương',need:['gia'],t:['Số {n}: giá chỉ từ {gia}, quá hợp lý cho một cuộc sống xanh.','Lý do số {n}: mức giá từ {gia}, đáng đồng tiền bát gạo luôn nè.']},
+  {cap:'Nơi để trở về',t:['Và lý do số một: đây chính là nơi bạn muốn trở về mỗi ngày!','Lý do số một nè: ở đây, mỗi ngày đều là một ngày đáng sống!']}],
+ extras:['Số {n}: {amen} {adj}, ai tới cũng mê {end}.','Số {n}: không gian {adj}, ở là thấy thương {end}.','Lý do số {n}: mảng xanh phủ kín, hít thở thôi cũng thấy đã {end}.','Số {n}: góc nào cũng đẹp, chụp hình là lên ảnh {adj}.'],
+ outro:['Đủ lý do chưa nè? Gọi {hotline} để {mc} dẫn bạn đi tham quan liền nha!','Còn chần chờ gì nữa, gọi {hotline} để giữ chỗ nha!'],outroCap:['Chốt đơn thôi!','Hẹn gặp bạn nha']},
+
+{id:'la-thu',emoji:'💌',name:'Thư gửi chủ nhà tương lai',desc:'Giọng kể nhẹ nhàng như đọc một lá thư, ảnh lồng khung polaroid.',theme:'pastel',frame:'none',cap:'note',anim:'type',fx:['petals'],tr:['fade','slide'],ordered:true,polaroid:true,
+ intro:['Gửi bạn, người chủ nhà tương lai của {ten}. Mình viết lá thư này để kể bạn nghe về ngôi nhà đang chờ bạn nè.','Bạn thân mến, có một ngôi nhà xanh đang chờ bạn ở {ten}. Để mình kể bạn nghe nha.'],
+ introCap:['Gửi bạn,','Thư từ {ten}'],
+ beats:[
+  {cap:'Ô cửa đón nắng',t:['Ở đây có một ô cửa sổ, sáng nào cũng đợi để chào bạn bằng nắng ấm.','Có một ô cửa rất lớn, nơi nắng sớm ghé chơi mỗi ngày.']},
+  {cap:'Ban công nhỏ xinh',t:['Có một khoảng ban công nhỏ, đủ cho vài chậu cây và một ly cà phê sáng.','Có một góc ban công, nơi bạn trồng rau thơm và ngắm hoàng hôn.']},
+  {cap:'Lối dạo bình yên',t:['Có {amen} rộng thênh thang, để chiều chiều bạn đi dạo, nghe lá cây thì thầm.','Có những lối đi rợp bóng cây, để bạn thả bộ mỗi khi muốn nghĩ ngợi.']},
+  {cap:'Căn phòng ấm áp',t:['Có những căn phòng {dt}, đủ rộng cho cả nhà quây quần mỗi bữa cơm.','Có một phòng khách ấm cúng, nơi tiếng cười vang lên mỗi tối.']},
+  {cap:'Hàng xóm thân thiện',t:['Và có những người hàng xóm dễ thương, chờ để chào bạn mỗi sáng.','Có những người bạn mới, và những đứa trẻ cười giòn tan dưới sân.']}],
+ extras:['Có {amen}, lúc nào cũng {adj}, chờ bạn ghé chơi.','Có những góc nhỏ {adj}, chỉ chờ bạn tới để thành kỷ niệm.'],
+ outro:['Ký tên: ngôi nhà xanh của bạn. Tái bút: hẹn bạn tới chơi nha, gọi {hotline} nè!','Thư tới đây thôi, phần còn lại bạn tự tới xem nha. Hotline {hotline}. Thương bạn!'],outroCap:['Ký tên: Nhà Xanh','Hẹn bạn nha ♥']},
+
+{id:'chiec-la',emoji:'🍃',name:'Hành trình chiếc lá',desc:'Một chiếc lá nhỏ kể chuyện, bay một vòng quanh dự án. Rất nhiều lá bay.',theme:'la-non',frame:'none',cap:'pill',anim:'wave',fx:['leaves','leaves2','sunrays'],tr:['leaf','fade'],ordered:true,
+ intro:['Xin chào, tui là một chiếc lá nhỏ. Hôm nay gió thổi tui bay một vòng {ten}, đi theo tui hông?','Hello, tui là chiếc lá xanh nè! Bám chặt nha, tụi mình bay một vòng {ten} liền!'],
+ introCap:['Chuyến bay của chiếc lá','Lá nhỏ đi chơi'],
+ beats:[
+  {cap:'Đáp xuống vườn xanh',t:['Vèo một cái, tui đáp xuống {amen}, chỗ này xanh dữ thần, toàn là bạn bè của tui luôn!','Gió đưa tui xuống {amen}, ở đây cây cối nhiều quá trời, tui hổng thấy lạc lõng chút nào.']},
+  {cap:'Ghé ngang cửa sổ',t:['Tui bay ngang qua cửa sổ, thấy căn hộ {dt} sáng choang, gió lùa mát rượi.','Tui ghé ngang ô cửa, trong nhà sáng sủa, thơm mùi cà phê, muốn vô ở luôn.']},
+  {cap:'Nghe tiếng cười',t:['Tui lượn quanh {amen}, mấy bé đang cười giòn tan, vui gì đâu á.','Tui đậu trên vai một em bé ở {amen}, bé cười khúc khích, dễ thương xỉu.']},
+  {cap:'Nghỉ chân ban công',t:['Tui nghỉ chân trên ban công, nhìn xuống cả một vùng xanh mướt.','Tui ngồi trên lan can, ngắm mây trôi, nghe gió hát, chill hết nấc.']},
+  {cap:'Bay lên thật cao',t:['Rồi tui bay lên thiệt cao, thấy {ten} nằm ngay {vitri}, đi đâu cũng tiện.','Từ trên cao nhìn xuống, {ten} như một khu vườn lớn giữa thành phố.']}],
+ extras:['Tui bay ngang {amen}, {adj} {end}!','Gió đưa tui tới một góc {adj}, tui mê luôn rồi.','Tui chao nghiêng một vòng, chỗ nào cũng {adj} {end}.'],
+ outro:['Tui quyết định ở lại đây luôn rồi đó. Còn bạn thì sao? Gọi {hotline} để tới thăm tui nha!','Hành trình của tui dừng ở đây, vì tui tìm được nhà rồi. Tới chơi với tui nha, hotline {hotline}!'],outroCap:['Tui ở lại đây luôn!','Tới thăm tui nha']},
+
+{id:'vlog',emoji:'📹',name:'Check-in kiểu vlog',desc:'MC cầm máy đi review, có khung REC, máy rung nhẹ như quay tay.',theme:'nhiet-doi',frame:'rec',cap:'pill',anim:'pop',fx:['bokeh'],tr:['slide','zoom','whip'],shake:true,ordered:true,
+ intro:['Hello cả nhà! Lại là {mc} đây! Hôm nay mình đi review {ten}, nghe nói ở đây xanh lắm, coi thử nha!','Hế lô mọi người! {mc} đang đứng ở {ten} nè, đi một vòng với {mc} liền nha!'],
+ introCap:['REVIEW {TEN}','{mc} đi check-in'],
+ beats:[
+  {cap:'Vừa bước vô',t:['Vừa bước vô là thấy cây xanh rợp bóng, không khí khác hẳn ngoài đường luôn á.','Mới tới cổng thôi mà mát rượi rồi nè, cây xanh nhiều dữ thần.']},
+  {cap:'Góc sống ảo',t:['Đây là {amen}, trời ơi đẹp xỉu, chụp hình sống ảo là hết nước chấm.','Mọi người coi nè, {amen} nè, view này mà đăng Instagram là nổ like.']},
+  {cap:'Vô nhà coi nè',t:['Vô căn hộ coi nè, diện tích {dt}, cửa kính lớn, nắng vô tràn ngập.','Căn hộ {dt} nè cả nhà, {pn}, bố trí hợp lý ghê.']},
+  {cap:'Phòng ngủ chill',t:['Phòng ngủ ấm cúng ghê, nằm đây ngủ một giấc chắc sướng lắm.','Phòng ngủ yên tĩnh, rèm mở ra là thấy cây xanh, ngủ dậy là vui liền.']},
+  {cap:'Nói nhỏ nè',need:['gia'],t:['Nói nhỏ nè, giá chỉ từ {gia} thôi đó, quá hời luôn.','Bật mí nè, giá chỉ từ {gia}, mọi người tính thử coi.']},
+  {cap:'Tiện ích nè',t:['Tiện ích thì khỏi chê: {amenlist}, đủ hết trơn.','Ở đây có {amenlist}, cuối tuần khỏi cần đi đâu xa.']}],
+ extras:['Quay qua đây nè, {amen} {adj} {end}!','{wow}, góc này {adj} quá, {mc} đứng hoài hổng muốn đi.','Mọi người thấy hông, chỗ nào cũng {adj} hết á.'],
+ outro:['Review tới đây thôi, {mc} chấm mười điểm hổng có nhưng! Thích thì gọi {hotline} nha, bye bye!','Nhớ like, share và gọi {hotline} để đi xem nhà thiệt nha. Bái bai cả nhà!'],outroCap:['10/10 điểm xanh','Bye bye!']},
+
+{id:'hoi-dap',emoji:'💬',name:'Hỏi nhanh, đáp gọn',desc:'Câu hỏi hiện trên màn hình như tin nhắn, MC trả lời nhanh, vui.',theme:'mint',frame:'none',cap:'bubble',anim:'pop',fx:['leaves'],tr:['slideUp','circle'],
+ intro:['Hỏi nhanh đáp gọn về {ten}! {mc} trả lời liền tay, bạn sẵn sàng chưa?','Mấy câu hỏi ai cũng thắc mắc về {ten}, {mc} giải đáp liền nè!'],
+ introCap:['Hỏi nhanh – Đáp gọn','Bạn hỏi, {mc} trả lời'],
+ beats:[
+  {cap:'Ở đây có mát hông?',t:['Mát rượi luôn! Cây xanh phủ khắp, gió trời lồng lộng.','Mát khỏi bàn nha, mảng xanh nhiều quá trời luôn.']},
+  {cap:'Có chỗ cho bé chơi hông?',t:['Có chứ! {amen} rộng rinh, an toàn, tụi nhỏ chơi tới tối.','Có luôn, {amen} nè, bé nào tới cũng mê.']},
+  {cap:'Căn hộ rộng cỡ nào?',t:['Diện tích {dt}, {pn}, bố trí thông minh, ở thoải mái.','{dt} nha, đủ chỗ cho cả nhà, còn dư góc làm vườn mini.']},
+  {cap:'Đi làm có xa hông?',t:['Hổng xa chút nào, ngay {vitri}, kết nối dễ dàng.','Gần xịt à, ở {vitri}, chạy xe chút xíu là tới.']},
+  {cap:'Giá sao ta?',need:['gia'],t:['Chỉ từ {gia}, đáng đồng tiền bát gạo luôn.','Từ {gia} thôi, gọi hotline để có giá tốt nha.']},
+  {cap:'Cuối tuần chơi gì?',t:['Nào là {amenlist}, chơi hoài hổng chán.','Cuối tuần thì {amen} thẳng tiến, khỏi cần đi đâu xa.']},
+  {cap:'Không khí sao?',t:['Trong lành, yên tĩnh, sáng ra nghe chim hót luôn á.','Hít một hơi là thấy khác liền, sạch sẽ, thơm mùi lá cây.']}],
+ extras:['{Amen} có đẹp hông? {wow}, {adj} {end}!','Có chỗ chụp hình hông? Quá trời luôn, góc nào cũng {adj}.'],extraCaps:['{Amen} sao ta?','Có gì vui nữa hông?','Chỗ này là đâu?'],
+ outro:['Còn câu hỏi nào nữa hông? Gọi {hotline}, {mc} giải đáp hết luôn nha!','Hỏi thêm thì gọi {hotline} nha, {mc} trực hai bốn trên bảy nè!'],outroCap:['Hỏi thêm? Gọi liền!','Hết câu hỏi chưa?']},
+
+{id:'tan-lam',emoji:'🌇',name:'Sau giờ tan làm',desc:'Đối lập phố xá ồn ào với tổ ấm xanh mát sau giờ làm.',theme:'hoang-hon',frame:'none',cap:'pill',anim:'slide',fx:['leaves','fireflies'],tr:['fade','leaf'],ordered:true,
+ intro:['Sáu giờ chiều, kẹt xe, bụi bặm, mệt muốn xỉu. Nhưng khoan, về tới {ten} rồi nè!','Tan làm rồi! Bỏ lại sau lưng còi xe với deadline, mình về {ten} thôi!'],
+ introCap:['Tan làm rồi!','Về nhà thôi'],
+ beats:[
+  {cap:'Bỏ lại ồn ào',tint:'warm',t:['Bước qua cổng là bỏ lại hết ồn ào, chỉ còn tiếng lá xào xạc.','Vừa chạy xe vô là thấy dịu liền, bụi bặm ngoài kia biến mất tiêu.']},
+  {cap:'Xả stress',t:['Ghé {amen} xả stress chút xíu, mồ hôi ra mà tinh thần sảng khoái.','Làm vài vòng ở {amen}, bao nhiêu mệt mỏi bay đi hết trơn.']},
+  {cap:'Nhà là nơi để về',t:['Về nhà, căn hộ {dt} thơm mùi cơm, cả nhà đang chờ.','Mở cửa ra là thấy nhà mình sáng sủa, gọn gàng, thương ghê.']},
+  {cap:'Hít thở sâu',tint:'warm',t:['Ra ban công hít một hơi thật sâu, thấy cuộc đời dễ thương hẳn ra.','Đứng ban công ngắm hoàng hôn, gió mát lùa qua, nhẹ cả người.']},
+  {cap:'Tối dạo mát',fx:['fireflies'],tint:'night',t:['Tối tối dắt cả nhà đi dạo dưới hàng cây, nói chuyện rôm rả.','Buổi tối đi dạo một vòng, đèn vàng, cây xanh, lãng mạn gì đâu.']}],
+ extras:['Thêm một vòng {amen}, {adj} {end}.','Chỗ này {adj}, mệt cỡ nào ngồi đây cũng hết.'],
+ outro:['Đi làm cực mấy cũng được, miễn cuối ngày được về nhà xanh. Gọi {hotline} nha!','Cuối ngày, ai cũng xứng đáng có một nơi xanh mát để về. Hotline {hotline} nè!'],outroCap:['Về nhà xanh thôi','Nhà là để thương']},
+
+{id:'bo-suu-tap',emoji:'🎨',name:'Bộ sưu tập màu xanh',desc:'Mỗi cảnh là một sắc xanh với thẻ màu kiểu Pantone.',theme:'la-non',frame:'none',cap:'swatch',anim:'slide',fx:['bokeh','leaves'],tr:['blinds','fade'],
+ intro:['Bạn biết hông, ở {ten} có cả một bộ sưu tập màu xanh! Cùng {mc} đi sưu tầm nha!','Hôm nay {mc} rủ bạn đi săn màu xanh ở {ten} nè, coi được bao nhiêu màu nha!'],
+ introCap:['Bộ sưu tập Xanh','Săn sắc xanh'],
+ beats:[
+  {cap:'Xanh lá non',color:'#8bc34a',t:['Màu xanh lá non của buổi sáng, khi nắng vừa chạm vô hàng cây.','Xanh lá non, tươi tắn như một ngày mới bắt đầu.']},
+  {cap:'Xanh ngọc',color:'#14b8a6',t:['Màu xanh ngọc của {amen}, trong veo, mát lạnh.','Xanh ngọc nè, nhìn thôi là muốn nhảy ùm xuống liền.']},
+  {cap:'Xanh rêu',color:'#5b7344',t:['Màu xanh rêu của những bức tường cây, bình yên như ở quê.','Xanh rêu trầm ấm, cho những buổi chiều chậm rãi.']},
+  {cap:'Xanh da trời',color:'#38bdf8',t:['Màu xanh da trời nhìn từ ô cửa căn hộ {dt}, cao rộng thênh thang.','Xanh da trời, trải dài ngoài cửa sổ, ngắm hoài không chán.']},
+  {cap:'Xanh bạc hà',color:'#6ee7b7',t:['Màu xanh bạc hà tươi mát của góc nhà nhỏ, nhìn thôi là thấy vui.','Xanh bạc hà, mát như ly nước ép đầu hè.']},
+  {cap:'Xanh hy vọng',color:'#22c55e',t:['Và màu xanh hy vọng, cho một khởi đầu mới của gia đình bạn.','Cuối cùng là màu xanh hy vọng, màu của tổ ấm tương lai.']}],
+ extras:['Thêm một sắc xanh nữa nè: {amen}, {adj} {end}.','Sắc xanh này tên là {adj}, chỉ có ở {ten} thôi.'],extraCaps:['Xanh lục bảo','Xanh mạ','Xanh ô liu','Xanh lá chuối'],extraColors:['#10b981','#84cc16','#65a30d','#4ade80'],
+ outro:['Bộ sưu tập này còn thiếu màu của bạn đó! Gọi {hotline} để thêm màu nha!','Nhiêu đó màu xanh đủ chưa nè? Muốn ngắm tận mắt thì gọi {hotline} nha!'],outroCap:['Thêm màu của bạn','Bạn là màu gì?']},
+
+{id:'cong-thuc',emoji:'🍲',name:'Công thức nấu tổ ấm',desc:'Giả làm chương trình dạy nấu ăn, mỗi tiện ích là một "nguyên liệu".',theme:'pastel',frame:'none',cap:'recipe',anim:'stamp',fx:['petals','leaves'],tr:['circle','slide'],ordered:true,
+ intro:['Chào mừng tới chương trình Vào bếp cùng {mc}! Hôm nay mình nấu món tổ ấm xanh!','Xin chào khán giả! Món ăn hôm nay hơi lạ nha: một tổ ấm xanh tại {ten}!'],
+ introCap:['Vào bếp cùng {mc}','Món: Tổ ấm xanh'],
+ beats:[
+  {cap:'1 căn hộ {dt}',t:['Đầu tiên, lấy một căn hộ {dt}, rửa sạch bằng nắng sớm.','Bước một, chuẩn bị một căn hộ {dt}, càng nhiều cửa sổ càng ngon.']},
+  {cap:'1 nắm gió trời',t:['Thêm một nắm gió trời, thổi từ {amen} vô.','Cho vô một nắm gió mát, lấy từ {amen} là tươi nhất.']},
+  {cap:'3 muỗng cây xanh',t:['Rắc lên ba muỗng cây xanh, nhiều chút cũng được, càng nhiều càng ngon.','Thêm cây xanh, bao nhiêu cũng được, nêm tới khi thấy mát mắt là vừa.']},
+  {cap:'Vị trí đắc địa',t:['Cho vô một vị trí đắc địa ngay {vitri}, đảo đều tay.','Đặt món ăn ở {vitri}, để đi đâu cũng tiện.']},
+  {cap:'Gia vị tiện ích',t:['Nêm nếm thêm tiện ích: {amenlist}.','Gia vị bí mật nè: {amenlist}.']},
+  {cap:'Tiếng cười cả nhà',t:['Cuối cùng, thêm tiếng cười của cả nhà, vậy là xong!','Trang trí bằng tiếng cười của tụi nhỏ, vậy là món ăn hoàn hảo.']}],
+ extras:['Thêm chút {amen} cho đậm đà, {adj} {end}.','Nêm thêm một góc {adj}, nếm thử là ghiền.'],extraCaps:['Thêm chút {Amen}','Nêm cho vừa'],
+ outro:['Món tổ ấm xanh đã ra lò! Muốn thưởng thức thì gọi {hotline} nha, ngon hết sảy!','Món ăn hoàn thành! Đặt bàn, à không, đặt lịch xem nhà qua {hotline} nha!'],outroCap:['Ra lò rồi!','Mời thưởng thức']},
+
+{id:'hai-mua',emoji:'🌦️',name:'Hai mùa Sài Gòn',desc:'Mùa nắng và mùa mưa, mùa nào ở đây cũng chill. Có hiệu ứng mưa.',theme:'mint',frame:'none',cap:'pill',anim:'slide',fx:['sunrays','leaves'],tr:['fade','blinds','leaf'],ordered:true,
+ intro:['Sài Gòn có hai mùa: mùa nắng và mùa mưa. Còn ở {ten} á, mùa nào cũng là mùa chill!','Nắng hay mưa? Ở {ten} thì mùa nào cũng đẹp hết trơn nè!'],
+ introCap:['Mùa nào cũng chill','Nắng hay mưa?'],
+ beats:[
+  {cap:'Mùa nắng',fx:['sunrays','leaves'],tint:'warm',t:['Mùa nắng, cây xanh che mát, bước ra {amen} là thấy dịu liền.','Nắng tháng Tư hả? Có hàng cây che rồi, đi dạo vẫn mát rượi.']},
+  {cap:'Nắng đẹp da',fx:['sunrays'],t:['Nắng sớm ghé vô căn hộ {dt}, sáng choang mà hổng hề oi bức.','Nắng mùa khô vàng ươm, chiếu qua kẽ lá lung linh ghê.']},
+  {cap:'Mùa mưa',fx:['rain'],tint:'rain',t:['Mùa mưa, ngồi bên cửa kính, nghe mưa rơi, nhâm nhi ly cà phê sữa.','Mưa rồi nè! Ở trong nhà ấm áp, ngắm mưa rơi trên lá, lãng mạn hết sức.']},
+  {cap:'Sau cơn mưa',fx:['leaves'],t:['Sau cơn mưa, lá cây xanh mướt, không khí thơm mùi đất.','Mưa tạnh, mọi thứ sạch bong, xanh tươi như mới.']},
+  {cap:'Mùa nào cũng vui',t:['Nắng hay mưa thì {amen} vẫn mở cửa chờ bạn.','Mùa nào cũng có chỗ chơi, có chỗ chill, khỏi lo luôn.']}],
+ extras:['Mùa nào thì {amen} cũng {adj} {end}.','Trời nào cũng đẹp, góc này lúc nào cũng {adj}.'],
+ outro:['Mùa nào cũng đẹp, chỉ thiếu bạn thôi! Gọi {hotline} nha.','Nắng mưa gì cũng hổng ngại, tới chơi liền đi, hotline {hotline} nè!'],outroCap:['Chỉ thiếu bạn thôi','Mùa nào cũng xanh']},
+
+{id:'playlist',emoji:'🎧',name:'Playlist cuộc sống',desc:'Mỗi cảnh là một "track nhạc", khung trình phát nhạc trên màn hình.',theme:'hoang-hon',frame:'player',cap:'track',anim:'wave',fx:['bokeh'],tr:['zoom','fade'],
+ intro:['Bấm play nè! Đây là playlist cuộc sống tại {ten}, do {mc} tuyển chọn.','Đeo tai nghe vô nha, playlist hôm nay mang tên: sống xanh ở {ten}!'],
+ introCap:['Playlist: Sống xanh','Now playing'],
+ beats:[
+  {cap:'Tình ca ban công',t:['Bài đầu tiên, nhẹ nhàng như nắng sớm trên ban công nhà mình.','Mở màn bằng bản tình ca ban công, êm ái, dịu dàng.']},
+  {cap:'Giai điệu {amen}',t:['Tiếp theo là giai điệu sôi động tại {amen}, nghe là muốn quẩy.','Track tiếp theo quẩy tưng bừng tại {amen} nè!']},
+  {cap:'Lofi phòng khách',t:['Căn hộ {dt}, bản lofi êm ái cho những buổi tối thảnh thơi.','Bản lofi phòng khách, nghe hoài hổng chán.']},
+  {cap:'Nhịp phố',t:['Ra phố thì gần xịt, ngay {vitri}, nhịp sống sôi động.','Bản nhạc nhịp phố, vì {ten} nằm ngay {vitri}.']},
+  {cap:'Hòa tấu hàng xóm',t:['Bản hòa tấu tiếng cười của hàng xóm và tụi nhỏ, vui hết biết.','Hòa tấu cuối tuần: tiếng chim, tiếng lá, tiếng cười.']},
+  {cap:'Ru ngủ xanh',t:['Và bài ru ngủ êm đềm, khi gió đêm thổi qua hàng cây.','Kết playlist bằng bản ru ngủ, yên bình, êm ả.']}],
+ extras:['Track này tên là {adj}, thu âm trực tiếp tại {amen}.','Bản nhạc này {adj}, nghe xong là muốn về nhà liền.'],extraCaps:['Remix {Amen}','Bản hit {adj}','Acoustic xanh'],
+ outro:['Playlist còn dài lắm, nghe hoài hổng chán. Đặt lịch nghe trực tiếp qua {hotline} nha!','Thích playlist này hông? Gọi {hotline} để nghe bản live tại nhà mẫu nha!'],outroCap:['Repeat mỗi ngày','Nghe bản live nha']},
+
+{id:'tai-lieu',emoji:'🦋',name:'Phim tài liệu thiên nhiên',desc:'Nhại phim tài liệu thế giới hoang dã: "loài cư dân hạnh phúc". Khung điện ảnh.',theme:'nhiet-doi',frame:'doc',cap:'lower3',anim:'type',fx:['butterflies','leaves'],tr:['fade'],ordered:true,
+ intro:['Trong thế giới hoang dã giữa lòng thành phố, có một loài sinh vật hạnh phúc đặc biệt: cư dân {ten}.','Hôm nay, chúng ta sẽ khám phá môi trường sống của một loài rất đáng ghen tị: cư dân {ten}.'],
+ introCap:['Thế giới xanh','Loài hạnh phúc'],
+ beats:[
+  {cap:'Tập tính buổi sáng',tint:'warm',t:['Mỗi sáng, chúng thức dậy theo tiếng chim, vươn vai đón nắng ở ban công.','Vào buổi sáng, loài này thường uống cà phê và tưới cây, một tập tính rất dễ thương.']},
+  {cap:'Môi trường sống',t:['Chúng thường tụ tập tại {amen}, một môi trường sống lý tưởng.','Môi trường sống của chúng phủ đầy cây xanh, đặc biệt là khu vực {amen}.']},
+  {cap:'Tổ ấm',t:['Tổ của chúng rộng {dt}, thoáng khí, đầy ánh sáng.','Chúng xây tổ ấm {dt}, có {pn}, ấm áp và gọn gàng.']},
+  {cap:'Thế hệ tương lai',t:['Con non được nô đùa an toàn tại {amen}, lớn nhanh như thổi.','Những cá thể nhỏ tuổi chạy nhảy khắp {amen}, tràn đầy năng lượng.']},
+  {cap:'Bí mật hạnh phúc',t:['Đặc biệt, loài này hiếm khi bị stress, nhờ hệ sinh thái xanh bao quanh.','Các nhà khoa học kết luận: bí quyết hạnh phúc của chúng chính là mảng xanh.']}],
+ extras:['Một khu vực khác: {amen}, cực kỳ {adj}.','Ghi nhận thêm: nơi đây {adj}, rất thích hợp để sinh sống.'],extraCaps:['Khu vực {Amen}','Ghi chép thực địa'],
+ outro:['Bạn có muốn gia nhập loài sinh vật hạnh phúc này hông? Gọi {hotline} nha!','Phim tài liệu tới đây là hết. Muốn trở thành cư dân hạnh phúc, gọi {hotline} nha!'],outroCap:['Gia nhập ngay','Hết phim']}
+];
+
+const THEMES={
+ 'la-non':{name:'Lá non tươi mát',p:'#2fbf71',s:'#c8f560',a:'#ffd166',d:'#0b3d2e',l:'#f2fff5'},
+ 'pastel':{name:'Pastel nắng sớm',p:'#3fb68b',s:'#ffe29a',a:'#ff8fa3',d:'#24493d',l:'#fffaf0'},
+ 'nhiet-doi':{name:'Nhiệt đới rực rỡ',p:'#00a86b',s:'#ffcf33',a:'#fb8500',d:'#023e2b',l:'#f6fff9'},
+ 'mint':{name:'Mint biển xanh',p:'#14b8a6',s:'#a7f3d0',a:'#f9c74f',d:'#073b4c',l:'#f0fffd'},
+ 'hoang-hon':{name:'Hoàng hôn xanh',p:'#40916c',s:'#f4a261',a:'#e76f51',d:'#1b4332',l:'#fff8f0'}};
+const MOTIONS=['zoomIn','zoomOut','panLeft','panRight','panUp','panDown','zoomRotate'];
+const MOTION_VI={zoomIn:'Phóng to',zoomOut:'Thu nhỏ',panLeft:'Lia trái',panRight:'Lia phải',panUp:'Lia lên',panDown:'Lia xuống',zoomRotate:'Xoay nhẹ',shake:'Máy cầm tay'};
+const TRANS=['fade','slide','slideUp','circle','leaf','blinds','zoom','whip'];
+const TRANS_VI={fade:'Mờ dần',slide:'Trượt ngang',slideUp:'Trượt lên',circle:'Vòng tròn',leaf:'Lá quét',blinds:'Rèm sọc',zoom:'Phóng xuyên',whip:'Lia nhanh'};
+
+/* =================== TRẠNG THÁI =================== */
+const S={media:[],scenes:[],concept:null,seed:(Math.random()*1e9)|0,musicSeed:0,musicBuf:null,musicFile:null,fullVoice:null,tl:null};
+const cv=$('#cv');let c=cv.getContext('2d');let W=720,H=1280,U=1;
+let AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+
+/* =================== TABS =================== */
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
+
+/* =================== TƯ LIỆU =================== */
+function getMedia(id){return S.media.find(m=>m.id===id)}
+function addFile(f){
+  const type=f.type.startsWith('video')?'video':f.type.startsWith('image')?'image':null;if(!type)return;
+  const m={id:uid(),type,name:f.name,src:URL.createObjectURL(f),ok:false,err:''};S.media.push(m);loadMedia(m);
+}
+function guessType(url){return /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(url)?'video':'image'}
+function addUrl(url){
+  url=url.trim();if(!url)return;
+  const m={id:uid(),type:guessType(url),name:url.split('/').pop().split('?')[0].slice(0,40)||url,src:url,orig:url,ok:false,err:''};
+  if(/youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|drive\.google\.com|instagram\.com/i.test(url)){m.err='Link mạng xã hội hoặc Google Drive không đọc trực tiếp được. Hãy tải file về rồi kéo thả vào.';S.media.push(m);renderMedia();return}
+  S.media.push(m);loadMedia(m,true);
+}
+function loadMedia(m,remote){
+  let el;
+  const done=()=>{m.ok=true;m.err='';renderMedia();refreshPreview()};
+  const fail=()=>{
+    const proxy=$('#proxy').value.trim();
+    if(remote&&proxy&&!m.triedProxy){m.triedProxy=true;m.src=proxy+encodeURIComponent(m.orig);loadMedia(m,true);return}
+    m.ok=false;m.err=remote?'Không tải được (website chặn CORS hoặc link hỏng). Hãy tải file về máy rồi kéo thả vào, hoặc điền CORS proxy ở tab ②.':'File không đọc được.';renderMedia()};
+  if(m.type==='image'){el=new Image();if(remote)el.crossOrigin='anonymous';el.onload=done;el.onerror=fail;el.src=m.src}
+  else{el=document.createElement('video');if(remote)el.crossOrigin='anonymous';el.muted=true;el.playsInline=true;el.loop=true;el.preload='auto';
+    el.onloadeddata=()=>{if(!m.ok)done()};el.onerror=fail;el.src=m.src;el.load()}
+  m.el=el;renderMedia();
+}
+function renderMedia(){
+  const box=$('#mediaList');box.innerHTML='';
+  S.media.forEach((m,i)=>{
+    const d=document.createElement('div');d.className='mi';
+    d.innerHTML=`<div class="th">${m.ok?'':'đang tải…'}</div><div class="meta"><span title="${esc(m.name)}">${i+1}. ${m.type==='video'?'🎬':'🖼'} ${esc(m.name)}</span><span class="tools"><button data-a="l">◀</button><button data-a="r">▶</button><button data-a="x">✖</button></span></div>${m.err?`<div class="bad">${esc(m.err)}<br>(bấm ✖ để xóa)</div>`:''}`;
+    if(m.ok){const th=d.querySelector('.th');if(m.type==='image')th.style.backgroundImage=`url("${m.src}")`;else{const v=document.createElement('video');v.src=m.src;v.muted=true;v.preload='metadata';th.appendChild(v)}}
+    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const a=b.dataset.a;if(a==='x'){S.media.splice(i,1)}else{const j=a==='l'?i-1:i+1;if(j<0||j>=S.media.length)return;[S.media[i],S.media[j]]=[S.media[j],S.media[i]]}
+      renderMedia()});
+    box.appendChild(d);
+  });
+  if(S.scenes.length)renderScenes();
+}
+const drop=$('#drop');
+drop.onclick=()=>$('#fileIn').click();
+$('#fileIn').onchange=e=>{[...e.target.files].forEach(addFile);e.target.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');[...e.dataTransfer.files].forEach(addFile)};
+$('#addUrls').onclick=()=>{$('#urlIn').value.split(/\n+/).forEach(addUrl);$('#urlIn').value=''};
+
+/* =================== WEBSITE & TRÍCH THÔNG TIN =================== */
+$('#fetchWeb').onclick=async()=>{
+  const url=$('#webUrl').value.trim();if(!url)return alert('Nhập link website trước nha.');
+  const proxy=$('#proxy').value.trim();let html=null;status('Đang đọc website…');
+  const tries=[url];if(proxy)tries.push(proxy+encodeURIComponent(url));
+  for(const u of tries){try{const r=await fetch(u);if(r.ok){html=await r.text();break}}catch(e){}}
+  if(!html){status('Không đọc được website (bị chặn CORS).');alert('Trình duyệt bị website chặn đọc (CORS).\n\nCách 1: Mở trang dự án, bấm Ctrl+A rồi Ctrl+C, dán vào ô "Hoặc dán nội dung giới thiệu".\nCách 2: Điền một CORS proxy rồi thử lại.');return}
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('script,style,noscript,svg,nav,footer').forEach(n=>n.remove());
+  const title=(doc.querySelector('meta[property="og:title"]')?.content||doc.title||'').trim();
+  const desc=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'';
+  const parts=[...doc.querySelectorAll('h1,h2,h3,h4,p,li,td')].map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>3);
+  $('#webText').value=[title,desc,...parts].join('\n').slice(0,20000);
+  const imgs=new Set();const og=doc.querySelector('meta[property="og:image"]')?.content;if(og)imgs.add(new URL(og,url).href);
+  doc.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('data-src')||im.getAttribute('data-lazy-src')||im.getAttribute('src');if(!s||s.startsWith('data:'))return;try{const a=new URL(s,url).href;if(/\.svg|logo|icon|avatar|sprite|banner-ads|1x1/i.test(a))return;imgs.add(a)}catch(e){}});
+  const box=$('#webImgs');box.innerHTML='';[...imgs].slice(0,30).forEach(src=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" value="${esc(src)}"><img src="${esc(src)}" loading="lazy" onerror="this.parentNode.remove()">`;box.appendChild(l)});
+  $('#webImgRow').style.display=imgs.size?'flex':'none';
+  extractInfo($('#webText').value,title);status(`Đã đọc website: ${imgs.size} ảnh, ${parts.length} đoạn văn. Đã tự điền thông tin, bạn kiểm tra lại nha.`);
+};
+$('#addWebImgs').onclick=()=>{$$('#webImgs input:checked').forEach(i=>addUrl(i.value));$('#tabs .tab[data-t=p1]').click()};
+$('#parseText').onclick=()=>{extractInfo($('#webText').value);status('Đã trích thông tin, bạn kiểm tra lại các ô nha.')};
+const AMEN_KW=[['hồ bơi tràn bờ','hồ bơi tràn bờ'],['hồ bơi','hồ bơi'],['công viên','công viên nội khu'],['đường dạo bộ','đường dạo bộ'],['ven sông','khu ven sông'],['bờ sông','bến sông'],['gym','phòng gym'],['yoga','sân tập yoga'],['sân chơi','sân chơi trẻ em'],['khu vui chơi','khu vui chơi trẻ em'],['bbq','khu BBQ'],['nướng','vườn nướng BBQ'],['vườn treo','vườn treo'],['vườn thiền','vườn thiền'],['vườn','vườn cây'],['hồ cảnh quan','hồ cảnh quan'],['sân tennis','sân tennis'],['pickleball','sân pickleball'],['sân bóng','sân bóng'],['thư viện','thư viện'],['spa','spa'],['sauna','phòng xông hơi'],['sky bar','sky bar'],['clubhouse','clubhouse'],['trường mầm non','trường mầm non'],['siêu thị','siêu thị'],['trung tâm thương mại','trung tâm thương mại'],['rừng','rừng cây'],['chòi','chòi nghỉ'],['co-working','không gian làm việc chung']];
+function extractInfo(text,title){
+  if(!text)return;const low=text.toLowerCase();const set=(id,v)=>{if(v)$('#'+id).value=String(v).trim()};
+  let ten=title||text.split('\n').find(l=>l.trim().length>3)||'';ten=ten.split(/\s[|–\-:]\s/)[0].replace(/^(dự án|căn hộ)\s+/i,'').trim();
+  const m1=text.match(/(?:dự án|khu căn hộ|căn hộ)\s+((?:[A-ZĐÀ-Ỹ][\wÀ-ỹ'’]*\s?){1,5})/);if(m1&&m1[1].trim().length>2)ten=m1[1].trim();
+  if(ten.length>50)ten=ten.slice(0,50);set('f_ten',ten);
+  const dts=[...text.matchAll(/(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:m2|m²|mét vuông)/gi)].map(m=>parseFloat(m[1].replace(',','.'))).filter(x=>x>=20&&x<=500);
+  if(dts.length){const mn=Math.min(...dts),mx=Math.max(...dts);set('f_dt',mn===mx?`${mn}m²`:`${mn}–${mx}m²`)}
+  const pns=[...new Set([...text.matchAll(/(\d)\s*(?:PN|phòng ngủ)/gi)].map(m=>+m[1]))].filter(x=>x>0&&x<6).sort();
+  if(pns.length)set('f_pn',pns.length>1?`${pns[0]}–${pns[pns.length-1]} phòng ngủ`:`${pns[0]} phòng ngủ`);
+  const g=text.match(/(?:giá|chỉ từ|từ)\s*(?:chỉ\s*)?(?:từ\s*)?(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ|triệu)/i)||text.match(/(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ)\b/i);if(g)set('f_gia',`${g[1]} ${g[2].replace('tỉ','tỷ')}`);
+  const h=text.match(/(?:hotline|điện thoại|tel|sđt|liên hệ|phone)[^\d+]{0,12}((?:\+84|0)[\d .]{8,13}\d)/i)||text.match(/\b((?:\+84|0)(?:\d[ .]?){8,10}\d)\b/);if(h)set('f_hotline',h[1].replace(/\s+/g,' '));
+  const t2=text.replace(/TP\.\s?(?=HCM|Hồ Chí Minh|Thủ Đức)/gi,'TP ');const v=t2.match(/(?:tọa lạc|toạ lạc|vị trí|nằm)\s*(?:tại|ở|ngay|trên)?\s*:?\s*([^.\n]{6,80})/i);if(v)set('f_vitri',v[1].replace(/^(tại|ở|ngay)\s+/i,''));
+  else{const q=text.match(/(Quận\s*\d+|Q\.?\s*\d+|TP\.?\s*Thủ Đức|Thủ Đức|Bình Thạnh|Phú Nhuận|Gò Vấp|Tân Bình|Nhà Bè|Bình Dương|Dĩ An|Thuận An|Đồng Nai|Biên Hòa|Long An)/i);if(q)set('f_vitri',q[1])}
+  const cd=text.match(/chủ đầu tư[:\s]+([^.\n,;]{3,50})/i);if(cd)set('f_cdt',cd[1]);
+  const found=[];AMEN_KW.forEach(([k,n])=>{if(low.includes(k)&&!found.some(f=>f.includes(n)||n.includes(f)))found.push(n)});
+  if(found.length)set('f_ti',found.slice(0,8).join(', '));
+}
+function readInfo(){
+  const g=id=>$('#'+id).value.trim();
+  return {ten:g('f_ten'),vitri:g('f_vitri'),dt:g('f_dt'),pn:g('f_pn'),gia:g('f_gia'),hotline:g('f_hotline'),cdt:g('f_cdt'),mc:g('f_mc')||'Mây',slogan:g('f_slogan'),
+    ti:g('f_ti').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean)};
+}
+// lưu thông tin dự án
+Object.entries(THEMES).forEach(([k,v])=>$('#theme').insertAdjacentHTML('beforeend',`<option value="${k}">${v.name}</option>`));
+['f_ten','f_vitri','f_dt','f_pn','f_gia','f_hotline','f_cdt','f_mc','f_ti','f_slogan','fptKey','fptVoice','fptSpeed','ttsUrl','ttsVoice','ttsSpeed','vProv','proxy','aspect','quality','theme'].forEach(id=>{
+  const el=$('#'+id);if(!el)return;const k='nx_'+id;const v=localStorage.getItem(k);if(v!==null)el.value=v;
+  el.addEventListener('change',()=>{try{localStorage.setItem(k,el.value)}catch(e){}});el._restore=v;
+});
+
+/* =================== SINH KỊCH BẢN =================== */
+function fill(tpl,cx){
+  const d=cx.d;
+  const amens=d.ti.length?d.ti:DEFAULT_AMEN;
+  const nextAmen=()=>amens[(cx.ai++)%amens.length];
+  return String(tpl).replace(/\{(\w+)\}/g,(m,k)=>{
+    switch(k){
+      case 'ten':return d.ten||'dự án';case 'TEN':return (d.ten||'dự án').toUpperCase();
+      case 'mc':return d.mc;case 'vitri':return d.vitri||'vị trí kết nối thuận tiện';
+      case 'dt':return d.dt||'rộng rãi';case 'pn':return d.pn||'phòng ốc thoáng đãng';
+      case 'gia':return d.gia||'mức giá hợp lý';case 'hotline':return d.hotline||'số hotline trên màn hình';
+      case 'amen':return nextAmen();case 'Amen':return capFirst(nextAmen());
+      case 'amenlist':{const a=amens.slice(0,3);return a.length>1?a.slice(0,-1).join(', ')+' và '+a[a.length-1]:a[0]}
+      case 'adj':return pickFresh(ADJ,cx.rnd);case 'wow':return pickFresh(WOW,cx.rnd);case 'end':return pick(END,cx.rnd);
+      case 'n':return cx.n;case 'k':return cx.k;case 'N':return cx.N;default:return m}
+  });
+}
+function chooseConcept(rnd){
+  const recent=mem.concepts.slice(-Math.min(8,CONCEPTS.length-2)).map(x=>x.id);
+  let pool=CONCEPTS.filter(c=>!recent.includes(c.id));if(!pool.length)pool=CONCEPTS;
+  return pool[Math.floor(rnd()*pool.length)];
+}
+function shuffle(a,rnd){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function generateScript(conceptId){
+  const d=readInfo();
+  const rnd=mulberry32((Date.now()^(Math.random()*1e9))>>>0);
+  const concept=conceptId?CONCEPTS.find(x=>x.id===conceptId):chooseConcept(rnd);
+  const media=S.media.filter(m=>m.ok);
+  const nBody=media.length?clamp(media.length,3,30):5;
+  const cx={d,rnd,ai:Math.floor(rnd()*7),n:0,k:0,N:nBody};
+  let beats=concept.beats.filter(b=>!b.need||b.need.every(k=>d[k]));
+  let list=[];
+  if(beats.length>=nBody){
+    if(concept.ordered){for(let i=0;i<nBody;i++)list.push(beats[Math.round(i*(beats.length-1)/Math.max(1,nBody-1))])}
+    else{const last=concept.keepLast?beats[beats.length-1]:null;let rest=shuffle(concept.keepLast?beats.slice(0,-1):beats,rnd);list=rest.slice(0,last?nBody-1:nBody);if(last)list.push(last)}
+  }else{
+    list=beats.slice(0,-1);const last=beats[beats.length-1];
+    for(let e=0;e<nBody-beats.length;e++){const pos=1+Math.floor(rnd()*Math.max(1,list.length));list.splice(pos,0,{extra:true,ei:e})}
+    list.push(last);
+  }
+  const scenes=[];
+  const tr=shuffle(concept.tr,rnd);let lastMotion='';
+  const mkMotion=()=>{if(concept.shake)return 'shake';let m;do{m=pick(MOTIONS,rnd)}while(m===lastMotion);lastMotion=m;return m};
+  scenes.push({id:uid(),kind:'intro',mediaId:media[0]?.id||null,caption:fill(pick(concept.introCap,rnd),cx),text:fill(pickFresh(concept.intro,rnd),cx),motion:'zoomOut',transition:tr[0]});
+  list.forEach((b,i)=>{
+    cx.n=nBody-i;cx.k=i+1;
+    let text,cap,color;
+    if(b.extra){text=fill(pickFresh(concept.extras||EXTRAS,rnd),cx);cap=fill(pick(concept.extraCaps||EXTRA_CAPS,rnd),cx);if(concept.extraColors)color=concept.extraColors[b.ei%concept.extraColors.length]}
+    else{text=fill(pickFresh(b.t,rnd),cx);cap=fill(pick(b.cap,rnd),cx);color=b.color}
+    if(concept.id==='playlist')cap=`Track ${i+1} · `+cap;
+    scenes.push({id:uid(),kind:'body',mediaId:media.length?media[i%media.length].id:null,caption:cap,text,badge:b.badge||(concept.frame==='countdown'?String(nBody-i):''),fx:b.fx||null,tint:b.tint||'',color:color||'',motion:mkMotion(),transition:tr[(i+1)%tr.length]});
+  });
+  scenes.push({id:uid(),kind:'outro',mediaId:media[media.length-1]?.id||null,caption:fill(pick(concept.outroCap,rnd),cx),text:fill(pickFresh(concept.outro,rnd),cx),motion:'zoomIn',transition:'fade'});
+  S.concept=concept;S.scenes=scenes;S.seed=(rnd()*1e9)|0;S.musicSeed=0;initParticles();
+  mem.concepts.push({id:concept.id,at:Date.now()});if(mem.concepts.length>60)mem.concepts=mem.concepts.slice(-60);saveMem();
+  renderConcepts();renderScenes();refreshPreview(0);
+  status(`Ý tưởng: ${concept.emoji} ${concept.name}. ${scenes.length} cảnh. Bấm ▶ để xem thử.`);
+}
+$('#genNew').onclick=()=>generateScript();
+$('#genSame').onclick=()=>generateScript(S.concept?.id);
+$('#clearMem').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử ý tưởng và câu thoại đã dùng trên máy này?')){mem={c:0,lines:{},concepts:[],music:[]};saveMem();renderConcepts()}};
+function renderConcepts(){
+  const box=$('#concepts');box.innerHTML='';
+  const cnt={};mem.concepts.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1);
+  CONCEPTS.forEach(cn=>{const d=document.createElement('div');d.className='cc'+(S.concept?.id===cn.id?' on':'');
+    d.innerHTML=`${cnt[cn.id]?`<span class="used">đã dùng ${cnt[cn.id]}×</span>`:''}<b>${cn.emoji} ${cn.name}</b><small>${cn.desc}</small>`;
+    d.onclick=()=>generateScript(cn.id);box.appendChild(d)});
+}
+
+/* ---- Prompt cho AI ngoài ---- */
+$('#mkPrompt').onclick=()=>{
+  const d=readInfo();const media=S.media.filter(m=>m.ok);
+  const used=[...new Set(mem.concepts.slice(-15).map(x=>CONCEPTS.find(c=>c.id===x.id)?.name).filter(Boolean))];
+  const p=`Bạn là biên kịch video quảng cáo bất động sản cho mạng xã hội (TikTok, Reels, YouTube).
+Hãy viết kịch bản video quảng bá căn hộ, tông vui tươi, sống động, đề cao không gian xanh và môi trường sống trong lành.
+
+GIỌNG ĐỌC: MC nữ miền Nam, trẻ trung, dễ thương, hoạt bát, chuẩn như phát thanh viên truyền hình. Tên MC: ${d.mc}. Dùng từ miền Nam nhẹ nhàng, tự nhiên (nè, nha, hông, luôn á, quá trời, mát rượi, xịn xò, dễ thương xỉu…), không lạm dụng, không dùng tiếng lóng thô.
+
+Ý TƯỞNG: tự đề xuất MỘT ý tưởng dẫn chuyện độc đáo, sáng tạo (ví dụ: nhại một thể loại chương trình, góc nhìn nhân vật lạ, ẩn dụ…). KHÔNG dùng lại các ý tưởng đã làm: ${used.length?used.join('; '):'(chưa có)'}. Không lặp câu chữ giữa các cảnh.
+
+THÔNG TIN DỰ ÁN (chỉ dùng thông tin có thật dưới đây, không bịa số liệu):
+- Tên: ${d.ten||'(chưa có)'}
+- Vị trí: ${d.vitri||'(chưa có)'}
+- Diện tích: ${d.dt||'(chưa có)'}; Phòng ngủ: ${d.pn||'(chưa có)'}
+- Giá: ${d.gia||'(không nhắc giá)'}
+- Tiện ích xanh: ${d.ti.join(', ')||'(chưa có)'}
+- Chủ đầu tư: ${d.cdt||'(chưa có)'}; Hotline: ${d.hotline||'(chưa có)'}
+${d.slogan?'- Slogan: '+d.slogan:''}
+
+TƯ LIỆU (mỗi tư liệu là một cảnh thân bài, theo đúng thứ tự):
+${media.length?media.map((m,i)=>`${i+1}. ${m.type==='video'?'Video':'Ảnh'}: ${m.name}`).join('\n'):'(chưa có, hãy viết 5 cảnh thân bài)'}
+
+ĐỊNH DẠNG BẮT BUỘC (không thêm gì khác), mỗi cảnh một dòng:
+Cảnh N | Chữ trên màn hình (tối đa 6 từ) | Lời thoại (15–30 từ, câu ngắn, dễ đọc thành tiếng)
+Dòng đầu tiên là cảnh MỞ ĐẦU (câu móc kéo người xem trong 3 giây đầu). Dòng cuối là cảnh KẾT có lời kêu gọi gọi hotline.
+Tổng cộng ${(media.length||5)+2} dòng.`;
+  $('#promptOut').value=p;navigator.clipboard?.writeText(p).then(()=>status('Đã copy prompt. Dán vào ChatGPT, Claude hoặc Gemini nha.'),()=>{});
+};
+$('#useAi').onclick=()=>{
+  const lines=$('#aiIn').value.split('\n').map(l=>l.trim()).filter(l=>l.includes('|'));
+  if(lines.length<3)return alert('Cần ít nhất 3 dòng dạng: Cảnh N | Chữ trên màn hình | Lời thoại');
+  const rows=lines.map(l=>{const p=l.split('|').map(s=>s.replace(/^\*+|\*+$/g,'').trim());return p.length>=3?{cap:p[p.length-2],text:p[p.length-1]}:{cap:p[0],text:p[1]}});
+  const media=S.media.filter(m=>m.ok);const rnd=mulberry32(Date.now()>>>0);
+  const base=S.concept||CONCEPTS[Math.floor(rnd()*CONCEPTS.length)];S.concept=base;
+  S.scenes=rows.map((r,i)=>{const kind=i===0?'intro':i===rows.length-1?'outro':'body';const bi=i-1;
+    return {id:uid(),kind,mediaId:kind==='intro'?media[0]?.id:kind==='outro'?media[media.length-1]?.id:(media.length?media[bi%media.length].id:null),caption:r.cap,text:r.text,badge:base.frame==='countdown'&&kind==='body'?String(rows.length-2-bi):'',motion:base.shake?'shake':MOTIONS[i%MOTIONS.length],transition:base.tr[i%base.tr.length],tint:'',fx:null,color:''}});
+  S.seed=(rnd()*1e9)|0;initParticles();renderConcepts();renderScenes();refreshPreview(0);status('Đã dùng kịch bản AI, với khung hình của ý tưởng "'+base.name+'".');
+};
+
+/* =================== DANH SÁCH CẢNH =================== */
+function renderScenes(){
+  const box=$('#sceneList');box.innerHTML='';
+  if(!S.scenes.length){box.innerHTML='<div class="hint">Chưa có kịch bản.</div>';return}
+  buildTimeline();
+  $('#sceneCount').textContent=`${S.scenes.length} cảnh · ${fmt(S.tl.total)}`;
+  S.scenes.forEach((sc,i)=>{
+    const m=getMedia(sc.mediaId);const tl=S.tl.items[i];
+    const d=document.createElement('div');d.className='scene';
+    const opts=['<option value="">(nền màu)</option>'].concat(S.media.filter(x=>x.ok).map((x,j)=>`<option value="${x.id}" ${x.id===sc.mediaId?'selected':''}>${j+1}. ${esc(x.name.slice(0,18))}</option>`)).join('');
+    d.innerHTML=`<div class="sth">${m?.ok?(m.type==='image'?'':''):'nền màu'}</div>
+    <div><div class="hd"><span class="k">${sc.kind==='intro'?'MỞ ĐẦU':sc.kind==='outro'?'KẾT':'CẢNH '+i}</span><span class="dur">${tl.dur.toFixed(1)}s</span>${sc.voice?`<span class="vb">🔉 ${esc(sc.voiceSrc)} ${sc.voice.duration.toFixed(1)}s</span>`:''}
+      <span style="flex:1"></span><button class="btn sec sm" data-a="say" title="Nghe thử bằng giọng trình duyệt">🔊</button><button class="btn sec sm" data-a="rec" title="Thu âm từ micro">🎙</button><button class="btn sec sm" data-a="up" title="Tải file giọng đọc">📁</button><button class="btn sec sm" data-a="tts" title="Tạo giọng bằng FPT.AI hoặc máy chủ TTS">🤖</button>${sc.voice?'<button class="btn sec sm" data-a="pv" title="Nghe giọng đã có">▶</button><button class="btn sec sm" data-a="clr" title="Xóa giọng">✖</button>':''}<button class="btn sec sm" data-a="go" title="Xem cảnh này">👁</button></div>
+      <input type="text" data-f="caption" value="${esc(sc.caption)}" placeholder="Chữ trên màn hình" style="margin-top:6px;font-weight:700">
+      <textarea data-f="text" placeholder="Lời thoại">${esc(sc.text)}</textarea>
+      <div class="mini"><select data-f="mediaId">${opts}</select>
+      <select data-f="motion">${Object.entries(MOTION_VI).map(([k,v])=>`<option value="${k}" ${k===sc.motion?'selected':''}>${v}</option>`).join('')}</select>
+      <select data-f="transition" title="Chuyển cảnh sang cảnh sau">${TRANS.map(k=>`<option value="${k}" ${k===sc.transition?'selected':''}>↪ ${TRANS_VI[k]}</option>`).join('')}</select>
+      <input type="number" data-f="durOverride" step="0.5" min="1.5" placeholder="giây (tự động)" value="${sc.durOverride||''}"></div>
+      <input type="file" accept="audio/*" hidden></div>`;
+    const th=d.querySelector('.sth');if(m?.ok){if(m.type==='image')th.style.backgroundImage=`url("${m.src}")`;else{const v=document.createElement('video');v.src=m.src;v.muted=true;v.preload='metadata';th.innerHTML='';th.appendChild(v)}}
+    d.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==='durOverride')v=parseFloat(v)||0;sc[f]=v;if(f==='mediaId'||f==='durOverride')renderScenes();else{buildTimeline();$('#sceneCount').textContent=`${S.scenes.length} cảnh · ${fmt(S.tl.total)}`}refreshPreview()});
+    const fileIn=d.querySelector('input[type=file]');
+    fileIn.onchange=async()=>{const f=fileIn.files[0];if(!f)return;try{sc.voice=await ac().decodeAudioData(await f.arrayBuffer());sc.voiceSrc='tải lên';renderScenes();refreshPreview()}catch(e){alert('Không đọc được file âm thanh: '+e.message)}};
+    d.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
+      const a=b.dataset.a;
+      if(a==='say')speak(sc.text);
+      if(a==='up')fileIn.click();
+      if(a==='clr'){sc.voice=null;renderScenes();refreshPreview()}
+      if(a==='pv'){const s=ac().createBufferSource();s.buffer=sc.voice;s.connect(ac().destination);s.start()}
+      if(a==='go'){refreshPreview(S.tl.items[i].start+Math.min(1.2,S.tl.items[i].dur/2))}
+      if(a==='rec')toggleRecord(sc,b);
+      if(a==='tts'){b.disabled=true;b.textContent='⏳';try{await ttsScene(sc);renderScenes();refreshPreview()}catch(e){alert('Tạo giọng lỗi: '+e.message+'\n\nNếu lỗi do CORS hoặc mạng: tạo file MP3 trên trang của nhà cung cấp rồi bấm 📁 để tải lên.');b.disabled=false;b.textContent='🤖'}}
+    });
+    box.appendChild(d);
+  });
+}
+
+/* =================== GIỌNG ĐỌC =================== */
+function normalizeSpeech(t){
+  return t.replace(/(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)/g,'$1 đến $2').replace(/m²|m2\b/gi,' mét vuông').replace(/\bPN\b/g,'phòng ngủ').replace(/%/g,' phần trăm').replace(/&/g,' và ')
+    .replace(/\bTP\.?\s?HCM\b/gi,'thành phố Hồ Chí Minh').replace(/\bTP\.?\s/g,'thành phố ').replace(/\bQ\.\s?(\d)/g,'quận $1').replace(/(\+84|0)(\d[\d .]{7,12}\d)/g,m=>m.replace(/\D/g,'').split('').join(' '))
+    .replace(/[“”"*#·]/g,'').replace(/\s+/g,' ').trim();
+}
+let viVoices=[];
+function loadVoices(){viVoices=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));const sel=$('#wsVoice');
+  sel.innerHTML=viVoices.length?viVoices.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join(''):'<option>(máy chưa có giọng tiếng Việt, hãy dùng Chrome hoặc Edge)</option>';
+  const fem=viVoices.findIndex(v=>/hoaimy|hoài my|female|nữ|linh|an\b/i.test(v.name));if(fem>=0)sel.value=fem}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(normalizeSpeech(text));u.lang='vi-VN';const v=viVoices[+$('#wsVoice').value];if(v)u.voice=v;u.rate=+$('#wsRate').value||1.08;u.pitch=+$('#wsPitch').value||1.15;speechSynthesis.speak(u)}
+$('#vProv').onchange=()=>{$('#vFpt').style.display=$('#vProv').value==='fpt'?'':'none';$('#vCustom').style.display=$('#vProv').value==='custom'?'':'none'};
+setTimeout(()=>$('#vProv').onchange(),0);
+async function ttsFPT(text){
+  const key=$('#fptKey').value.trim();if(!key)throw new Error('Chưa nhập API key FPT.AI (tab ④).');
+  const r=await fetch('https://api.fpt.ai/hmi/tts/v5',{method:'POST',headers:{'api-key':key,'voice':$('#fptVoice').value,'speed':String($('#fptSpeed').value||'0')},body:text});
+  const j=await r.json();if(!j.async)throw new Error(j.message||JSON.stringify(j));
+  for(let i=0;i<40;i++){await sleep(i<3?1200:2000);try{const a=await fetch(j.async);if(a.ok){const ab=await a.arrayBuffer();if(ab.byteLength>2000)return ab}}catch(e){}}
+  throw new Error('Chờ file âm thanh quá lâu.');
+}
+async function ttsCustom(text){
+  const url=$('#ttsUrl').value.trim();if(!url)throw new Error('Chưa nhập endpoint TTS (tab ④).');
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice:$('#ttsVoice').value,speed:+$('#ttsSpeed').value||1})});
+  if(!r.ok)throw new Error('HTTP '+r.status);const ct=r.headers.get('content-type')||'';
+  if(ct.includes('json')){const j=await r.json();if(j.audio_base64){const b=atob(j.audio_base64.split(',').pop());const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+    const u=j.audio_url||j.url||j.async;if(!u)throw new Error('JSON không có audio_url/audio_base64');return (await fetch(u)).arrayBuffer()}
+  return r.arrayBuffer();
+}
+async function ttsScene(sc){
+  const text=normalizeSpeech(sc.text);const prov=$('#vProv').value;
+  const ab=prov==='fpt'?await ttsFPT(text):await ttsCustom(text);
+  sc.voice=await ac().decodeAudioData(ab);sc.voiceSrc=prov==='fpt'?'FPT '+$('#fptVoice').value:'TTS riêng';
+}
+$('#ttsAll').onclick=async()=>{
+  if(!S.scenes.length)return alert('Tạo kịch bản trước nha.');
+  let ok=0,fail=0;for(const sc of S.scenes){if(sc.voice)continue;status(`Đang tạo giọng ${ok+fail+1}/${S.scenes.filter(s=>!s.voice).length+ok+fail}…`);
+    try{await ttsScene(sc);ok++}catch(e){fail++;if(fail===1&&ok===0){status('Lỗi: '+e.message);alert('Tạo giọng lỗi: '+e.message);break}}}
+  renderScenes();refreshPreview();status(`Tạo giọng xong: ${ok} cảnh thành công, ${fail} lỗi.`);
+};
+let recState=null;
+async function toggleRecord(sc,btn){
+  if(recState){recState.rec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const rec=new MediaRecorder(st);const ch=[];rec.ondataavailable=e=>ch.push(e.data);
+    rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());recState=null;try{sc.voice=await ac().decodeAudioData(await new Blob(ch).arrayBuffer());sc.voiceSrc='thu âm'}catch(e){alert('Lỗi thu âm: '+e.message)}renderScenes();refreshPreview()};
+    rec.start();recState={rec};btn.textContent='⏹ Dừng';btn.classList.add('red');status('Đang thu âm… đọc lời thoại rồi bấm ⏹ Dừng.');
+  }catch(e){alert('Không mở được micro: '+e.message)}
+}
+$('#fullVoiceIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.fullVoice=await ac().decodeAudioData(await f.arrayBuffer());$('#fullVoiceInfo').textContent=`Giọng tổng: ${S.fullVoice.duration.toFixed(1)}s`;renderScenes();refreshPreview()}catch(er){alert('Không đọc được file: '+er.message)}};
+$('#fullVoiceClr').onclick=()=>{S.fullVoice=null;$('#fullVoiceIn').value='';$('#fullVoiceInfo').textContent='';renderScenes();refreshPreview()};
+
+/* =================== DÒNG THỜI GIAN =================== */
+const TR_T=0.7, VOICE_LEAD=0.3;
+function words(t){return (t||'').trim().split(/\s+/).filter(Boolean).length}
+function estDur(t){return words(t)/3.4+1.1}
+function buildTimeline(){
+  const items=[];let t=0;
+  if(S.fullVoice){
+    const tot=S.fullVoice.duration+VOICE_LEAD+1.2;const ws=S.scenes.map(s=>Math.max(4,words(s.text)));const sum=ws.reduce((a,b)=>a+b,0);
+    S.scenes.forEach((sc,i)=>{let dur=sc.durOverride||Math.max(2,tot*ws[i]/sum);items.push({start:t,dur});t+=dur});
+  }else{
+    S.scenes.forEach(sc=>{const min=sc.kind==='intro'?3.2:sc.kind==='outro'?4.5:2.6;
+      let dur=sc.durOverride||(sc.voice?sc.voice.duration+VOICE_LEAD+0.55:estDur(sc.text));dur=Math.max(min,dur);items.push({start:t,dur});t+=dur});
+  }
+  S.tl={items,total:t};$('#seek').max=t.toFixed(2);return S.tl;
+}
+function voiceWindow(i){
+  const it=S.tl.items[i],sc=S.scenes[i];
+  if(S.fullVoice){return {s:it.start+(i===0?VOICE_LEAD:0),e:it.start+it.dur-0.1}}
+  if(sc.voice)return {s:it.start+VOICE_LEAD,e:it.start+VOICE_LEAD+sc.voice.duration};
+  return {s:it.start+VOICE_LEAD,e:it.start+it.dur-0.6};
+}
+function chunksOf(text){
+  const parts=text.split(/(?<=[,.!?;:…])\s+/).filter(Boolean);const out=[];
+  parts.forEach(p=>{const w=p.split(/\s+/);if(w.length<=9)out.push(p);else{const n=Math.ceil(w.length/8);const sz=Math.ceil(w.length/n);for(let i=0;i<w.length;i+=sz)out.push(w.slice(i,i+sz).join(' '))}});
+  return out;
+}
+function subAt(t){
+  for(let i=0;i<S.scenes.length;i++){const w=voiceWindow(i);if(t>=w.s&&t<w.e){const ch=chunksOf(S.scenes[i].text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;for(const c2 of ch){const d=(w.e-w.s)*c2.length/tot;if(t<acc+d)return c2;acc+=d}}}
+  return '';
+}
+
+/* =================== VẼ =================== */
+const FH='"Baloo 2","Be Vietnam Pro",system-ui,sans-serif',FB='"Be Vietnam Pro",system-ui,sans-serif',FS='"Dancing Script","Be Vietnam Pro",cursive';
+function theme(){const v=$('#theme').value;return THEMES[v!=='auto'&&THEMES[v]?v:(S.concept?.theme||'la-non')]}
+function setSize(){
+  const asp=$('#aspect').value,q=+$('#quality').value;let w,h;
+  const r={'9:16':[9,16],'16:9':[16,9],'1:1':[1,1],'4:5':[4,5]}[asp];
+  if(r[0]<r[1]){w=q;h=Math.round(q*r[1]/r[0]/2)*2}else{h=q;w=Math.round(q*r[0]/r[1]/2)*2}
+  if(asp==='4:5'){w=q===1080?1080:720;h=Math.round(w*5/4/2)*2}
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}W=w;H=h;U=Math.min(W,H)/720;
+}
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(text,maxW){const ws=String(text).split(/\s+/);const lines=[];let line='';for(const w of ws){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
+function mediaWH(m){return m.type==='video'?[m.el.videoWidth||16,m.el.videoHeight||9]:[m.el.naturalWidth||16,m.el.naturalHeight||9]}
+const small=document.createElement('canvas');small.width=48;small.height=48;const sctx=small.getContext('2d');
+function drawFit(el,mw,mh,x,y,w,h,mode,s,dx,dy,rot){
+  const sc=mode==='cover'?Math.max(w/mw,h/mh):Math.min(w/mw,h/mh);const dw=mw*sc*s,dh=mh*sc*s;
+  c.save();c.translate(x+w/2+dx*w,y+h/2+dy*h);if(rot)c.rotate(rot);c.drawImage(el,-dw/2,-dh/2,dw,dh);c.restore();
+}
+function drawMedia(m,p,motion,x,y,w,h){
+  const [mw,mh]=mediaWH(m);const ma=mw/mh,ta=w/h;const e=E.inOut(clamp(p,0,1));
+  let s=1.05,dx=0,dy=0,rot=0;
+  switch(motion){case 'zoomIn':s=1.02+.14*e;break;case 'zoomOut':s=1.16-.14*e;break;case 'panLeft':s=1.16;dx=(.5-e)*.12;break;case 'panRight':s=1.16;dx=(e-.5)*.12;break;
+    case 'panUp':s=1.16;dy=(.5-e)*.12;break;case 'panDown':s=1.16;dy=(e-.5)*.12;break;case 'zoomRotate':s=1.1+.1*e;rot=(e-.5)*.05;break;
+    case 'shake':{const q=p*30;s=1.12;dx=Math.sin(q*1.3)*.006+Math.sin(q*.37)*.012;dy=Math.cos(q*1.1)*.006+Math.sin(q*.23)*.008;rot=Math.sin(q*.5)*.004;break}}
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+  if(Math.abs(ma-ta)/ta>.45){
+    const sw=48,sh=Math.max(8,Math.round(48/ma));if(small.height!==sh)small.height=sh;sctx.drawImage(m.el,0,0,sw,sh);
+    c.imageSmoothingQuality='high';drawFit(small,sw,sh,x,y,w,h,'cover',1.1,0,0,0);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y,w,h);
+    drawFit(m.el,mw,mh,x,y,w,h,'contain',Math.min(s,1.08),dx*.5,dy*.5,rot);
+  }else drawFit(m.el,mw,mh,x,y,w,h,'cover',s,dx,dy,rot);
+  c.restore();
+}
+function bgGradient(th,t){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,th.d);g.addColorStop(.6,th.p);g.addColorStop(1,th.s);c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<5;i++){c.fillStyle=`rgba(255,255,255,${.05+.03*i})`;c.beginPath();c.arc(W*(.2+.18*i)+Math.sin(t*.4+i)*30*U,H*(.3+.12*(i%3))+Math.cos(t*.3+i)*30*U,(60+40*i)*U,0,7);c.fill()}}
+function drawLeaf(x,y,r,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(r*.95,-r*.1,0,r);c.quadraticCurveTo(-r*.95,-r*.1,0,-r);c.fill();
+  c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=Math.max(1,r*.08);c.beginPath();c.moveTo(0,-r*.85);c.lineTo(0,r*.9);c.stroke();c.restore()}
+function sceneMedia(sc){const m=getMedia(sc.mediaId);return m&&m.ok?m:null}
+
+/* ---- chữ có hiệu ứng ---- */
+function animText(lines,x,y,lh,anim,lt,opts={}){
+  const tot=lines.join('').length;let idx=0;
+  const a0=c.globalAlpha;lines.forEach((ln,li)=>{const yy=y+li*lh;
+    if(anim==='type'){const shown=Math.floor(clamp((lt-.2)*28-idx,0,ln.length));c.fillText(ln.slice(0,shown),x,yy);if(opts.stroke){}}
+    else if(anim==='wave'){c.save();const align=c.textAlign;c.textAlign='left';const full=c.measureText(ln).width;let cx2=align==='center'?x-full/2:x;
+      for(let k=0;k<ln.length;k++){const ch=ln[k];const tt=clamp((lt-.15-(idx+k)*.025)/.35,0,1);const off=(1-E.back(tt))*lh*.6;c.globalAlpha=a0*tt;c.fillText(ch,cx2,yy+off);cx2+=c.measureText(ch).width}
+      c.globalAlpha=a0;c.textAlign=align;c.restore()}
+    else c.fillText(ln,x,yy);
+    idx+=ln.length});
+}
+function captionAnimTransform(anim,lt,cx0,cy0){
+  const p=clamp((lt-.15)/.55,0,1);
+  if(anim==='pop'){const s=E.back(p);c.translate(cx0,cy0);c.scale(Math.max(.01,s),Math.max(.01,s));c.translate(-cx0,-cy0);c.globalAlpha*=p>0?1:0}
+  else if(anim==='slide'){c.translate((1-E.out(p))*-W*.6,0);c.globalAlpha*=p}
+  else if(anim==='stamp'){const s=1+(1-E.out(p))*1.2;c.translate(cx0,cy0);c.rotate((-3-(1-p)*6)*Math.PI/180);c.scale(s,s);c.translate(-cx0,-cy0);c.globalAlpha*=p}
+  else c.globalAlpha*=clamp(p*2,0,1);
+}
+function drawCaption(sc,lt,th){
+  const style=S.concept?.cap||'pill',anim=S.concept?.anim||'pop';const text=sc.caption||'';if(!text)return;
+  const portrait=H>W;const top=portrait?H*.13:H*.1;
+  c.save();
+  if(style==='pill'||style==='stamp'){
+    c.font=`800 ${46*U}px ${FH}`;const lines=wrap(text,W*.78);const lh=52*U;const tw=Math.max(...lines.map(l=>c.measureText(l).width));
+    const bw=tw+56*U,bh=lines.length*lh+26*U,bx=W/2-bw/2,by=top;
+    captionAnimTransform(anim,lt,W/2,by+bh/2);
+    c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=18*U;c.shadowOffsetY=6*U;
+    c.fillStyle=style==='stamp'?th.a:th.p;rr(bx,by,bw,bh,style==='stamp'?10*U:bh/2>40*U?28*U:bh/2);c.fill();c.shadowColor='transparent';
+    if(style==='stamp'){c.strokeStyle='#fff';c.lineWidth=4*U;rr(bx+7*U,by+7*U,bw-14*U,bh-14*U,6*U);c.stroke()}
+    drawLeaf(bx+bw-6*U,by+4*U,18*U,.6,th.s);
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';animText(lines,W/2,by+13*U+lh/2,lh,anim==='wave'||anim==='type'?anim:'none',lt);
+  }else if(style==='bubble'){
+    c.font=`700 ${40*U}px ${FB}`;const lines=wrap(text,W*.7);const lh=48*U;const tw=Math.max(...lines.map(l=>c.measureText(l).width));
+    const bw=tw+50*U,bh=lines.length*lh+30*U,bx=W*.07,by=top;captionAnimTransform('pop',lt,bx,by+bh);
+    c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=16*U;c.fillStyle='#fff';rr(bx,by,bw,bh,26*U);c.fill();
+    c.beginPath();c.moveTo(bx+30*U,by+bh-2);c.lineTo(bx+12*U,by+bh+26*U);c.lineTo(bx+62*U,by+bh-2);c.fill();c.shadowColor='transparent';
+    c.fillStyle=th.d;c.textAlign='left';c.textBaseline='middle';lines.forEach((l,i)=>c.fillText(l,bx+25*U,by+15*U+lh/2+i*lh));
+    // chấm đang gõ
+    const p2=clamp((lt-.9)/.4,0,1);if(p2>0){c.globalAlpha*=p2;const bx2=W*.93-150*U,by2=by+bh+44*U;c.fillStyle=th.p;rr(bx2,by2,150*U,60*U,30*U);c.fill();c.fillStyle='#fff';c.font=`800 ${30*U}px ${FH}`;c.textAlign='center';c.fillText(INFO.mc+' trả lời…',bx2+75*U,by2+32*U)}
+  }else if(style==='note'){
+    c.font=`700 ${54*U}px ${FS}`;const lines=wrap(text,W*.8);const lh=60*U;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+    c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=12*U;animText(lines,W/2,top+lh/2,lh,'type',lt);
+  }else if(style==='swatch'){
+    const p=E.out(clamp((lt-.1)/.6,0,1));const cw=230*U,chh=290*U,x=W-cw-36*U+(1-p)*300*U,y=top-10*U;
+    c.save();c.translate(x+cw/2,y+chh/2);c.rotate(.05);c.translate(-cw/2,-chh/2);c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=20*U;c.fillStyle='#fff';rr(0,0,cw,chh,10*U);c.fill();c.shadowColor='transparent';
+    c.fillStyle=sc.color||th.p;rr(12*U,12*U,cw-24*U,chh-100*U,6*U);c.fill();c.fillStyle='#222';c.font=`800 ${26*U}px ${FB}`;c.textAlign='left';c.textBaseline='alphabetic';
+    c.fillText(text.slice(0,18),16*U,chh-50*U);c.font=`600 ${17*U}px ${FB}`;c.fillStyle='#666';c.fillText((sc.color||th.p).toUpperCase()+' · NHÀ XANH',16*U,chh-22*U);c.restore();
+  }else if(style==='recipe'){
+    const p=E.back(clamp((lt-.1)/.6,0,1));c.font=`800 ${38*U}px ${FH}`;const tw=c.measureText(text).width;const bw=tw+130*U,bh=84*U,bx=W/2-bw/2,by=top;
+    c.translate(W/2,by+bh/2);c.scale(p,p);c.translate(-W/2,-(by+bh/2));c.fillStyle='#fffaf0';c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=16*U;rr(bx,by,bw,bh,16*U);c.fill();c.shadowColor='transparent';
+    c.strokeStyle=th.a;c.setLineDash([8*U,6*U]);c.lineWidth=3*U;rr(bx+6*U,by+6*U,bw-12*U,bh-12*U,12*U);c.stroke();c.setLineDash([]);
+    const bxx=bx+28*U,byy=by+bh/2;c.strokeStyle=th.p;c.lineWidth=4*U;c.strokeRect(bxx,byy-16*U,32*U,32*U);
+    const ck=clamp((lt-.7)/.3,0,1);if(ck>0){c.beginPath();c.moveTo(bxx+6*U,byy);c.lineTo(bxx+14*U,byy+9*U*Math.min(1,ck*2));if(ck>.5)c.lineTo(bxx+14*U+(ck-.5)*2*18*U,byy+9*U-(ck-.5)*2*26*U);c.lineWidth=6*U;c.strokeStyle=th.a;c.stroke()}
+    c.fillStyle=th.d;c.textAlign='left';c.textBaseline='middle';c.fillText(text,bxx+52*U,byy+2*U);
+  }else if(style==='lower3'){
+    const p=E.out(clamp((lt-.3)/.7,0,1));const y=H*(portrait?.62:.68);c.globalAlpha*=p;c.fillStyle=th.s;c.fillRect(W*.06,y,6*U,80*U*p);
+    c.font=`italic 700 ${40*U}px ${FB}`;c.fillStyle='#fff';c.textAlign='left';c.textBaseline='top';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=10*U;c.fillText(text,W*.06+20*U,y);
+    c.font=`600 ${22*U}px ${FB}`;c.fillStyle=th.s;c.fillText(('Ghi chép tại '+(INFO.ten||'khu đô thị xanh')).toUpperCase(),W*.06+20*U,y+50*U);
+  }else if(style==='track'){/* vẽ trong khung player */}
+  c.restore();
+}
+
+/* ---- cảnh ---- */
+function drawScene(i,lt){
+  const sc=S.scenes[i];const it=S.tl.items[i];const th=theme();const p=clamp((lt+TR_T)/(it.dur+TR_T),0,1);const m=sceneMedia(sc);
+  if(sc.kind==='intro')return drawIntro(sc,lt,p,m,th);
+  if(sc.kind==='outro')return drawOutro(sc,lt,p,m,th);
+  if(S.concept?.polaroid&&m){
+    c.fillStyle='#fdf6ec';c.fillRect(0,0,W,H);c.save();c.globalAlpha*=.25;drawMedia(m,p,'zoomIn',0,0,W,H);c.restore();
+    const pw=W*.8,ph=Math.min(H*.58,pw*1.1),px=W/2-pw/2,py=H*.24;const rot=((i%2)?1:-1)*.035;
+    c.save();c.translate(W/2,py+ph/2);c.rotate(rot*(1-E.out(clamp(lt/1.2,0,1))*.5));c.translate(-W/2,-(py+ph/2));
+    c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=24*U;c.shadowOffsetY=10*U;c.fillStyle='#fff';c.fillRect(px-18*U,py-18*U,pw+36*U,ph+110*U);c.shadowColor='transparent';
+    drawMedia(m,p,sc.motion,px,py,pw,ph);
+    c.fillStyle='#444';c.font=`700 ${38*U}px ${FS}`;c.textAlign='center';c.textBaseline='middle';c.fillText(sc.caption||'',W/2,py+ph+48*U);
+    c.fillStyle='rgba(255,226,154,.85)';c.save();c.translate(W/2,py-18*U);c.rotate(-.06);c.fillRect(-70*U,-18*U,140*U,36*U);c.restore();
+    c.restore();
+  }else{
+    if(m)drawMedia(m,p,sc.motion,0,0,W,H);else bgGradient(th,lt);
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.3,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    drawCaption(sc,lt,th);
+  }
+  if(sc.tint==='night'){c.fillStyle='rgba(10,25,70,.38)';c.fillRect(0,0,W,H)}
+  else if(sc.tint==='warm'){c.fillStyle='rgba(255,170,60,.13)';c.fillRect(0,0,W,H)}
+  else if(sc.tint==='rain'){c.fillStyle='rgba(40,70,90,.25)';c.fillRect(0,0,W,H)}
+}
+function drawVine(x0,y0,ang,len,prog,th,flip){
+  c.save();c.translate(x0,y0);c.rotate(ang);c.strokeStyle=th.p;c.lineWidth=6*U;c.lineCap='round';c.beginPath();
+  const N=40;const end=Math.floor(N*prog);for(let k=0;k<=end;k++){const s=k/N;const x=s*len,y=Math.sin(s*7)*24*U*(flip?-1:1);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+  for(let k=3;k<=end;k+=4){const s=k/N;const x=s*len,y=Math.sin(s*7)*24*U*(flip?-1:1);const g=clamp((prog*N-k)/6,0,1);drawLeaf(x,y,22*U*g,(k%8?1:-1)*.9+(flip?3.14:0),k%12?th.p:th.s)}
+  c.restore();
+}
+function drawIntro(sc,lt,p,m,th){
+  const d=INFO;
+  if(m){drawMedia(m,p,'zoomOut',0,0,W,H)}else bgGradient(th,lt);
+  const g=c.createLinearGradient(0,H*.2,0,H);g.addColorStop(0,'rgba(0,0,0,.05)');g.addColorStop(1,th.d+'ee');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const vp=E.out(clamp(lt/1.6,0,1));drawVine(-10*U,H*.08,.35,W*.6,vp,th,false);drawVine(W+10*U,H*.92,Math.PI+.35,W*.6,vp,th,true);
+  const portrait=H>W;const cy=portrait?H*.6:H*.52;
+  c.save();c.font=`800 ${(portrait?82:74)*U}px ${FH}`;c.textAlign='center';c.textBaseline='middle';
+  const lines=wrap((d.ten||'Ngôi nhà xanh').toUpperCase(),W*.86);const lh=84*U;
+  c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18*U;c.fillStyle='#fff';animText(lines,W/2,cy,lh,'wave',lt);c.shadowColor='transparent';
+  const ly=cy+lines.length*lh-30*U;const bp=E.out(clamp((lt-.8)/.6,0,1));c.strokeStyle=th.s;c.lineWidth=10*U;c.lineCap='round';c.beginPath();c.moveTo(W/2-160*U,ly);c.quadraticCurveTo(W/2,ly+14*U,W/2-160*U+320*U*bp,ly);c.stroke();
+  const sp=E.back(clamp((lt-1.1)/.5,0,1));
+  if(sc.caption){c.font=`700 ${34*U}px ${FB}`;const tw=c.measureText(sc.caption).width;c.save();c.translate(W/2,ly+60*U);c.scale(sp,sp);c.fillStyle=th.s;rr(-tw/2-26*U,-30*U,tw+52*U,60*U,30*U);c.fill();c.fillStyle=th.d;c.fillText(sc.caption,0,2*U);c.restore()}
+  const sub=d.slogan||d.vitri;if(sub){c.globalAlpha*=clamp((lt-1.5)/.5,0,1);c.font=`600 ${28*U}px ${FB}`;c.fillStyle='#fff';const sl=wrap(sub,W*.8);sl.forEach((l,i)=>c.fillText(l,W/2,ly+130*U+i*36*U))}
+  c.restore();
+}
+function drawOutro(sc,lt,p,m,th){
+  const d=INFO;
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,th.d);g.addColorStop(1,th.p);c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(m){c.save();c.globalAlpha*=.28;drawMedia(m,p,'zoomIn',0,0,W,H);c.restore()}
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2+lt*.25;drawLeaf(W/2+Math.cos(a)*W*.42,H*.45+Math.sin(a)*W*.42,(16+(k%3)*8)*U,a+1.57,k%2?th.s:th.p)}
+  c.save();c.textAlign='center';c.textBaseline='middle';const cy=H*.36;
+  const p1=E.back(clamp((lt-.1)/.5,0,1));c.save();c.translate(W/2,cy);c.scale(p1,p1);c.font=`800 ${60*U}px ${FH}`;c.fillStyle=th.s;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14*U;
+  wrap(sc.caption||'Hẹn gặp bạn!',W*.85).forEach((l,i)=>c.fillText(l,0,i*64*U));c.restore();
+  c.globalAlpha*=clamp((lt-.5)/.5,0,1);c.font=`800 ${46*U}px ${FH}`;c.fillStyle='#fff';wrap(d.ten||'',W*.85).forEach((l,i)=>c.fillText(l,W/2,cy+110*U+i*50*U));
+  if(d.hotline){const pul=1+Math.sin(lt*5)*.04;c.save();c.translate(W/2,cy+230*U);c.scale(pul,pul);c.font=`800 ${44*U}px ${FH}`;const tw=c.measureText(d.hotline).width;
+    c.fillStyle=th.a;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=16*U;rr(-tw/2-50*U,-46*U,tw+100*U,92*U,46*U);c.fill();c.shadowColor='transparent';c.fillStyle='#fff';c.fillText(d.hotline,0,4*U);
+    c.font=`700 ${20*U}px ${FB}`;c.fillText('HOTLINE · ĐẶT LỊCH THAM QUAN',0,-64*U);c.restore()}
+  c.font=`600 ${26*U}px ${FB}`;c.fillStyle='rgba(255,255,255,.9)';const info=[d.vitri,d.cdt?'Chủ đầu tư: '+d.cdt:''].filter(Boolean);let yy=cy+340*U;info.forEach(l=>{wrap(l,W*.85).forEach(ll=>{c.fillText(ll,W/2,yy);yy+=33*U});yy+=8*U});
+  c.restore();
+}
+
+/* ---- chuyển cảnh ---- */
+function drawTransition(i,lta,ltb,p,type){
+  const e=E.inOut(p);
+  switch(type){
+    case 'slide':c.save();c.translate(-W*e,0);drawScene(i,lta);c.restore();c.save();c.translate(W*(1-e),0);drawScene(i+1,ltb);c.restore();break;
+    case 'whip':{const e2=p<.5?Math.pow(p*2,3)/2:1-Math.pow((1-p)*2,3)/2;c.save();c.translate(-W*e2,0);drawScene(i,lta);c.restore();c.save();c.translate(W*(1-e2),0);drawScene(i+1,ltb);c.restore();c.fillStyle=`rgba(255,255,255,${Math.sin(p*Math.PI)*.25})`;c.fillRect(0,0,W,H);break}
+    case 'slideUp':c.save();c.translate(0,-H*e*.3);drawScene(i,lta);c.restore();c.save();c.translate(0,H*(1-e));drawScene(i+1,ltb);c.restore();break;
+    case 'circle':{drawScene(i,lta);c.save();c.beginPath();const r=e*Math.hypot(W,H)/2;c.arc(W/2,H/2,r,0,7);c.clip();drawScene(i+1,ltb);c.restore();c.strokeStyle=theme().s;c.lineWidth=14*U*(1-e)+2;c.beginPath();c.arc(W/2,H/2,r,0,7);c.stroke();break}
+    case 'leaf':{drawScene(i,lta);const th=theme();const edge=-W*.4+e*W*1.8;c.save();c.beginPath();c.moveTo(-10,-10);
+      for(let y=0;y<=H+20;y+=20*U){c.lineTo(edge-y*.35+Math.sin(y/(60*U)+p*6)*24*U,y)}c.lineTo(-10,H+20);c.closePath();c.clip();drawScene(i+1,ltb);c.restore();
+      for(let y=0;y<=H;y+=70*U){drawLeaf(edge-y*.35+Math.sin(y/(60*U)+p*6)*24*U,y,30*U,y*.01+p*3,(y/(70*U))%2<1?th.p:th.s)}break}
+    case 'blinds':{drawScene(i,lta);const n=7;c.save();c.beginPath();for(let k=0;k<n;k++){const bw=W/n;const ww=bw*clamp(e*1.6-k*.08,0,1);c.rect(k*bw+(bw-ww)/2,0,ww,H)}c.clip();drawScene(i+1,ltb);c.restore();break}
+    case 'zoom':{c.save();c.translate(W/2,H/2);c.scale(1+e*.6,1+e*.6);c.translate(-W/2,-H/2);drawScene(i,lta);c.restore();c.save();c.globalAlpha=e;c.translate(W/2,H/2);const s=1.25-.25*e;c.scale(s,s);c.translate(-W/2,-H/2);drawScene(i+1,ltb);c.restore();break}
+    default:drawScene(i,lta);c.save();c.globalAlpha=e;drawScene(i+1,ltb);c.restore();
+  }
+}
+
+/* ---- hạt hiệu ứng ---- */
+let PART=null;
+function initParticles(){const r=mulberry32(S.seed||7);const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  PART={leaves:mk(16,()=>({x:r(),y:r()*1.2,spd:.05+r()*.07,sw:.02+r()*.04,ph:r()*6.3,rot:r()*6.3,rs:(r()-.5)*2.4,sz:10+r()*16,ci:Math.floor(r()*5)})),
+    bokeh:mk(14,()=>({x:r(),y:r(),r:20+r()*60,spd:.01+r()*.025,ph:r()*6.3})),fire:mk(26,()=>({x:r(),y:.3+r()*.7,ph:r()*6.3,sp:.5+r()})),
+    bfly:mk(3,(i)=>({ph:r()*6.3,ax:.3+r()*.15,ay:.15+r()*.15,cy:.3+r()*.35,sp:.15+r()*.1,col:i})),petals:mk(18,()=>({x:r(),y:r()*1.2,spd:.04+r()*.05,sw:.03+r()*.04,ph:r()*6.3,rot:r()*6.3,rs:(r()-.5)*3,sz:6+r()*8})),
+    rain:mk(90,()=>({x:r()*1.2,y:r(),sp:1.2+r()*.8,l:.03+r()*.03}))}}
+function drawFx(t,list,th){
+  if(!$('#optFx').checked||!PART)return;
+  const cols=[th.p,th.s,'#7ed957','#3a9d5d',th.a];
+  list.forEach(fx=>{
+    if(fx==='leaves'||fx==='leaves2'){const arr=fx==='leaves2'?PART.leaves.slice(0,8):PART.leaves.slice(0,fx==='leaves'&&S.concept?.id==='chiec-la'?16:9);
+      arr.forEach((L,k)=>{const y=(((L.y+t*L.spd+(fx==='leaves2'?.5:0))%1.2)-.1)*H;const x=(L.x+(fx==='leaves2'?.37:0))%1*W+Math.sin(t*1.3+L.ph)*L.sw*W;drawLeaf(x,y,L.sz*U*(fx==='leaves2'?1.4:1),L.rot+t*L.rs,cols[L.ci]+'dd')})}
+    if(fx==='petals'){PART.petals.forEach(L=>{const y=(((L.y+t*L.spd)%1.2)-.1)*H;const x=L.x*W+Math.sin(t*1.5+L.ph)*L.sw*W;c.save();c.translate(x,y);c.rotate(L.rot+t*L.rs);c.fillStyle='rgba(255,192,203,.9)';c.beginPath();c.ellipse(0,0,L.sz*U,L.sz*U*.55,0,0,7);c.fill();c.restore()})}
+    if(fx==='bokeh'){c.save();c.globalCompositeOperation='lighter';PART.bokeh.forEach(b=>{const y=((b.y-t*b.spd)%1+1)%1*H;const x=b.x*W+Math.sin(t*.5+b.ph)*20*U;const g=c.createRadialGradient(x,y,0,x,y,b.r*U);g.addColorStop(0,'rgba(255,255,220,.18)');g.addColorStop(1,'rgba(255,255,220,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,b.r*U,0,7);c.fill()});c.restore()}
+    if(fx==='sunrays'){c.save();c.globalCompositeOperation='lighter';const cx0=W*.92,cy0=-H*.04;for(let k=0;k<7;k++){const a=Math.PI*.55+k*.13+Math.sin(t*.3)*.04;c.fillStyle=`rgba(255,240,170,${.06+.03*Math.sin(t+k)})`;c.beginPath();c.moveTo(cx0,cy0);c.lineTo(cx0+Math.cos(a-.03)*H*1.4,cy0+Math.sin(a-.03)*H*1.4);c.lineTo(cx0+Math.cos(a+.03)*H*1.4,cy0+Math.sin(a+.03)*H*1.4);c.fill()}
+      const g=c.createRadialGradient(cx0,cy0,0,cx0,cy0,W*.5);g.addColorStop(0,'rgba(255,245,200,.45)');g.addColorStop(1,'rgba(255,245,200,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+    if(fx==='fireflies'){c.save();c.globalCompositeOperation='lighter';PART.fire.forEach(f=>{const x=(f.x||((f.ph*13)%1))*W+Math.sin(t*f.sp+f.ph)*40*U;const y=f.y*H+Math.cos(t*f.sp*.8+f.ph)*30*U;const a=.4+.6*Math.max(0,Math.sin(t*2*f.sp+f.ph));const g=c.createRadialGradient(x,y,0,x,y,14*U);g.addColorStop(0,`rgba(230,255,140,${a})`);g.addColorStop(1,'rgba(230,255,140,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,14*U,0,7);c.fill()});c.restore()}
+    if(fx==='butterflies'){PART.bfly.forEach(b=>{const tt=t*b.sp+b.ph;const x=W*(.5+Math.sin(tt*2)*b.ax);const y=H*(b.cy+Math.sin(tt*3.1)*b.ay*.5);const fl=Math.abs(Math.sin(t*14+b.ph));const col=[th.a,th.s,'#ffffff'][b.col];c.save();c.translate(x,y);c.rotate(Math.cos(tt*2)*.4);c.fillStyle=col;
+      [-1,1].forEach(sd=>{c.save();c.scale(sd*(.25+fl*.75),1);c.beginPath();c.ellipse(10*U,-6*U,12*U,9*U,-.5,0,7);c.ellipse(8*U,7*U,8*U,6*U,.5,0,7);c.fill();c.restore()});c.fillStyle='#333';c.fillRect(-1.5*U,-9*U,3*U,18*U);c.restore()})}
+    if(fx==='rain'){c.save();c.strokeStyle='rgba(220,240,255,.55)';c.lineWidth=2*U;c.beginPath();PART.rain.forEach(d=>{const y=((d.y+t*d.sp)%1)*H;const x=d.x*W-y*.15;c.moveTo(x,y);c.lineTo(x-d.l*H*.15,y+d.l*H)});c.stroke();c.restore()}
+  });
+}
+
+/* ---- khung theo ý tưởng ---- */
+function drawFrame(i,t,lt,th){
+  const sc=S.scenes[i];const fr=S.concept?.frame;const d=INFO;if(!fr||sc.kind!=='body'&&fr!=='news'&&fr!=='rec'&&fr!=='doc')return;
+  c.save();c.textBaseline='middle';
+  if(fr==='clock'&&sc.badge){const p=E.back(clamp((lt-.05)/.5,0,1));c.translate(40*U+90*U,H*(H>W?.06:.08)+40*U);c.scale(p,p);c.fillStyle='rgba(255,255,255,.92)';rr(-90*U,-36*U,180*U,72*U,36*U);c.fill();
+    const night=sc.tint==='night';c.fillStyle=night?'#4b5bbd':'#f5b301';c.beginPath();c.arc(-52*U,0,18*U,0,7);c.fill();if(night){c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.arc(-44*U,-6*U,16*U,0,7);c.fill()}
+    c.fillStyle=th.d;c.font=`800 ${36*U}px ${FH}`;c.textAlign='left';c.fillText(sc.badge,-26*U,3*U)}
+  if(fr==='countdown'&&sc.badge){const p=E.elastic(clamp((lt-.05)/.9,0,1));const x=W-110*U,y=H*(H>W?.3:.3);c.translate(x,y);c.scale(p,p);c.fillStyle=th.a;c.beginPath();c.arc(0,0,78*U,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=6*U;c.stroke();
+    c.fillStyle='#fff';c.font=`800 ${84*U}px ${FH}`;c.textAlign='center';c.fillText(sc.badge,0,8*U);c.font=`800 ${20*U}px ${FB}`;c.fillText('LÝ DO',0,-52*U)}
+  if(fr==='news'){const bh=64*U,y=H-bh;c.fillStyle=th.d;c.fillRect(0,y,W,bh);c.fillStyle=th.a;c.fillRect(0,y,200*U,bh);c.fillStyle='#fff';c.font=`800 ${24*U}px ${FB}`;c.textAlign='center';c.fillText('TIN XANH',100*U,y+bh/2);
+    c.save();c.beginPath();c.rect(200*U,y,W-200*U,bh);c.clip();const tk=`${d.ten||'Dự án xanh'} • ${(d.ti.length?d.ti:DEFAULT_AMEN).join(' • ')} • ${d.vitri||''} • Hotline ${d.hotline||''} • `;c.font=`600 ${24*U}px ${FB}`;c.textAlign='left';const tw=c.measureText(tk).width;let x=200*U+20*U-((t*120*U)%tw);while(x<W){c.fillText(tk,x,y+bh/2);x+=tw}c.restore();
+    c.fillStyle='#e11d48';rr(28*U,H*(H>W?.05:.06),120*U,46*U,8*U);c.fill();c.fillStyle='#fff';c.font=`800 ${24*U}px ${FB}`;c.textAlign='left';c.globalAlpha=.6+.4*Math.abs(Math.sin(t*3));c.beginPath();c.arc(50*U,H*(H>W?.05:.06)+23*U,7*U,0,7);c.fill();c.globalAlpha=1;c.fillText('LIVE',64*U,H*(H>W?.05:.06)+24*U);
+    c.fillStyle='rgba(255,255,255,.92)';rr(W-210*U,H*(H>W?.05:.06),182*U,46*U,8*U);c.fill();c.fillStyle=th.d;c.textAlign='center';c.fillText('☀ Mát rượi',W-119*U,H*(H>W?.05:.06)+24*U)}
+  if(fr==='rec'){const y0=H*(H>W?.055:.07);c.fillStyle='#ef4444';c.globalAlpha=Math.sin(t*4)>0?1:.25;c.beginPath();c.arc(48*U,y0,10*U,0,7);c.fill();c.globalAlpha=1;c.fillStyle='#fff';c.font=`800 ${26*U}px ${FB}`;c.textAlign='left';c.fillText('REC',66*U,y0+2*U);
+    c.textAlign='right';c.font=`600 ${24*U}px ${FB}`;c.fillText('00:'+fmt(t).padStart(5,'0'),W-40*U,y0+2*U);
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=4*U;const m=26*U,l=50*U;[[m,m+40*U,1,1],[W-m,m+40*U,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([x,y,sx,sy])=>{c.beginPath();c.moveTo(x,y+sy*l);c.lineTo(x,y);c.lineTo(x+sx*l,y);c.stroke()});
+    c.fillStyle='#fff';c.textAlign='left';c.font=`700 ${20*U}px ${FB}`;c.fillText('◉ '+(d.ten||'check-in'),40*U,H-50*U)}
+  if(fr==='player'){const ph=130*U,pw=W*.88,px=(W-pw)/2,py=H*(H>W?.62:.6);const p=E.out(clamp((lt-.1)/.5,0,1));c.globalAlpha=p;c.fillStyle='rgba(15,25,20,.72)';rr(px,py,pw,ph,24*U);c.fill();
+    c.fillStyle=th.s;rr(px+16*U,py+16*U,98*U,98*U,14*U);c.fill();for(let k=0;k<5;k++){const hh=(14+Math.abs(Math.sin(t*6+k))*40)*U;c.fillStyle=th.d;c.fillRect(px+30*U+k*16*U,py+65*U-hh/2,10*U,hh)}
+    c.fillStyle='#fff';c.font=`800 ${28*U}px ${FH}`;c.textAlign='left';c.fillText((sc.caption||'').slice(0,30),px+130*U,py+42*U);c.font=`600 ${19*U}px ${FB}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText((d.mc||'')+' · '+(d.ten||'Playlist xanh'),px+130*U,py+72*U);
+    const it=S.tl.items[i];const pr=clamp(lt/it.dur,0,1);c.fillStyle='rgba(255,255,255,.3)';rr(px+130*U,py+96*U,pw-160*U,6*U,3*U);c.fill();c.fillStyle=th.s;rr(px+130*U,py+96*U,(pw-160*U)*pr,6*U,3*U);c.fill();c.beginPath();c.arc(px+130*U+(pw-160*U)*pr,py+99*U,9*U,0,7);c.fill()}
+  if(fr==='doc'){const bh=H>W?H*.07:H*.1;c.fillStyle='#000';c.fillRect(0,0,W,bh);c.fillRect(0,H-bh,W,bh);c.fillStyle='rgba(255,255,255,.7)';c.font=`600 ${18*U}px ${FB}`;c.textAlign='right';c.fillText('THẾ GIỚI XANH · TẬP '+(1+(S.seed%9)),W-30*U,bh/2)}
+  c.restore();
+}
+function drawSubs(t,i,th){
+  if(!$('#optSubs').checked)return;const s=subAt(t);if(!s)return;
+  c.save();c.font=`700 ${34*U}px ${FB}`;const lines=wrap(s,W*.84);const lh=44*U;const fr=S.concept?.frame;
+  let by=H*(H>W?.8:.82);if(fr==='news')by=H-64*U-lines.length*lh-40*U;if(fr==='doc')by=H*(H>W?.84:.78)-lines.length*lh;if(fr==='player'&&S.scenes[i]?.kind==='body')by=H*(H>W?.62:.6)-lines.length*lh-40*U;
+  if(S.scenes[i]?.kind==='outro')by=H*.86;
+  const tw=Math.max(...lines.map(l=>c.measureText(l).width));c.fillStyle='rgba(0,0,0,.5)';rr(W/2-tw/2-22*U,by-12*U,tw+44*U,lines.length*lh+20*U,18*U);c.fill();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='top';lines.forEach((l,k)=>c.fillText(l,W/2,by+k*lh));c.restore();
+}
+function drawBar(t,th){
+  if(!$('#optBar').checked||!S.tl)return;const n=S.scenes.length,gap=6*U,m=24*U,y=14*U,w=(W-2*m-gap*(n-1))/n;
+  S.tl.items.forEach((it,k)=>{const x=m+k*(w+gap);c.fillStyle='rgba(255,255,255,.35)';rr(x,y,w,6*U,3*U);c.fill();const pr=clamp((t-it.start)/it.dur,0,1);if(pr>0){c.fillStyle='#fff';rr(x,y,w*pr,6*U,3*U);c.fill()}});
+}
+function sceneIndexAt(t){const it=S.tl.items;for(let k=0;k<it.length;k++){if(t<it[k].start+it[k].dur)return k}return it.length-1}
+const activeVids=new Set();
+function syncVideo(i,lt){const m=sceneMedia(S.scenes[i]);if(!m||m.type!=='video')return;const el=m.el;activeVids.add(el);
+  if(P.playing){if(el.paused){const d=el.duration||1;try{el.currentTime=Math.max(0,lt)%d}catch(e){}el.play().catch(()=>{})}}
+  else{const d=el.duration||1;const want=Math.max(0,lt)%d;if(Math.abs(el.currentTime-want)>.3){try{el.currentTime=want}catch(e){}}}}
+let INFO=null;
+function render(t){
+  setSize();INFO=readInfo();if(!S.scenes.length){c.fillStyle=THEMES['la-non'].d;c.fillRect(0,0,W,H);c.fillStyle='#c8f560';c.font=`800 ${44*U}px ${FH}`;c.textAlign='center';c.textBaseline='middle';c.fillText('Nhà Xanh Studio',W/2,H/2-20*U);c.font=`600 ${24*U}px ${FB}`;c.fillStyle='#fff';c.fillText('Thêm tư liệu → 🎲 Ý tưởng mới',W/2,H/2+30*U);return}
+  if(!S.tl)buildTimeline();const th=theme();const i=sceneIndexAt(t);const it=S.tl.items[i];const lt=t-it.start;
+  activeVids.clear();syncVideo(i,lt);
+  c.save();c.globalAlpha=1;c.setTransform(1,0,0,1,0,0);
+  const next=S.scenes[i+1];const tStart=it.start+it.dur-TR_T;
+  if(next&&t>tStart){syncVideo(i+1,t-S.tl.items[i+1].start);drawTransition(i,lt,t-S.tl.items[i+1].start,(t-tStart)/TR_T,S.scenes[i].transition)}else drawScene(i,lt);
+  c.restore();
+  const cur=next&&t>tStart+TR_T/2?i+1:i;const sc=S.scenes[cur];
+  drawFx(t,sc.fx||S.concept?.fx||['leaves'],th);
+  drawFrame(cur,t,t-S.tl.items[cur].start,th);
+  drawSubs(t,cur,th);drawBar(t,th);
+  S.media.forEach(m=>{if(m.type==='video'&&m.el&&!activeVids.has(m.el)&&!m.el.paused)m.el.pause()});
+  $('#time').textContent=fmt(t)+' / '+fmt(S.tl.total);
+}
+let previewT=0;
+function refreshPreview(t){if(t!==undefined)previewT=t;if(S.scenes.length)buildTimeline();previewT=Math.min(previewT,S.tl?.total||0);$('#seek').value=previewT;if(!P.playing)requestAnimationFrame(()=>render(previewT))}
+['aspect','quality','theme','optSubs','optFx','optBar'].forEach(id=>$('#'+id).addEventListener('change',()=>refreshPreview()));
+$('#seek').oninput=()=>{if(P.playing)stopPlayback();previewT=+$('#seek').value;render(previewT)};
+
+/* =================== NHẠC NỀN TỰ SÁNG TÁC =================== */
+async function generateMusic(dur,seed){
+  // Tổng hợp trực tiếp bằng JS (nhanh): đàn ukulele kiểu Karplus-Strong, marimba, bass, trống nhẹ
+  const sr=44100,N=Math.ceil(sr*dur);const buf=ac().createBuffer(2,N,sr);const L=buf.getChannelData(0),R=buf.getChannelData(1);
+  const r=mulberry32(seed);
+  const bpm=98+Math.floor(r()*22),bt=60/bpm,bar=bt*4;const root=[57,58,60,62,63,65][Math.floor(r()*6)];
+  const PROGS=[[0,7,9,5],[0,5,7,5],[9,5,0,7],[0,9,5,7],[5,7,0,9],[0,4,9,5],[0,2,5,7]];const prog=PROGS[Math.floor(r()*PROGS.length)];
+  const minor=o=>[9,4,2,11].includes(o%12);const mf=n=>440*Math.pow(2,(n-69)/12);
+  const cache={};
+  function pluckWave(n){const k='p'+n;if(cache[k])return cache[k];const P=Math.max(2,Math.round(sr/mf(n)));const out=new Float32Array(Math.floor(sr*.6));const rb=mulberry32(n*7919+1);
+    const line=new Float32Array(P);let prev=0;for(let i=0;i<P;i++){const x=rb()*2-1;prev=prev*.5+x*.5;line[i]=prev}
+    let idx=0;for(let i=0;i<out.length;i++){const cur=line[idx],nx=line[(idx+1)%P];line[idx]=.4985*(cur+nx);out[i]=cur;idx=(idx+1)%P}
+    const fl=Math.floor(sr*.08);for(let i=0;i<fl;i++)out[out.length-1-i]*=i/fl;return cache[k]=out}
+  function sineWave(key,f,len,decay,partial){if(cache[key])return cache[key];const out=new Float32Array(Math.floor(sr*len));const w=2*Math.PI*f/sr;
+    for(let i=0;i<out.length;i++){const t=i/sr;out[i]=Math.sin(w*i)*Math.exp(-t*decay)*Math.min(1,i/60)+(partial?Math.sin(w*4*i)*Math.exp(-t*decay*5)*.3:0)}return cache[key]=out}
+  const kickW=(()=>{const out=new Float32Array(Math.floor(sr*.22));let ph=0;for(let i=0;i<out.length;i++){const t=i/sr;const f=45+95*Math.exp(-t*25);ph+=2*Math.PI*f/sr;out[i]=Math.sin(ph)*Math.exp(-t*14)}return out})();
+  const noiseW=(len,dec,hp)=>{const out=new Float32Array(Math.floor(sr*len));const rn=mulberry32(len*1e5|0);let p=0;for(let i=0;i<out.length;i++){const x=rn()*2-1;const y=hp?x-p:x*.6+p*.4;p=x;out[i]=y*Math.exp(-(i/sr)*dec)}return out};
+  const hatW=noiseW(.05,70,true),snapW=noiseW(.14,26,false);
+  function add(w,t,g,pan=0){const s0=Math.floor(t*sr);if(s0>=N)return;const a=(pan+1)*Math.PI/4,gl=g*Math.cos(a),gr=g*Math.sin(a);const n=Math.min(w.length,N-s0);for(let i=0;i<n;i++){const v=w[i];L[s0+i]+=v*gl;R[s0+i]+=v*gr}}
+  const STRUM=[[0,1,1.5,2.5,3,3.5],[0,1,2,2.5,3.5],[0,.5,1.5,2,3],[0,1.5,2,3,3.5]];const strum=STRUM[Math.floor(r()*STRUM.length)];
+  const PENTA=[0,2,4,7,9,12,14,16];const motifA=Array.from({length:8},()=>r()<.7?PENTA[Math.floor(r()*PENTA.length)]:null);const motifB=Array.from({length:8},()=>r()<.6?PENTA[Math.floor(r()*PENTA.length)]:null);
+  const bars=Math.ceil(dur/bar);
+  for(let b=0;b<bars;b++){const t0=b*bar;const off=prog[b%4];const cr=root+off;const third=minor(off)?3:4;const chord=[cr+12,cr+12+third,cr+19,cr+24];
+    strum.forEach((s,k)=>{const tt=t0+s*bt;const down=k%2===0;chord.forEach((n,j)=>add(pluckWave(n),tt+(down?j:chord.length-1-j)*.012,down?.2:.13,(j-1.5)*.2))});
+    add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0,.4);if(r()<.6)add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0+bt*2,.32);
+    if(b>=2){add(kickW,t0,.5);add(kickW,t0+bt*2,.5);if(b%4===3)add(kickW,t0+bt*3.5,.35);for(let k=0;k<8;k++)add(hatW,t0+k*bt/2,k%2?.08:.13,.3);add(snapW,t0+bt,.22,-.1);add(snapW,t0+bt*3,.22,-.1)}
+    if(b>=4){const mot=(Math.floor(b/2)%2)?motifB:motifA;const oct=(Math.floor(b/8)%2)?12:0;mot.forEach((n,k)=>{if(n!==null){const nn=root+12+n+oct;add(sineWave('m'+nn,mf(nn),.8,6,true),t0+k*bt/2,.22,.25)}})}
+  }
+  let peak=0;for(let i=0;i<N;i++){const a=Math.abs(L[i]),b2=Math.abs(R[i]);if(a>peak)peak=a;if(b2>peak)peak=b2}
+  const g=peak>0?.8/peak:1;const fi=sr*1.2,fo=sr*2.5;
+  for(let i=0;i<N;i++){let e=g;if(i<fi)e*=i/fi;if(i>N-fo)e*=(N-i)/fo;L[i]=Math.tanh(L[i]*e*1.1);R[i]=Math.tanh(R[i]*e*1.1)}
+  await sleep(0);return buf;
+}
+async function ensureMusic(){
+  const mode=$('#musicMode').value;if(mode==='none')return null;if(mode==='file')return S.musicFile;
+  const need=(S.tl?.total||20)+2;if(S.musicBuf&&S.musicBuf.duration>=need-.01&&S.musicBuf._seed===S.musicSeed&&S.musicSeed)return S.musicBuf;
+  if(!S.musicSeed){S.musicSeed=((Math.random()*1e9)|0)+1}
+  status('Đang sáng tác nhạc nền…');const b=await generateMusic(need,S.musicSeed);b._seed=S.musicSeed;S.musicBuf=b;status('Đã có nhạc nền mới.');$('#musicInfo').textContent='Giai điệu #'+(S.musicSeed%10000);return b;
+}
+$('#newMusic').onclick=async()=>{S.musicSeed=((Math.random()*1e9)|0)+1;S.musicBuf=null;if(S.scenes.length){buildTimeline();await ensureMusic()}else $('#musicInfo').textContent='Giai điệu mới sẽ dùng khi xem thử'};
+$('#musicMode').onchange=()=>{if($('#musicMode').value==='file')$('#musicIn').click()};
+$('#musicIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.musicFile=await ac().decodeAudioData(await f.arrayBuffer());$('#musicInfo').textContent='🎵 '+f.name}catch(er){alert('Không đọc được file nhạc')}};
+
+/* =================== PHÁT & XUẤT =================== */
+const P={playing:false,T0:0,from:0,nodes:[],raf:0,recDest:null,onEnd:null,lastScene:-1,record:false};
+async function startPlayback(from=0,record=false){
+  if(!S.scenes.length)return;const A=ac();buildTimeline();
+  const music=await ensureMusic();
+  const master=A.createGain();master.connect(A.destination);if(record&&P.recDest)master.connect(P.recDest);
+  P.nodes=[master];const T0=A.currentTime+.15-from;P.T0=T0;P.from=from;P.record=record;
+  const vVol=+$('#voiceVol').value,mVol=+$('#musicVol').value;
+  const vg=A.createGain();vg.gain.value=vVol;vg.connect(master);P.nodes.push(vg);
+  const startBuf=(buf,at,dest)=>{const s=A.createBufferSource();s.buffer=buf;s.connect(dest);const now=A.currentTime+.05;if(at>=now)s.start(at);else if(now-at<buf.duration)s.start(now,now-at);else return;P.nodes.push(s)};
+  if(S.fullVoice)startBuf(S.fullVoice,T0+VOICE_LEAD,vg);
+  else S.scenes.forEach((sc,k)=>{if(sc.voice)startBuf(sc.voice,T0+S.tl.items[k].start+VOICE_LEAD,vg)});
+  if(music){const mg=A.createGain();mg.connect(master);P.nodes.push(mg);mg.gain.setValueAtTime(mVol,A.currentTime);
+    const wins=S.fullVoice?[{s:VOICE_LEAD,e:VOICE_LEAD+S.fullVoice.duration}]:S.scenes.map((sc,k)=>sc.voice?{s:S.tl.items[k].start+VOICE_LEAD,e:S.tl.items[k].start+VOICE_LEAD+sc.voice.duration}:null).filter(Boolean);
+    const duck=mVol*.32;wins.forEach(w=>{const a=T0+w.s,b=T0+w.e;if(b<A.currentTime)return;mg.gain.setTargetAtTime(duck,Math.max(A.currentTime,a-.25),.08);mg.gain.setTargetAtTime(mVol,Math.max(A.currentTime,b+.05),.25)});
+    mg.gain.setTargetAtTime(0,T0+S.tl.total-1.2,.4);
+    const s=A.createBufferSource();s.buffer=music;s.loop=music.duration<S.tl.total;s.connect(mg);s.start(A.currentTime+.05,Math.max(0,(A.currentTime+.05-T0))%music.duration);P.nodes.push(s)}
+  P.playing=true;P.lastScene=-1;$('#playBtn').textContent='⏸ Dừng';
+  const loop=()=>{if(!P.playing)return;const t=A.currentTime-T0;
+    if(t>=S.tl.total){render(S.tl.total-.01);stopPlayback(true);return}
+    if(t>=0){render(t);$('#seek').value=t;previewT=t;
+      const i=sceneIndexAt(t);if(i!==P.lastScene){P.lastScene=i;if(!record&&!S.fullVoice&&!S.scenes[i].voice&&$('#wsPreview').checked&&t-S.tl.items[i].start<1)setTimeout(()=>{if(P.playing)speak(S.scenes[i].text)},VOICE_LEAD*1000)}}
+    P.raf=requestAnimationFrame(loop)};
+  loop();
+}
+function stopPlayback(ended){
+  P.playing=false;cancelAnimationFrame(P.raf);P.nodes.forEach(n=>{try{n.stop?n.stop():0}catch(e){}try{n.disconnect()}catch(e){}});P.nodes=[];
+  if('speechSynthesis' in window)speechSynthesis.cancel();S.media.forEach(m=>{if(m.type==='video'&&m.el)m.el.pause()});
+  $('#playBtn').textContent='▶ Xem thử';if(ended){previewT=0}const cb=P.onEnd;P.onEnd=null;if(cb)cb();
+}
+$('#playBtn').onclick=async()=>{if(P.playing){stopPlayback();return}if(!S.scenes.length){generateScript();}const from=previewT>=S.tl.total-.1?0:previewT;await startPlayback(from,false)};
+function pickMime(){const list=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.4D401F,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return list.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
+$('#exportBtn').onclick=async()=>{
+  if(P.playing)stopPlayback();if(!S.scenes.length)return alert('Tạo kịch bản trước nha (tab ③).');
+  if(!window.MediaRecorder||!cv.captureStream)return alert('Trình duyệt chưa hỗ trợ xuất video. Hãy dùng Chrome, Edge hoặc Firefox bản mới.');
+  const hasVoice=S.fullVoice||S.scenes.some(s=>s.voice);
+  if(!hasVoice&&!confirm('Chưa có giọng đọc nào được thu hoặc tạo (giọng trình duyệt không ghi được vào file video).\n\nVẫn xuất video chỉ có nhạc nền và phụ đề?'))return;
+  const missing=S.scenes.filter(s=>!s.voice).length;if(hasVoice&&!S.fullVoice&&missing&&!confirm(`Có ${missing} cảnh chưa có giọng đọc. Vẫn xuất?`))return;
+  const A=ac();let stream;try{stream=cv.captureStream(30)}catch(e){return alert('Không thể ghi video: có ảnh hoặc video từ link bị chặn bảo mật (CORS). Hãy tải file đó về máy rồi kéo thả vào.\n\n'+e.message)}
+  P.recDest=A.createMediaStreamDestination();
+  const ms=new MediaStream([...stream.getVideoTracks(),...P.recDest.stream.getAudioTracks()]);
+  const mime=pickMime();const q=+$('#quality').value;
+  let rec;try{rec=new MediaRecorder(ms,mime?{mimeType:mime,videoBitsPerSecond:q>=1080?9e6:5e6,audioBitsPerSecond:192000}:undefined)}catch(e){rec=new MediaRecorder(ms)}
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const btn=$('#exportBtn');btn.disabled=true;btn.textContent='⏺ Đang ghi…';status('Đang dựng video theo thời gian thực, đừng chuyển tab nha…');
+  rec.onstop=()=>{const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
+    const name=`${slug(readInfo().ten)}-${S.concept?.id||'video'}-${new Date().toISOString().slice(0,10)}.${ext}`;const url=URL.createObjectURL(blob);
+    $('#dl').innerHTML=`✅ Xong! <a href="${url}" download="${name}">⬇ Tải ${name}</a> (${(blob.size/1048576).toFixed(1)} MB)<br><video src="${url}" controls style="width:100%;margin-top:8px;border-radius:10px;max-height:300px"></video>`;
+    btn.disabled=false;btn.textContent='🎬 Xuất video';status(`Đã xuất ${ext.toUpperCase()} ${fmt(S.tl.total)}.`);P.recDest=null};
+  P.onEnd=()=>setTimeout(()=>rec.state!=='inactive'&&rec.stop(),400);
+  previewT=0;render(0);rec.start(500);await startPlayback(0,true);
+};
+function srt(){buildTimeline();let n=1,out='';const f=s=>{const ms=Math.round(s*1000);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,se=Math.floor(ms/1000)%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(se).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`};
+  S.scenes.forEach((sc,i)=>{const w=voiceWindow(i);const ch=chunksOf(sc.text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;ch.forEach(cc=>{const d=(w.e-w.s)*cc.length/tot;out+=`${n++}\n${f(acc)} --> ${f(acc+d)}\n${cc}\n\n`;acc+=d})});return out}
+$('#srtBtn').onclick=()=>{if(!S.scenes.length)return;download(slug(readInfo().ten)+'.srt',new Blob([srt()],{type:'text/plain'}))};
+$('#txtBtn').onclick=()=>{if(!S.scenes.length)return;buildTimeline();const t=`Ý tưởng: ${S.concept?.name}\n\n`+S.scenes.map((s,i)=>`[${fmt(S.tl.items[i].start)}] ${s.kind==='intro'?'MỞ ĐẦU':s.kind==='outro'?'KẾT':'CẢNH '+i} | ${s.caption}\n${s.text}`).join('\n\n');download(slug(readInfo().ten)+'-kich-ban.txt',new Blob([t],{type:'text/plain'}))};
+
+/* =================== BẢNG REPO =================== */
+const REPOS=[
+ ['mifi/editly','Node.js + ffmpeg','Dựng video từ file JSON: ảnh, video, chữ, chuyển cảnh, nhạc nền. Rất hợp để dựng slideshow căn hộ hàng loạt trên máy chủ.',5,'Dựng video'],
+ ['harry0703/MoneyPrinterTurbo','Python','Tự viết kịch bản bằng AI, tạo giọng đọc, phụ đề và nhạc nền, ghép tư liệu thành video ngắn. Có dùng được tư liệu tự quay. Giọng đọc tiếng Việt lấy qua Edge TTS (giọng nữ HoaiMy, không phải giọng miền Nam rõ).',4,'AI trọn gói'],
+ ['linyqh/NarratoAI','Python','Dùng AI xem video rồi viết lời bình và tự cắt ghép. Hợp với video tự quay dài cần rút gọn thành clip.',3,'AI bình luận'],
+ ['gyoridavid/short-video-maker','TypeScript, Remotion','Tạo video ngắn từ văn bản qua REST API hoặc MCP. Giọng Kokoro chủ yếu tiếng Anh, cần thay bằng TTS tiếng Việt.',3,'Tự động hóa'],
+ ['remotion-dev/remotion','React','Viết video bằng code React. Hợp để làm template thương hiệu riêng có chuyển động đẹp. Lưu ý giấy phép: công ty lớn phải trả phí.',4,'Framework'],
+ ['OpenCut-app/OpenCut','TypeScript, trình duyệt','Phần mềm dựng phim mã nguồn mở chạy trên web, thay thế CapCut. Dùng để chỉnh tay lần cuối. Bản cũ ổn định nằm ở opencut-app/opencut-classic.',3,'Dựng tay'],
+ ['webav-tech/WebAV','TypeScript, WebCodecs','SDK dựng và xuất video ngay trong trình duyệt bằng WebCodecs. Hợp để nâng cấp công cụ này lên xuất MP4 nhanh hơn thời gian thực.',3,'Trình duyệt'],
+ ['Vanilagy/mediabunny','TypeScript','Đọc, ghi, chuyển đổi file MP4/WebM trong trình duyệt. Dùng để xuất MP4 chuẩn trên mọi trình duyệt.',3,'Trình duyệt'],
+ ['ffmpegwasm/ffmpeg.wasm','WebAssembly','FFmpeg chạy trong trình duyệt. Dùng để đổi WebM sang MP4 hoặc nén video mà không cần máy chủ.',3,'Trình duyệt'],
+ ['gl-transitions/gl-transitions','GLSL','Thư viện hàng trăm hiệu ứng chuyển cảnh WebGL miễn phí. Editly có sẵn tích hợp.',3,'Hiệu ứng'],
+ ['motion-canvas/motion-canvas','TypeScript','Làm đồ họa chuyển động bằng code: chữ, biểu đồ giá, bản đồ vị trí dự án.',2,'Đồ họa'],
+ ['pnnbao97/VieNeu-TTS','Python','TTS tiếng Việt chạy trên máy, có nhân bản giọng từ vài giây mẫu. Dùng một mẫu giọng nữ miền Nam (có sự đồng ý của người đó) để có giọng đọc riêng. Lưu ý: bản mới nhất (v4) chỉ có qua API trả phí.',4,'Giọng đọc'],
+ ['thinhlpg/vixtts-demo','Python','viXTTS: nhân bản giọng tiếng Việt từ XTTS-v2. Cho giọng mẫu miền Nam là ra giọng miền Nam. Chủ yếu để demo, giấy phép không dùng thương mại.',3,'Giọng đọc'],
+ ['nguyenthienhy/F5-TTS-Vietnamese','Python','F5-TTS tinh chỉnh cho tiếng Việt, nhân bản giọng zero-shot, giọng tự nhiên.',3,'Giọng đọc'],
+ ['rany2/edge-tts','Python','Gọi giọng đọc Microsoft Edge miễn phí (vi-VN-HoaiMyNeural là giọng nữ). Dễ dùng nhưng không phải giọng miền Nam rõ.',2,'Giọng đọc']];
+$('#repoTable').innerHTML='<tr><th>Repo</th><th>Nền tảng</th><th>Dùng để làm gì</th><th>Phù hợp</th></tr>'+REPOS.map(r=>`<tr><td><a href="https://github.com/${r[0]}" target="_blank" rel="noopener">${r[0]}</a><br><span class="tag">${r[4]}</span></td><td>${r[1]}</td><td>${r[2]}</td><td class="star">${'★'.repeat(r[3])}</td></tr>`).join('')+
+ `<tr><td colspan="4" class="hint"><b>Giọng nữ miền Nam có sẵn, không cần cài:</b> FPT.AI TTS v5 (giọng <b>lannhi</b> và <b>linhsan</b>, đã tích hợp ở tab ④). Có thể nghe thử thêm giọng miền Nam của Vbee, Viettel AI, Zalo AI rồi tải MP3 lên bằng nút 📁.</td></tr>`;
+
+/* =================== KHỞI ĐỘNG =================== */
+renderConcepts();setSize();render(0);
+if(document.fonts)document.fonts.ready.then(()=>refreshPreview());
+window.NX={S,generateScript,render,buildTimeline,startPlayback,stopPlayback,ensureMusic,addUrl,extractInfo};
+</script>
+</body>
+</html>
