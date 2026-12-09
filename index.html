@@ -162,16 +162,27 @@ kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
     <input type="text" id="f_ti" placeholder="vd: công viên nội khu, hồ bơi tràn bờ, đường dạo bộ ven sông, vườn BBQ">
     <label>Slogan (tùy chọn)</label>
     <input type="text" id="f_slogan" placeholder="vd: Sống xanh giữa lòng thành phố">
+    <label>Kết nối vị trí (mỗi dòng: Địa điểm – thời gian). Dùng cho cảnh "bản đồ kết nối"</label>
+    <textarea id="f_kn" placeholder="Phú Mỹ Hưng – 5 phút&#10;Quận 1 – 15 phút&#10;Sân bay Tân Sơn Nhất – 25 phút"></textarea>
   </section>
 
   <!-- ③ SCRIPT -->
   <section class="panel" id="p3">
     <h2>③ Ý tưởng và kịch bản</h2>
-    <p class="hint">Có 13 ý tưởng, mỗi ý tưởng có lối dẫn chuyện, khung hình, hiệu ứng và màu sắc riêng. Công cụ ghi nhớ những ý tưởng, câu thoại và bản nhạc đã dùng trên máy này, nên mỗi lần bấm <b>🎲 Ý tưởng mới</b> sẽ ra một video khác.</p>
+    <p class="hint">Có 16 ý tưởng, mỗi ý tưởng có lối dẫn chuyện, khung hình, hiệu ứng và màu sắc riêng. Công cụ ghi nhớ những ý tưởng, câu thoại và bản nhạc đã dùng trên máy này, nên mỗi lần bấm <b>🎲 Ý tưởng mới</b> sẽ ra một video khác.</p>
     <div class="row">
       <button class="btn warm" id="genNew">🎲 Ý tưởng mới (không trùng)</button>
       <button class="btn sec" id="genSame">🔄 Viết lại câu thoại cùng ý tưởng</button>
       <button class="btn sec" id="clearMem" title="Xóa bộ nhớ chống trùng">🧹 Xóa lịch sử</button>
+    </div>
+    <div class="row">
+      <label style="margin:0;font-weight:400"><input type="checkbox" id="optMap" checked> Thêm cảnh "bản đồ kết nối" (khi có dữ liệu kết nối vị trí ở tab ②)</label>
+    </div>
+    <div class="row">
+      <button class="btn sec sm" id="saveProj">💾 Lưu dự án (.json)</button>
+      <button class="btn sec sm" id="openProj">📂 Mở dự án</button>
+      <button class="btn sec sm" id="restoreProj" style="display:none">↩ Mở lại dự án gần nhất</button>
+      <input type="file" id="projIn" accept=".json,application/json" hidden>
     </div>
     <div class="concepts" id="concepts"></div>
     <details><summary style="cursor:pointer;font-weight:700;color:var(--d)">🤖 Muốn kịch bản do AI viết? (ChatGPT, Claude, Gemini…)</summary>
@@ -185,6 +196,7 @@ kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
     <h3>Các cảnh <span id="sceneCount" class="pill"></span></h3>
     <p class="hint">Bạn có thể sửa chữ trên màn hình và lời thoại của từng cảnh. Với mỗi cảnh: 🔊 nghe thử bằng giọng trình duyệt, 🎙 tự thu âm, 📁 tải file giọng đọc lên, 🤖 tạo giọng bằng FPT.AI hoặc máy chủ TTS của bạn (cài ở tab ④).</p>
     <div id="sceneList"><div class="hint">Chưa có kịch bản. Bấm <b>🎲 Ý tưởng mới</b> nhé.</div></div>
+    <div class="row"><button class="btn sec" id="addScene">➕ Thêm cảnh</button><span class="hint" style="margin:0">Dùng ⬆ ⬇ để đổi thứ tự, ⧉ để nhân bản, 🗑 để xóa cảnh.</span></div>
   </section>
 
   <!-- ④ VOICE -->
@@ -243,13 +255,27 @@ kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
       <div><label>Khung hình</label><select id="aspect"><option value="9:16">9:16 – TikTok, Reels, Shorts</option><option value="16:9">16:9 – YouTube, website</option><option value="1:1">1:1 – Facebook feed</option><option value="4:5">4:5 – Instagram feed</option></select></div>
       <div><label>Chất lượng</label><select id="quality"><option value="720">720p (xuất nhanh)</option><option value="1080">1080p (nét hơn, cần máy khỏe)</option></select></div>
       <div><label>Bảng màu</label><select id="theme"><option value="auto">Theo ý tưởng</option></select></div>
+      <div><label>Kiểu phụ đề</label><select id="subStyle"><option value="karaoke">Karaoke tô màu từng chữ</option><option value="bold">Chữ to viền màu (kiểu TikTok)</option><option value="box">Hộp nền tối đơn giản</option></select></div>
+      <div><label>Nhịp dựng</label><select id="pace"><option value="1.15">Thong thả</option><option value="1" selected>Vừa phải</option><option value="0.85">Nhanh, dồn dập</option></select></div>
     </div>
     <div class="row" style="margin-top:12px">
       <label style="margin:0;font-weight:400"><input type="checkbox" id="optSubs" checked> Phụ đề lời thoại</label>
       <label style="margin:0;font-weight:400"><input type="checkbox" id="optFx" checked> Hiệu ứng lá bay, nắng, bướm</label>
       <label style="margin:0;font-weight:400"><input type="checkbox" id="optBar" checked> Thanh tiến trình kiểu story</label>
     </div>
+    <h3>Thương hiệu và ưu đãi</h3>
+    <div class="grid3">
+      <div><label>Logo (PNG nền trong là đẹp nhất)</label><input type="file" id="logoIn" accept="image/*"><div class="row" style="margin:4px 0"><span id="logoInfo" class="pill"></span><button class="btn sec sm" id="logoClr">Bỏ logo</button></div></div>
+      <div><label>Vị trí logo trong các cảnh</label><select id="logoPos"><option value="tr">Góc trên phải</option><option value="tl">Góc trên trái</option><option value="br">Góc dưới phải</option><option value="bl">Góc dưới trái</option></select></div>
+      <div><label>Link cho mã QR ở cảnh kết</label><input type="url" id="qrLink" placeholder="vd: https://zalo.me/0909123456"></div>
+    </div>
+    <label>Sticker ưu đãi nhấp nháy (để trống nếu không có)</label>
+    <input type="text" id="promo" placeholder="vd: Chiết khấu 5% · Tặng gói nội thất">
+    <p class="hint">Logo hiện nhỏ ở góc các cảnh và hiện to ở cảnh mở đầu, cảnh kết. Mã QR giúp người xem quét để mở website, Zalo hoặc landing page.</p>
     <h3>Nhạc nền</h3>
+    <div class="grid2">
+      <div><label>Phong cách nhạc</label><select id="musicStyle"><option value="auto">Tự chọn theo ý tưởng</option><option value="vui">Vui tươi (ukulele)</option><option value="lofi">Chill lofi</option><option value="sang">Sang trọng (piano)</option><option value="nhietdoi">Nhiệt đới sôi động</option></select></div>
+    </div>
     <div class="grid3">
       <div><label>Nguồn nhạc</label><select id="musicMode"><option value="gen">Tự sáng tác (vui tươi, không lo bản quyền)</option><option value="file">Tải file nhạc của bạn</option><option value="none">Không nhạc</option></select></div>
       <div><label>Âm lượng nhạc</label><input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.45"></div>
@@ -266,7 +292,14 @@ kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
       <button class="btn" id="exportBtn">🎬 Xuất video</button>
       <button class="btn sec" id="srtBtn">💬 Tải phụ đề .srt</button>
       <button class="btn sec" id="txtBtn">📝 Tải kịch bản .txt</button>
+      <button class="btn sec" id="coverBtn">🖼 Tải ảnh bìa .png</button>
     </div>
+    <div class="row">
+      <button class="btn warm" id="batchBtn">🎞 Xuất nhiều bản khác ý tưởng</button>
+      <select id="batchN" style="width:auto"><option value="2">2 bản</option><option value="3" selected>3 bản</option><option value="5">5 bản</option></select>
+      <label style="margin:0;font-weight:400"><input type="checkbox" id="batchTts"> Tự tạo giọng FPT.AI cho từng bản</label>
+    </div>
+    <p class="hint">Xuất nhiều bản: mỗi bản một ý tưởng, câu thoại và giai điệu khác nhau. Hợp để chạy thử quảng cáo xem bản nào hiệu quả nhất.</p>
     <p class="hint">Video được dựng theo thời gian thực: video 60 giây cần khoảng 60 giây để xuất. Hãy giữ tab này mở trong lúc xuất. Chrome và Edge bản mới xuất được MP4, trình duyệt khác xuất WebM (đổi sang MP4 bằng HandBrake, CapCut hoặc ffmpeg).</p>
   </section>
 
@@ -292,6 +325,2307 @@ kbd{background:#eef;border-radius:4px;padding:0 4px;font-size:11px}
 </aside>
 </div>
 
+<script>
+/* qrcode-generator 1.4.4 (c) Kazuhiko Arase, MIT license, https://github.com/kazuhikoarase/qrcode-generator */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
 <script>
 'use strict';
 /* =================== TIỆN ÍCH =================== */
@@ -326,7 +2660,7 @@ const DEFAULT_AMEN=['công viên nội khu','hồ bơi','đường dạo bộ r�
 const EXTRAS=['{wow}, nhìn {amen} nè, {adj} {end}!','Góc này là {amen}, sáng sáng ra đây hít thở là khỏe re {end}.','Mỗi góc nhỏ ở {ten} đều được phủ xanh, đi đâu cũng thấy {adj}.','Thêm một điểm cộng nè: {amen} {adj}, cả nhà ai cũng mê.','Ở đây, thiên nhiên hổng ở đâu xa, nó ngay dưới nhà mình luôn {end}.','Không gian mở, gió trời lồng lộng, ở là thấy {adj} liền.','Chiều nay rảnh hông? Ra {amen} ngồi chơi với {mc} nè!','Ánh sáng tự nhiên tràn ngập, nhìn đâu cũng {adj} {end}.','Bé nhà mình chắc chắn sẽ mê {amen} cho coi.','Chụp một tấm ở đây là lên hình {adj} hết nấc {end}.','Từng chi tiết nhỏ đều được chăm chút, nhìn là biết có tâm {end}.','Đi một vòng {amen} xong là quên luôn mệt mỏi {end}.','{wow}, chỗ này mà ngồi đọc sách thì hết ý {end}.','Cây xanh, nắng nhẹ, gió mát, ba thứ đó ở {ten} có đủ hết {end}.'];
 const EXTRA_CAPS=['{Amen}','Sống {adj}','Góc xanh mỗi ngày','Chill tại {ten}','Mảng xanh khắp nơi','Gió trời lồng lộng','Xanh từ cửa nhà','Thở cùng thiên nhiên'];
 
-/* =================== 13 Ý TƯỞNG =================== */
+/* =================== 16 Ý TƯỞNG =================== */
 const CONCEPTS=[
 {id:'mot-ngay',emoji:'🌅',name:'Một ngày xanh',desc:'Theo chân cư dân từ bình minh tới tối, mỗi cảnh là một khung giờ.',theme:'la-non',frame:'clock',cap:'pill',anim:'slide',fx:['sunrays','leaves','butterflies'],tr:['fade','leaf','circle'],ordered:true,
  intro:['Chào cả nhà, {mc} đây nè! Hôm nay mình thử sống trọn một ngày ở {ten} coi nó xanh cỡ nào nha!','Một ngày của cư dân {ten} bắt đầu ra sao ta? Đi theo {mc} liền nè!','Bạn có tò mò một ngày bình yên giữa phố thị trông như thế nào hông? Để {mc} kể cho nghe nè!'],
@@ -492,7 +2826,49 @@ const CONCEPTS=[
   {cap:'Thế hệ tương lai',t:['Con non được nô đùa an toàn tại {amen}, lớn nhanh như thổi.','Những cá thể nhỏ tuổi chạy nhảy khắp {amen}, tràn đầy năng lượng.']},
   {cap:'Bí mật hạnh phúc',t:['Đặc biệt, loài này hiếm khi bị stress, nhờ hệ sinh thái xanh bao quanh.','Các nhà khoa học kết luận: bí quyết hạnh phúc của chúng chính là mảng xanh.']}],
  extras:['Một khu vực khác: {amen}, cực kỳ {adj}.','Ghi nhận thêm: nơi đây {adj}, rất thích hợp để sinh sống.'],extraCaps:['Khu vực {Amen}','Ghi chép thực địa'],
- outro:['Bạn có muốn gia nhập loài sinh vật hạnh phúc này hông? Gọi {hotline} nha!','Phim tài liệu tới đây là hết. Muốn trở thành cư dân hạnh phúc, gọi {hotline} nha!'],outroCap:['Gia nhập ngay','Hết phim']}
+ outro:['Bạn có muốn gia nhập loài sinh vật hạnh phúc này hông? Gọi {hotline} nha!','Phim tài liệu tới đây là hết. Muốn trở thành cư dân hạnh phúc, gọi {hotline} nha!'],outroCap:['Gia nhập ngay','Hết phim']},
+{id:'hen-ho',emoji:'💘',name:'Hẹn hò cùng tổ ấm',desc:'Nhại show hẹn hò: MC "mai mối" bạn với ngôi nhà, từng tiêu chí hiện lên kèm tim bay.',theme:'pastel',frame:'heart',cap:'pill',anim:'pop',fx:['hearts','bokeh'],tr:['circle','zoom','fade'],keepLast:true,badgeK:true,music:'vui',
+ intro:['Chào mừng tới chương trình Hẹn hò cùng tổ ấm! Hôm nay {mc} dắt bạn đi gặp một đối tượng cực phẩm: {ten}!','Bạn đang thiếu một tổ ấm hả? {mc} mai mối liền một nơi siêu đáng yêu nè: {ten}!','Tình yêu sét đánh có thật hông ta? Gặp {ten} rồi bạn sẽ biết liền!'],
+ introCap:['Hẹn hò cùng tổ ấm','Mai mối nhà xanh'],
+ beats:[
+  {cap:'Ngoại hình xanh mướt',t:['Tiêu chí đầu tiên: phải ưa nhìn. {ten} thì khỏi nói, xanh mướt từ cổng vô tới nhà luôn!','Nhan sắc nè: cây xanh phủ khắp, nhìn một cái là thương liền.']},
+  {cap:'Tâm hồn thoáng đãng',t:['Tâm hồn thì thoáng đãng, căn hộ {dt} đón nắng đón gió, hổng bao giờ ngột ngạt.','Tính tình dễ chịu, mát mẻ, ở bên cạnh lúc nào cũng thấy thoải mái.']},
+  {cap:'Biết chăm sóc',t:['Biết chăm sóc nữa nè: có {amen} cho bạn rèn sức khỏe mỗi ngày.','Chu đáo hết sức: {amenlist}, lo cho bạn từ sáng tới tối.']},
+  {cap:'Thương con nít',t:['Đặc biệt là thương con nít: {amen} rộng rinh cho bé tha hồ chạy nhảy.','Mấy bé mà gặp {amen} là mê tít, ba mẹ cũng yên tâm.']},
+  {cap:'Gia cảnh ổn định',t:['Gia cảnh ổn định, ngay {vitri}, đi đâu cũng tiện.','Chỗ ở đàng hoàng, ngay {vitri}, kết nối dễ ợt.']},
+  {cap:'Hổng kén chọn',need:['gia'],t:['Mà quan trọng nè, hổng đòi hỏi nhiều: chỉ từ {gia} thôi đó!','Hổng kén chọn đâu, chỉ từ {gia} là về chung một nhà.']},
+  {cap:'Bấm nút hẹn hò',t:['Đủ tiêu chí rồi đó, bạn có muốn bấm nút hẹn hò hông?','Hội đủ mọi tiêu chí, giờ chỉ chờ bạn gật đầu thôi nè!']}],
+ extras:['Thêm một điểm cộng: {amen} {adj}, ai gặp cũng xiêu lòng {end}.','Còn có góc {adj} nữa nè, hẹn hò ở đây là hết ý.'],
+ outro:['Bấm nút hẹn hò liền nha: gọi {hotline} để {mc} sắp xếp buổi gặp mặt với {ten}!','Tình yêu sét đánh là có thật! Gọi {hotline} để đi xem nhà liền nha!'],outroCap:['Bấm nút hẹn hò!','Gặp mặt liền nha']},
+
+{id:'kho-bau',emoji:'🗺️',name:'Truy tìm kho báu xanh',desc:'Mỗi cảnh là một manh mối trên tấm bản đồ, đích đến là tổ ấm. Có la bàn và đường đi.',theme:'nhiet-doi',frame:'treasure',cap:'stamp',anim:'stamp',fx:['leaves','sunrays'],tr:['leaf','circle','slide'],ordered:true,badgeK:true,music:'nhietdoi',
+ intro:['Alo alo, nhiệm vụ đặc biệt! Ở {ten} có giấu một kho báu xanh, cùng {mc} đi tìm nha!','Tấm bản đồ này dẫn tới một kho báu bí mật tại {ten}. Sẵn sàng lên đường chưa nè?'],
+ introCap:['Truy tìm kho báu xanh','Nhiệm vụ bí mật'],
+ beats:[
+  {cap:'Manh mối ở cổng',t:['Manh mối đầu tiên: đi theo hàng cây xanh từ cổng vô, mát rượi luôn.','Bước đầu tiên: tìm con đường rợp bóng cây, dễ ợt vì ở đây đâu cũng có.']},
+  {cap:'Dưới tán cây',t:['Manh mối tiếp theo nằm ở {amen}, nơi gió thổi mát nhất.','Tiếp tục tới {amen}, nghe nói ở đây có báu vật tên là bình yên.']},
+  {cap:'Sau ô cửa',t:['Rồi mở cửa căn hộ {dt}, ánh sáng tràn ngập chỉ đường cho mình.','Vô nhà nè, căn hộ {dt}, ánh nắng chính là chiếc chìa khóa.']},
+  {cap:'Trạm ban công',t:['Ra ban công nhìn xuống, cả một vùng xanh như tấm bản đồ kho báu.','Ban công là trạm dừng chân, ngắm một vòng là thấy kho báu gần lắm rồi.']},
+  {cap:'Tiếng cười dẫn lối',t:['Manh mối gần cuối: {amen}, nơi tiếng cười giòn tan.','Ghé {amen}, tụi nhỏ đang reo hò vì tìm ra niềm vui.']},
+  {cap:'Kho báu đây rồi!',t:['Và kho báu là đây: một tổ ấm xanh cho cả gia đình mình!','Tìm ra rồi! Kho báu chính là cuộc sống xanh tại {ten}!']}],
+ extras:['Thêm một manh mối: {amen} {adj} {end}.','Dấu X tiếp theo nằm ở góc {adj} này nè.'],
+ outro:['Kho báu này có hạn đó nha! Gọi {hotline} để nhận bản đồ đi xem nhà!','Bạn tìm ra kho báu rồi, giờ gọi {hotline} để nhận chìa khóa nha!'],outroCap:['Nhận chìa khóa!','Kho báu của bạn']},
+
+{id:'do-vui',emoji:'🎤',name:'Gameshow đố vui',desc:'MC đố, màn hình hiện 3 đáp án A, B, C rồi lật đáp án đúng. Rất hợp để tăng tương tác.',theme:'mint',frame:'quiz',cap:'quiz',anim:'pop',fx:['bokeh'],tr:['zoom','slideUp','circle'],badgeK:true,music:'nhietdoi',
+ intro:['Gameshow Ai Hiểu Nhà Xanh chính thức bắt đầu! {mc} hỏi, bạn trả lời nha!','Chào mừng tới gameshow đố vui về {ten}! Chuẩn bị bấm chuông nha cả nhà!'],
+ introCap:['Gameshow đố vui','Ai hiểu nhà xanh?'],
+ beats:[
+  {cap:'Đi bộ dưới nhà sẽ thấy gì?',quiz:'Kẹt xe|*Hàng cây xanh mát|Bụi mù mịt',t:['Câu hỏi nè: đi bộ dưới nhà sẽ thấy gì? Đáp án đúng là hàng cây xanh mát, mát rượi luôn!','Đi bộ dưới nhà thấy gì ta? Hàng cây xanh mát chứ gì nữa, quá dễ!']},
+  {cap:'Cuối tuần bé chơi ở đâu?',quiz:'Ở nhà xem tivi|Đi thật xa|*{Amen0}',t:['Cuối tuần bé chơi ở đâu? Đáp án là {amen0}, ngay dưới nhà luôn nè!','Bé chơi ở đâu cuối tuần? Chính là {amen0}, khỏi đi đâu xa.']},
+  {cap:'Căn hộ rộng bao nhiêu?',need:['dt'],quiz:'Chật chội|*{dt}|Hổng biết luôn',t:['Căn hộ rộng bao nhiêu? Đáp án: {dt}, rộng rãi thoải mái nha!','Diện tích là bao nhiêu ta? {dt} nha cả nhà, ở sướng lắm.']},
+  {cap:'Sáng sớm nghe tiếng gì?',quiz:'Còi xe inh ỏi|*Chim hót líu lo|Tiếng khoan tường',t:['Sáng sớm ở đây nghe tiếng gì? Tiếng chim hót líu lo chứ gì nữa!','Sáng ra nghe gì ta? Chim hót líu lo, dễ thương ghê.']},
+  {cap:'Dự án nằm ở đâu?',need:['vitri'],quiz:'*{vitri}|Xa tít mù khơi|Trên mặt trăng',t:['{ten} nằm ở đâu? Đáp án là {vitri}, kết nối siêu tiện!','Câu này dễ nè: dự án nằm ngay {vitri}!']},
+  {cap:'Giá chỉ từ bao nhiêu?',need:['gia'],quiz:'Trên trời|*Từ {gia}|Bí mật',t:['Giá chỉ từ bao nhiêu? Từ {gia} thôi nha, quá hợp lý!','Giá bao nhiêu ta? Chỉ từ {gia}, ai cũng bất ngờ luôn.']}],
+ extraBeats:[
+  {cap:'Góc nào {adj} nhất?',quiz:'*{Amen0}|Bãi giữ xe|Thang máy',t:['Góc nào chill nhất? Đáp án là {amen0}, đúng hông nè?','Muốn thư giãn thì ra đâu? {amen0} nha, chill hết nấc!']},
+  {cap:'Ở đây có gì nhiều nhất?',quiz:'Bê tông|*Cây xanh|Khói bụi',t:['Ở đây có gì nhiều nhất? Cây xanh, đương nhiên rồi {end}!','Thứ gì nhiều nhất ở {ten}? Cây xanh chứ còn gì nữa!']},
+  {cap:'Không khí ở đây ra sao?',quiz:'Ngột ngạt|*Trong lành|Đầy bụi',t:['Không khí ở đây ra sao? Trong lành, hít một hơi là thấy khỏe re!']}],
+ outro:['Bạn trả lời đúng hết hông? Phần thưởng là một buổi tham quan, gọi {hotline} để nhận nha!','Gameshow kết thúc! Muốn nhận quà là chuyến tham quan {ten}, gọi {hotline} nha!'],outroCap:['Nhận thưởng liền!','Bạn đúng hết chưa?']}
 ];
 
 const THEMES={
@@ -529,7 +2905,7 @@ function addUrl(url){
 }
 function loadMedia(m,remote){
   let el;
-  const done=()=>{m.ok=true;m.err='';renderMedia();refreshPreview()};
+  const done=()=>{m.ok=true;m.err='';if(S.scenes.some(x=>x._mi>=0&&!x.mediaId))relinkMedia();renderMedia();refreshPreview()};
   const fail=()=>{
     const proxy=$('#proxy').value.trim();
     if(remote&&proxy&&!m.triedProxy){m.triedProxy=true;m.src=proxy+encodeURIComponent(m.orig);loadMedia(m,true);return}
@@ -593,20 +2969,22 @@ function extractInfo(text,title){
   if(pns.length)set('f_pn',pns.length>1?`${pns[0]}–${pns[pns.length-1]} phòng ngủ`:`${pns[0]} phòng ngủ`);
   const g=text.match(/(?:giá|chỉ từ|từ)\s*(?:chỉ\s*)?(?:từ\s*)?(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ|triệu)/i)||text.match(/(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ)\b/i);if(g)set('f_gia',`${g[1]} ${g[2].replace('tỉ','tỷ')}`);
   const h=text.match(/(?:hotline|điện thoại|tel|sđt|liên hệ|phone)[^\d+]{0,12}((?:\+84|0)[\d .]{8,13}\d)/i)||text.match(/\b((?:\+84|0)(?:\d[ .]?){8,10}\d)\b/);if(h)set('f_hotline',h[1].replace(/\s+/g,' '));
-  const t2=text.replace(/TP\.\s?(?=HCM|Hồ Chí Minh|Thủ Đức)/gi,'TP ');const v=t2.match(/(?:tọa lạc|toạ lạc|vị trí|nằm)\s*(?:tại|ở|ngay|trên)?\s*:?\s*([^.\n]{6,80})/i);if(v)set('f_vitri',v[1].replace(/^(tại|ở|ngay)\s+/i,''));
+  const t2=text.replace(/TP\.\s?(?=HCM|Hồ Chí Minh|Thủ Đức)/gi,'TP ');const v=t2.match(/(?:tọa lạc|toạ lạc|vị trí|nằm)\s*(?:tại|ở|ngay|trên)?\s*:?\s*([^.\n]{6,80})/i);if(v)set('f_vitri',v[1].replace(/^(tại|ở|ngay)\s+/i,'').split(/,?\s+(?:chỉ|cách|gần|liền kề|kết nối)\s/i)[0].trim());
   else{const q=text.match(/(Quận\s*\d+|Q\.?\s*\d+|TP\.?\s*Thủ Đức|Thủ Đức|Bình Thạnh|Phú Nhuận|Gò Vấp|Tân Bình|Nhà Bè|Bình Dương|Dĩ An|Thuận An|Đồng Nai|Biên Hòa|Long An)/i);if(q)set('f_vitri',q[1])}
   const cd=text.match(/chủ đầu tư[:\s]+([^.\n,;]{3,50})/i);if(cd)set('f_cdt',cd[1]);
   const found=[];AMEN_KW.forEach(([k,n])=>{if(low.includes(k)&&!found.some(f=>f.includes(n)||n.includes(f)))found.push(n)});
   if(found.length)set('f_ti',found.slice(0,8).join(', '));
+  const kn=[...new Set([...text.matchAll(/(\d{1,3})\s*phút\s*(?:để\s*)?(?:đến|tới|ra|về|di chuyển đến|di chuyển tới|sang)\s+(.{3,45}?)(?=\s*(?:[,.;\n]|\svà\s|\shoặc\s|$))/gi)].map(m=>`${capFirst(m[2].trim())} – ${m[1]} phút`))];
+  if(kn.length)set('f_kn',kn.slice(0,6).join('\n'));
 }
 function readInfo(){
   const g=id=>$('#'+id).value.trim();
   return {ten:g('f_ten'),vitri:g('f_vitri'),dt:g('f_dt'),pn:g('f_pn'),gia:g('f_gia'),hotline:g('f_hotline'),cdt:g('f_cdt'),mc:g('f_mc')||'Mây',slogan:g('f_slogan'),
-    ti:g('f_ti').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean)};
+    ti:g('f_ti').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),kn:parseKN(g('f_kn'))};
 }
 // lưu thông tin dự án
 Object.entries(THEMES).forEach(([k,v])=>$('#theme').insertAdjacentHTML('beforeend',`<option value="${k}">${v.name}</option>`));
-['f_ten','f_vitri','f_dt','f_pn','f_gia','f_hotline','f_cdt','f_mc','f_ti','f_slogan','fptKey','fptVoice','fptSpeed','ttsUrl','ttsVoice','ttsSpeed','vProv','proxy','aspect','quality','theme'].forEach(id=>{
+['f_ten','f_vitri','f_dt','f_pn','f_gia','f_hotline','f_cdt','f_mc','f_ti','f_slogan','f_kn','logoPos','qrLink','promo','pace','subStyle','musicStyle','fptKey','fptVoice','fptSpeed','ttsUrl','ttsVoice','ttsSpeed','vProv','proxy','aspect','quality','theme'].forEach(id=>{
   const el=$('#'+id);if(!el)return;const k='nx_'+id;const v=localStorage.getItem(k);if(v!==null)el.value=v;
   el.addEventListener('change',()=>{try{localStorage.setItem(k,el.value)}catch(e){}});el._restore=v;
 });
@@ -623,6 +3001,7 @@ function fill(tpl,cx){
       case 'dt':return d.dt||'rộng rãi';case 'pn':return d.pn||'phòng ốc thoáng đãng';
       case 'gia':return d.gia||'mức giá hợp lý';case 'hotline':return d.hotline||'số hotline trên màn hình';
       case 'amen':return nextAmen();case 'Amen':return capFirst(nextAmen());
+      case 'amen0':return cx.a0||nextAmen();case 'Amen0':return capFirst(cx.a0||nextAmen());case 'knlist':return knSpeech(d.kn);
       case 'amenlist':{const a=amens.slice(0,3);return a.length>1?a.slice(0,-1).join(', ')+' và '+a[a.length-1]:a[0]}
       case 'adj':return pickFresh(ADJ,cx.rnd);case 'wow':return pickFresh(WOW,cx.rnd);case 'end':return pick(END,cx.rnd);
       case 'n':return cx.n;case 'k':return cx.k;case 'N':return cx.N;default:return m}
@@ -640,7 +3019,7 @@ function generateScript(conceptId){
   const concept=conceptId?CONCEPTS.find(x=>x.id===conceptId):chooseConcept(rnd);
   const media=S.media.filter(m=>m.ok);
   const nBody=media.length?clamp(media.length,3,30):5;
-  const cx={d,rnd,ai:Math.floor(rnd()*7),n:0,k:0,N:nBody};
+  const cx={d,rnd,ai:Math.floor(rnd()*7),n:0,k:0,N:nBody};const amens=d.ti.length?d.ti:DEFAULT_AMEN;
   let beats=concept.beats.filter(b=>!b.need||b.need.every(k=>d[k]));
   let list=[];
   if(beats.length>=nBody){
@@ -656,13 +3035,15 @@ function generateScript(conceptId){
   const mkMotion=()=>{if(concept.shake)return 'shake';let m;do{m=pick(MOTIONS,rnd)}while(m===lastMotion);lastMotion=m;return m};
   scenes.push({id:uid(),kind:'intro',mediaId:media[0]?.id||null,caption:fill(pick(concept.introCap,rnd),cx),text:fill(pickFresh(concept.intro,rnd),cx),motion:'zoomOut',transition:tr[0]});
   list.forEach((b,i)=>{
-    cx.n=nBody-i;cx.k=i+1;
+    cx.n=nBody-i;cx.k=i+1;cx.a0=amens[Math.floor(rnd()*amens.length)];
+    if(b.extra&&concept.extraBeats){const key=pickFresh(concept.extraBeats.map(x=>x.t[0]),rnd,false);b=Object.assign({},concept.extraBeats.find(x=>x.t[0]===key))}
     let text,cap,color;
     if(b.extra){text=fill(pickFresh(concept.extras||EXTRAS,rnd),cx);cap=fill(pick(concept.extraCaps||EXTRA_CAPS,rnd),cx);if(concept.extraColors)color=concept.extraColors[b.ei%concept.extraColors.length]}
     else{text=fill(pickFresh(b.t,rnd),cx);cap=fill(pick(b.cap,rnd),cx);color=b.color}
     if(concept.id==='playlist')cap=`Track ${i+1} · `+cap;
-    scenes.push({id:uid(),kind:'body',mediaId:media.length?media[i%media.length].id:null,caption:cap,text,badge:b.badge||(concept.frame==='countdown'?String(nBody-i):''),fx:b.fx||null,tint:b.tint||'',color:color||'',motion:mkMotion(),transition:tr[(i+1)%tr.length]});
+    scenes.push({id:uid(),kind:'body',mediaId:media.length?media[i%media.length].id:null,caption:cap,text,badge:b.badge||(concept.frame==='countdown'?String(nBody-i):concept.badgeK?String(i+1):''),quiz:b.quiz?fill(b.quiz,cx):undefined,fx:b.fx||null,tint:b.tint||'',color:color||'',motion:mkMotion(),transition:tr[(i+1)%tr.length]});
   });
+  if($('#optMap')?.checked&&d.kn.length)scenes.push({id:uid(),kind:'map',mediaId:media.length?media[Math.floor(rnd()*media.length)].id:null,caption:fill(pickFresh(MAP_CAPS,rnd,false),cx),text:fill(pickFresh(MAP_T,rnd),cx),badge:'',fx:['bokeh'],tint:'',color:'',motion:'zoomIn',transition:pick(concept.tr,rnd)});
   scenes.push({id:uid(),kind:'outro',mediaId:media[media.length-1]?.id||null,caption:fill(pick(concept.outroCap,rnd),cx),text:fill(pickFresh(concept.outro,rnd),cx),motion:'zoomIn',transition:'fade'});
   S.concept=concept;S.scenes=scenes;S.seed=(rnd()*1e9)|0;S.musicSeed=0;initParticles();
   mem.concepts.push({id:concept.id,at:Date.now()});if(mem.concepts.length>60)mem.concepts=mem.concepts.slice(-60);saveMem();
@@ -698,6 +3079,8 @@ THÔNG TIN DỰ ÁN (chỉ dùng thông tin có thật dưới đây, không b�
 - Giá: ${d.gia||'(không nhắc giá)'}
 - Tiện ích xanh: ${d.ti.join(', ')||'(chưa có)'}
 - Chủ đầu tư: ${d.cdt||'(chưa có)'}; Hotline: ${d.hotline||'(chưa có)'}
+- Kết nối: ${d.kn.map(k=>k.name+(k.time?' ('+k.time+')':'')).join('; ')||'(chưa có)'}
+- Ưu đãi: ${$('#promo').value.trim()||'(không có)'}
 ${d.slogan?'- Slogan: '+d.slogan:''}
 
 TƯ LIỆU (mỗi tư liệu là một cảnh thân bài, theo đúng thứ tự):
@@ -731,17 +3114,17 @@ function renderScenes(){
     const d=document.createElement('div');d.className='scene';
     const opts=['<option value="">(nền màu)</option>'].concat(S.media.filter(x=>x.ok).map((x,j)=>`<option value="${x.id}" ${x.id===sc.mediaId?'selected':''}>${j+1}. ${esc(x.name.slice(0,18))}</option>`)).join('');
     d.innerHTML=`<div class="sth">${m?.ok?(m.type==='image'?'':''):'nền màu'}</div>
-    <div><div class="hd"><span class="k">${sc.kind==='intro'?'MỞ ĐẦU':sc.kind==='outro'?'KẾT':'CẢNH '+i}</span><span class="dur">${tl.dur.toFixed(1)}s</span>${sc.voice?`<span class="vb">🔉 ${esc(sc.voiceSrc)} ${sc.voice.duration.toFixed(1)}s</span>`:''}
-      <span style="flex:1"></span><button class="btn sec sm" data-a="say" title="Nghe thử bằng giọng trình duyệt">🔊</button><button class="btn sec sm" data-a="rec" title="Thu âm từ micro">🎙</button><button class="btn sec sm" data-a="up" title="Tải file giọng đọc">📁</button><button class="btn sec sm" data-a="tts" title="Tạo giọng bằng FPT.AI hoặc máy chủ TTS">🤖</button>${sc.voice?'<button class="btn sec sm" data-a="pv" title="Nghe giọng đã có">▶</button><button class="btn sec sm" data-a="clr" title="Xóa giọng">✖</button>':''}<button class="btn sec sm" data-a="go" title="Xem cảnh này">👁</button></div>
+    <div><div class="hd"><span class="k">${sc.kind==='intro'?'MỞ ĐẦU':sc.kind==='outro'?'KẾT':sc.kind==='map'?'KẾT NỐI':'CẢNH '+i}</span><span class="dur">${tl.dur.toFixed(1)}s</span>${sc.voice?`<span class="vb">🔉 ${esc(sc.voiceSrc)} ${sc.voice.duration.toFixed(1)}s</span>`:''}
+      <span style="flex:1"></span><button class="btn sec sm" data-a="say" title="Nghe thử bằng giọng trình duyệt">🔊</button><button class="btn sec sm" data-a="rec" title="Thu âm từ micro">🎙</button><button class="btn sec sm" data-a="up" title="Tải file giọng đọc">📁</button><button class="btn sec sm" data-a="tts" title="Tạo giọng bằng FPT.AI hoặc máy chủ TTS">🤖</button>${sc.voice?'<button class="btn sec sm" data-a="pv" title="Nghe giọng đã có">▶</button><button class="btn sec sm" data-a="clr" title="Xóa giọng">✖</button>':''}<button class="btn sec sm" data-a="go" title="Xem cảnh này">👁</button>${sc.kind==='body'||sc.kind==='map'?'<button class="btn sec sm" data-a="up" title="Đưa lên">⬆</button><button class="btn sec sm" data-a="down" title="Đưa xuống">⬇</button><button class="btn sec sm" data-a="dup" title="Nhân bản cảnh">⧉</button><button class="btn sec sm" data-a="del" title="Xóa cảnh">🗑</button>':''}</div>
       <input type="text" data-f="caption" value="${esc(sc.caption)}" placeholder="Chữ trên màn hình" style="margin-top:6px;font-weight:700">
-      <textarea data-f="text" placeholder="Lời thoại">${esc(sc.text)}</textarea>
+      <textarea data-f="text" placeholder="Lời thoại">${esc(sc.text)}</textarea>${sc.quiz!=null?`<input type="text" data-f="quiz" value="${esc(sc.quiz)}" placeholder="Đáp án A|B|C, thêm * trước đáp án đúng" title="Các đáp án cách nhau bằng dấu |, thêm * trước đáp án đúng">`:''}
       <div class="mini"><select data-f="mediaId">${opts}</select>
       <select data-f="motion">${Object.entries(MOTION_VI).map(([k,v])=>`<option value="${k}" ${k===sc.motion?'selected':''}>${v}</option>`).join('')}</select>
       <select data-f="transition" title="Chuyển cảnh sang cảnh sau">${TRANS.map(k=>`<option value="${k}" ${k===sc.transition?'selected':''}>↪ ${TRANS_VI[k]}</option>`).join('')}</select>
       <input type="number" data-f="durOverride" step="0.5" min="1.5" placeholder="giây (tự động)" value="${sc.durOverride||''}"></div>
       <input type="file" accept="audio/*" hidden></div>`;
     const th=d.querySelector('.sth');if(m?.ok){if(m.type==='image')th.style.backgroundImage=`url("${m.src}")`;else{const v=document.createElement('video');v.src=m.src;v.muted=true;v.preload='metadata';th.innerHTML='';th.appendChild(v)}}
-    d.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==='durOverride')v=parseFloat(v)||0;sc[f]=v;if(f==='mediaId'||f==='durOverride')renderScenes();else{buildTimeline();$('#sceneCount').textContent=`${S.scenes.length} cảnh · ${fmt(S.tl.total)}`}refreshPreview()});
+    d.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==='durOverride')v=parseFloat(v)||0;sc[f]=v;if(f==='mediaId'||f==='durOverride')renderScenes();else{buildTimeline();$('#sceneCount').textContent=`${S.scenes.length} cảnh · ${fmt(S.tl.total)}`}refreshPreview();saveSessionSoon()});
     const fileIn=d.querySelector('input[type=file]');
     fileIn.onchange=async()=>{const f=fileIn.files[0];if(!f)return;try{sc.voice=await ac().decodeAudioData(await f.arrayBuffer());sc.voiceSrc='tải lên';renderScenes();refreshPreview()}catch(e){alert('Không đọc được file âm thanh: '+e.message)}};
     d.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
@@ -752,10 +3135,14 @@ function renderScenes(){
       if(a==='pv'){const s=ac().createBufferSource();s.buffer=sc.voice;s.connect(ac().destination);s.start()}
       if(a==='go'){refreshPreview(S.tl.items[i].start+Math.min(1.2,S.tl.items[i].dur/2))}
       if(a==='rec')toggleRecord(sc,b);
+      if(a==='up'||a==='down'){const j=a==='up'?i-1:i+1;const o=S.scenes[j];if(!o||o.kind==='intro'||o.kind==='outro')return;[S.scenes[i],S.scenes[j]]=[S.scenes[j],S.scenes[i]];renumberBadges();renderScenes();refreshPreview()}
+      if(a==='dup'){S.scenes.splice(i+1,0,Object.assign({},sc,{id:uid()}));renumberBadges();renderScenes();refreshPreview()}
+      if(a==='del'){if(sc.kind==='body'&&S.scenes.filter(s=>s.kind==='body').length<=1)return alert('Cần giữ ít nhất 1 cảnh thân bài.');S.scenes.splice(i,1);renumberBadges();renderScenes();refreshPreview()}
       if(a==='tts'){b.disabled=true;b.textContent='⏳';try{await ttsScene(sc);renderScenes();refreshPreview()}catch(e){alert('Tạo giọng lỗi: '+e.message+'\n\nNếu lỗi do CORS hoặc mạng: tạo file MP3 trên trang của nhà cung cấp rồi bấm 📁 để tải lên.');b.disabled=false;b.textContent='🤖'}}
     });
     box.appendChild(d);
   });
+  saveSessionSoon();
 }
 
 /* =================== GIỌNG ĐỌC =================== */
@@ -792,12 +3179,6 @@ async function ttsScene(sc){
   const ab=prov==='fpt'?await ttsFPT(text):await ttsCustom(text);
   sc.voice=await ac().decodeAudioData(ab);sc.voiceSrc=prov==='fpt'?'FPT '+$('#fptVoice').value:'TTS riêng';
 }
-$('#ttsAll').onclick=async()=>{
-  if(!S.scenes.length)return alert('Tạo kịch bản trước nha.');
-  let ok=0,fail=0;for(const sc of S.scenes){if(sc.voice)continue;status(`Đang tạo giọng ${ok+fail+1}/${S.scenes.filter(s=>!s.voice).length+ok+fail}…`);
-    try{await ttsScene(sc);ok++}catch(e){fail++;if(fail===1&&ok===0){status('Lỗi: '+e.message);alert('Tạo giọng lỗi: '+e.message);break}}}
-  renderScenes();refreshPreview();status(`Tạo giọng xong: ${ok} cảnh thành công, ${fail} lỗi.`);
-};
 let recState=null;
 async function toggleRecord(sc,btn){
   if(recState){recState.rec.stop();return}
@@ -811,17 +3192,18 @@ $('#fullVoiceIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
 $('#fullVoiceClr').onclick=()=>{S.fullVoice=null;$('#fullVoiceIn').value='';$('#fullVoiceInfo').textContent='';renderScenes();refreshPreview()};
 
 /* =================== DÒNG THỜI GIAN =================== */
-const TR_T=0.7, VOICE_LEAD=0.3;
+let TR_T=0.7;const VOICE_LEAD=0.3;
 function words(t){return (t||'').trim().split(/\s+/).filter(Boolean).length}
 function estDur(t){return words(t)/3.4+1.1}
 function buildTimeline(){
-  const items=[];let t=0;
+  const pace=+($('#pace')?.value)||1;TR_T=pace<.95?.55:pace>1.05?.85:.7;
+  const knN=readInfo().kn.length;const items=[];let t=0;
   if(S.fullVoice){
     const tot=S.fullVoice.duration+VOICE_LEAD+1.2;const ws=S.scenes.map(s=>Math.max(4,words(s.text)));const sum=ws.reduce((a,b)=>a+b,0);
     S.scenes.forEach((sc,i)=>{let dur=sc.durOverride||Math.max(2,tot*ws[i]/sum);items.push({start:t,dur});t+=dur});
   }else{
-    S.scenes.forEach(sc=>{const min=sc.kind==='intro'?3.2:sc.kind==='outro'?4.5:2.6;
-      let dur=sc.durOverride||(sc.voice?sc.voice.duration+VOICE_LEAD+0.55:estDur(sc.text));dur=Math.max(min,dur);items.push({start:t,dur});t+=dur});
+    S.scenes.forEach(sc=>{const min=(sc.kind==='intro'?3.2:sc.kind==='outro'?4.5:sc.kind==='map'?3+.6*Math.max(1,knN):sc.quiz?3.4:2.6)*pace;
+      let dur=sc.durOverride||(sc.voice?sc.voice.duration+VOICE_LEAD+0.55*pace:estDur(sc.text)*pace);dur=Math.max(min,dur);items.push({start:t,dur});t+=dur});
   }
   S.tl={items,total:t};$('#seek').max=t.toFixed(2);return S.tl;
 }
@@ -836,11 +3218,11 @@ function chunksOf(text){
   parts.forEach(p=>{const w=p.split(/\s+/);if(w.length<=9)out.push(p);else{const n=Math.ceil(w.length/8);const sz=Math.ceil(w.length/n);for(let i=0;i<w.length;i+=sz)out.push(w.slice(i,i+sz).join(' '))}});
   return out;
 }
-function subAt(t){
-  for(let i=0;i<S.scenes.length;i++){const w=voiceWindow(i);if(t>=w.s&&t<w.e){const ch=chunksOf(S.scenes[i].text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;for(const c2 of ch){const d=(w.e-w.s)*c2.length/tot;if(t<acc+d)return c2;acc+=d}}}
-  return '';
+function subInfo(t){
+  for(let i=0;i<S.scenes.length;i++){const w=voiceWindow(i);if(t>=w.s&&t<w.e){const ch=chunksOf(S.scenes[i].text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;for(const c2 of ch){const d=(w.e-w.s)*c2.length/tot;if(t<acc+d)return {s:c2,p:clamp((t-acc)/d,0,1)};acc+=d}}}
+  return null;
 }
-
+function subAt(t){const r=subInfo(t);return r?r.s:''}
 /* =================== VẼ =================== */
 const FH='"Baloo 2","Be Vietnam Pro",system-ui,sans-serif',FB='"Be Vietnam Pro",system-ui,sans-serif',FS='"Dancing Script","Be Vietnam Pro",cursive';
 function theme(){const v=$('#theme').value;return THEMES[v!=='auto'&&THEMES[v]?v:(S.concept?.theme||'la-non')]}
@@ -899,7 +3281,7 @@ function captionAnimTransform(anim,lt,cx0,cy0){
 }
 function drawCaption(sc,lt,th){
   const style=S.concept?.cap||'pill',anim=S.concept?.anim||'pop';const text=sc.caption||'';if(!text)return;
-  const portrait=H>W;const top=portrait?H*.13:H*.1;
+  const portrait=H>W;const top=portrait?H*.13:H*(LOGO&&String($('#logoPos').value).startsWith('t')?.17:.1);
   c.save();
   if(style==='pill'||style==='stamp'){
     c.font=`800 ${46*U}px ${FH}`;const lines=wrap(text,W*.78);const lh=52*U;const tw=Math.max(...lines.map(l=>c.measureText(l).width));
@@ -937,6 +3319,20 @@ function drawCaption(sc,lt,th){
     const p=E.out(clamp((lt-.3)/.7,0,1));const y=H*(portrait?.62:.68);c.globalAlpha*=p;c.fillStyle=th.s;c.fillRect(W*.06,y,6*U,80*U*p);
     c.font=`italic 700 ${40*U}px ${FB}`;c.fillStyle='#fff';c.textAlign='left';c.textBaseline='top';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=10*U;c.fillText(text,W*.06+20*U,y);
     c.font=`600 ${22*U}px ${FB}`;c.fillStyle=th.s;c.fillText(('Ghi chép tại '+(INFO.ten||'khu đô thị xanh')).toUpperCase(),W*.06+20*U,y+50*U);
+  }else if(style==='quiz'){
+    const opts=(sc.quiz||'').split('|').map(x=>x.trim()).filter(Boolean);
+    c.font=`800 ${40*U}px ${FH}`;const lines=wrap(text,W*.76);const lh=48*U;const bw=W*.86,bx=(W-bw)/2,bh=lines.length*lh+36*U,by=top+46*U;
+    const p=E.back(clamp((lt-.1)/.5,0,1));c.save();c.translate(W/2,by+bh/2);c.scale(Math.max(.01,p),Math.max(.01,p));c.translate(-W/2,-(by+bh/2));
+    c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=18*U;c.fillStyle='#fff';rr(bx,by,bw,bh,24*U);c.fill();c.shadowColor='transparent';c.strokeStyle=th.p;c.lineWidth=5*U;c.stroke();
+    c.fillStyle=th.d;c.textAlign='center';c.textBaseline='middle';lines.forEach((l,k)=>c.fillText(l,W/2,by+18*U+lh/2+k*lh));c.restore();
+    const RV=1.9,reveal=lt>=RV;let oy=by+bh+20*U;const ow=W*.78,ox=(W-ow)/2,oh=64*U;
+    opts.forEach((o,k)=>{const ok=o.startsWith('*');const label=o.replace(/^\*\s*/,'');const ap=E.out(clamp((lt-.5-k*.22)/.35,0,1));
+      if(ap>0){c.save();c.globalAlpha*=ap*(reveal&&!ok?.45:1);const s2=reveal&&ok?1+.08*Math.max(0,1-(lt-RV)/.35):1;c.translate(ox+ow/2+(1-ap)*W*.3,oy+oh/2);c.scale(s2,s2);c.translate(-(ox+ow/2),-(oy+oh/2));
+        c.fillStyle=reveal&&ok?'#16a34a':'rgba(10,40,30,.86)';rr(ox,oy,ow,oh,oh/2);c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3*U;c.stroke();
+        c.fillStyle=reveal&&ok?'#fff':th.s;c.beginPath();c.arc(ox+oh/2,oy+oh/2,oh/2-8*U,0,7);c.fill();c.fillStyle=reveal&&ok?'#16a34a':th.d;c.font=`800 ${28*U}px ${FH}`;c.textAlign='center';c.textBaseline='middle';c.fillText('ABCD'[k]||'',ox+oh/2,oy+oh/2+2*U);
+        c.fillStyle='#fff';c.font=`700 ${28*U}px ${FB}`;c.textAlign='left';let lb=label;while(c.measureText(lb).width>ow-oh-70*U&&lb.length>3)lb=lb.slice(0,-2);if(lb!==label)lb=lb.trimEnd()+'…';c.fillText(lb,ox+oh+12*U,oy+oh/2+2*U);
+        if(reveal&&ok){c.font=`800 ${34*U}px ${FH}`;c.textAlign='right';c.fillText('✓',ox+ow-22*U,oy+oh/2+2*U)}c.restore()}
+      oy+=oh+14*U});
   }else if(style==='track'){/* vẽ trong khung player */}
   c.restore();
 }
@@ -946,6 +3342,7 @@ function drawScene(i,lt){
   const sc=S.scenes[i];const it=S.tl.items[i];const th=theme();const p=clamp((lt+TR_T)/(it.dur+TR_T),0,1);const m=sceneMedia(sc);
   if(sc.kind==='intro')return drawIntro(sc,lt,p,m,th);
   if(sc.kind==='outro')return drawOutro(sc,lt,p,m,th);
+  if(sc.kind==='map')return drawMapScene(sc,lt,p,m,th);
   if(S.concept?.polaroid&&m){
     c.fillStyle='#fdf6ec';c.fillRect(0,0,W,H);c.save();c.globalAlpha*=.25;drawMedia(m,p,'zoomIn',0,0,W,H);c.restore();
     const pw=W*.8,ph=Math.min(H*.58,pw*1.1),px=W/2-pw/2,py=H*.24;const rot=((i%2)?1:-1)*.035;
@@ -975,30 +3372,35 @@ function drawIntro(sc,lt,p,m,th){
   if(m){drawMedia(m,p,'zoomOut',0,0,W,H)}else bgGradient(th,lt);
   const g=c.createLinearGradient(0,H*.2,0,H);g.addColorStop(0,'rgba(0,0,0,.05)');g.addColorStop(1,th.d+'ee');c.fillStyle=g;c.fillRect(0,0,W,H);
   const vp=E.out(clamp(lt/1.6,0,1));drawVine(-10*U,H*.08,.35,W*.6,vp,th,false);drawVine(W+10*U,H*.92,Math.PI+.35,W*.6,vp,th,true);
-  const portrait=H>W;const cy=portrait?H*.6:H*.52;
+  const portrait=H>W;const cy=portrait?H*.5:H*.46;
   c.save();c.font=`800 ${(portrait?82:74)*U}px ${FH}`;c.textAlign='center';c.textBaseline='middle';
   const lines=wrap((d.ten||'Ngôi nhà xanh').toUpperCase(),W*.86);const lh=84*U;
   c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18*U;c.fillStyle='#fff';animText(lines,W/2,cy,lh,'wave',lt);c.shadowColor='transparent';
   const ly=cy+lines.length*lh-30*U;const bp=E.out(clamp((lt-.8)/.6,0,1));c.strokeStyle=th.s;c.lineWidth=10*U;c.lineCap='round';c.beginPath();c.moveTo(W/2-160*U,ly);c.quadraticCurveTo(W/2,ly+14*U,W/2-160*U+320*U*bp,ly);c.stroke();
   const sp=E.back(clamp((lt-1.1)/.5,0,1));
   if(sc.caption){c.font=`700 ${34*U}px ${FB}`;const tw=c.measureText(sc.caption).width;c.save();c.translate(W/2,ly+60*U);c.scale(sp,sp);c.fillStyle=th.s;rr(-tw/2-26*U,-30*U,tw+52*U,60*U,30*U);c.fill();c.fillStyle=th.d;c.fillText(sc.caption,0,2*U);c.restore()}
-  const sub=d.slogan||d.vitri;if(sub){c.globalAlpha*=clamp((lt-1.5)/.5,0,1);c.font=`600 ${28*U}px ${FB}`;c.fillStyle='#fff';const sl=wrap(sub,W*.8);sl.forEach((l,i)=>c.fillText(l,W/2,ly+130*U+i*36*U))}
+  const sub=d.slogan||d.vitri;if(sub){c.globalAlpha*=clamp((lt-1.5)/.5,0,1);c.font=`600 ${28*U}px ${FB}`;c.fillStyle='#fff';const sl=wrap(sub,W*.8).slice(0,2);sl.forEach((l,i)=>c.fillText(l,W/2,ly+130*U+i*36*U))}
   c.restore();
+  drawLogo(lt,'big');drawPromo(lt-1.2,'outro',th);
 }
 function drawOutro(sc,lt,p,m,th){
-  const d=INFO;
+  const d=INFO;const land=W>H;const hasQR=!!($('#qrLink').value||'').trim();
   const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,th.d);g.addColorStop(1,th.p);c.fillStyle=g;c.fillRect(0,0,W,H);
   if(m){c.save();c.globalAlpha*=.28;drawMedia(m,p,'zoomIn',0,0,W,H);c.restore()}
   for(let k=0;k<10;k++){const a=k/10*Math.PI*2+lt*.25;drawLeaf(W/2+Math.cos(a)*W*.42,H*.45+Math.sin(a)*W*.42,(16+(k%3)*8)*U,a+1.57,k%2?th.s:th.p)}
-  c.save();c.textAlign='center';c.textBaseline='middle';const cy=H*.36;
-  const p1=E.back(clamp((lt-.1)/.5,0,1));c.save();c.translate(W/2,cy);c.scale(p1,p1);c.font=`800 ${60*U}px ${FH}`;c.fillStyle=th.s;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14*U;
-  wrap(sc.caption||'Hẹn gặp bạn!',W*.85).forEach((l,i)=>c.fillText(l,0,i*64*U));c.restore();
-  c.globalAlpha*=clamp((lt-.5)/.5,0,1);c.font=`800 ${46*U}px ${FH}`;c.fillStyle='#fff';wrap(d.ten||'',W*.85).forEach((l,i)=>c.fillText(l,W/2,cy+110*U+i*50*U));
-  if(d.hotline){const pul=1+Math.sin(lt*5)*.04;c.save();c.translate(W/2,cy+230*U);c.scale(pul,pul);c.font=`800 ${44*U}px ${FH}`;const tw=c.measureText(d.hotline).width;
+  const cx0=land&&hasQR?W*.38:W/2;const cy=land?H*.19:H*.3;const sp=1;const maxw=W*(land&&hasQR?.6:.85);
+  c.save();c.textAlign='center';c.textBaseline='middle';
+  const p1=E.back(clamp((lt-.1)/.5,0,1));c.save();c.translate(cx0,cy);c.scale(Math.max(.01,p1),Math.max(.01,p1));c.font=`800 ${60*U}px ${FH}`;c.fillStyle=th.s;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14*U;
+  const capL=wrap(sc.caption||'Hẹn gặp bạn!',maxw).slice(0,2);capL.forEach((l,i)=>c.fillText(l,0,i*64*U));c.restore();
+  let y=cy+(capL.length-1)*64*U+105*sp*U;
+  c.globalAlpha*=clamp((lt-.5)/.5,0,1);c.font=`800 ${46*U}px ${FH}`;c.fillStyle='#fff';const tenL=wrap(d.ten||'',maxw).slice(0,2);tenL.forEach((l,i)=>c.fillText(l,cx0,y+i*50*U));y+=(tenL.length-1)*50*U+110*sp*U;
+  if(d.hotline){const pul=1+Math.sin(lt*5)*.04;c.save();c.translate(cx0,y);c.scale(pul,pul);c.font=`800 ${44*U}px ${FH}`;const tw=c.measureText(d.hotline).width;
     c.fillStyle=th.a;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=16*U;rr(-tw/2-50*U,-46*U,tw+100*U,92*U,46*U);c.fill();c.shadowColor='transparent';c.fillStyle='#fff';c.fillText(d.hotline,0,4*U);
-    c.font=`700 ${20*U}px ${FB}`;c.fillText('HOTLINE · ĐẶT LỊCH THAM QUAN',0,-64*U);c.restore()}
-  c.font=`600 ${26*U}px ${FB}`;c.fillStyle='rgba(255,255,255,.9)';const info=[d.vitri,d.cdt?'Chủ đầu tư: '+d.cdt:''].filter(Boolean);let yy=cy+340*U;info.forEach(l=>{wrap(l,W*.85).forEach(ll=>{c.fillText(ll,W/2,yy);yy+=33*U});yy+=8*U});
+    c.font=`700 ${20*U}px ${FB}`;c.fillText('HOTLINE · ĐẶT LỊCH THAM QUAN',0,-64*U);c.restore();y+=100*sp*U}
+  c.font=`600 ${26*U}px ${FB}`;c.fillStyle='rgba(255,255,255,.9)';const info=[d.vitri,d.cdt?'Chủ đầu tư: '+d.cdt:''].filter(Boolean);info.forEach(l=>{wrap(l,maxw).slice(0,2).forEach(ll=>{c.fillText(ll,cx0,y);y+=33*U});y+=8*U});
   c.restore();
+  if(hasQR){const qs=(land?210:190)*U;if(land)drawQR(W*.8-qs/2,H*.54-qs/2,qs,lt,th);else drawQR(W/2-qs/2,Math.max(y+24*U,H*.62),qs,lt,th)}
+  drawLogo(lt,land?'tl':'big');drawPromo(lt,'outro',th);
 }
 
 /* ---- chuyển cảnh ---- */
@@ -1038,6 +3440,7 @@ function drawFx(t,list,th){
     if(fx==='fireflies'){c.save();c.globalCompositeOperation='lighter';PART.fire.forEach(f=>{const x=(f.x||((f.ph*13)%1))*W+Math.sin(t*f.sp+f.ph)*40*U;const y=f.y*H+Math.cos(t*f.sp*.8+f.ph)*30*U;const a=.4+.6*Math.max(0,Math.sin(t*2*f.sp+f.ph));const g=c.createRadialGradient(x,y,0,x,y,14*U);g.addColorStop(0,`rgba(230,255,140,${a})`);g.addColorStop(1,'rgba(230,255,140,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,14*U,0,7);c.fill()});c.restore()}
     if(fx==='butterflies'){PART.bfly.forEach(b=>{const tt=t*b.sp+b.ph;const x=W*(.5+Math.sin(tt*2)*b.ax);const y=H*(b.cy+Math.sin(tt*3.1)*b.ay*.5);const fl=Math.abs(Math.sin(t*14+b.ph));const col=[th.a,th.s,'#ffffff'][b.col];c.save();c.translate(x,y);c.rotate(Math.cos(tt*2)*.4);c.fillStyle=col;
       [-1,1].forEach(sd=>{c.save();c.scale(sd*(.25+fl*.75),1);c.beginPath();c.ellipse(10*U,-6*U,12*U,9*U,-.5,0,7);c.ellipse(8*U,7*U,8*U,6*U,.5,0,7);c.fill();c.restore()});c.fillStyle='#333';c.fillRect(-1.5*U,-9*U,3*U,18*U);c.restore()})}
+    if(fx==='hearts'){PART.bokeh.forEach((b,k)=>{const y=((b.y-t*b.spd*2.5)%1+1)%1*H;const x=b.x*W+Math.sin(t*.9+b.ph)*30*U;drawHeart(x,y,(14+b.r*.3)*U,k%3?'rgba(255,143,163,.8)':'rgba(255,255,255,.75)')})}
     if(fx==='rain'){c.save();c.strokeStyle='rgba(220,240,255,.55)';c.lineWidth=2*U;c.beginPath();PART.rain.forEach(d=>{const y=((d.y+t*d.sp)%1)*H;const x=d.x*W-y*.15;c.moveTo(x,y);c.lineTo(x-d.l*H*.15,y+d.l*H)});c.stroke();c.restore()}
   });
 }
@@ -1063,16 +3466,34 @@ function drawFrame(i,t,lt,th){
     c.fillStyle=th.s;rr(px+16*U,py+16*U,98*U,98*U,14*U);c.fill();for(let k=0;k<5;k++){const hh=(14+Math.abs(Math.sin(t*6+k))*40)*U;c.fillStyle=th.d;c.fillRect(px+30*U+k*16*U,py+65*U-hh/2,10*U,hh)}
     c.fillStyle='#fff';c.font=`800 ${28*U}px ${FH}`;c.textAlign='left';c.fillText((sc.caption||'').slice(0,30),px+130*U,py+42*U);c.font=`600 ${19*U}px ${FB}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText((d.mc||'')+' · '+(d.ten||'Playlist xanh'),px+130*U,py+72*U);
     const it=S.tl.items[i];const pr=clamp(lt/it.dur,0,1);c.fillStyle='rgba(255,255,255,.3)';rr(px+130*U,py+96*U,pw-160*U,6*U,3*U);c.fill();c.fillStyle=th.s;rr(px+130*U,py+96*U,(pw-160*U)*pr,6*U,3*U);c.fill();c.beginPath();c.arc(px+130*U+(pw-160*U)*pr,py+99*U,9*U,0,7);c.fill()}
+  if(fr==='heart'&&sc.badge){const p=E.back(clamp((lt-.05)/.5,0,1));const y0=H*(H>W?.05:.07);c.save();c.translate(30*U,y0);c.scale(p,p);c.fillStyle='#ff6b8b';rr(0,-6*U,250*U,58*U,29*U);c.fill();drawHeart(32*U,6*U,30*U,'#fff');c.fillStyle='#fff';c.font=`800 ${26*U}px ${FH}`;c.textAlign='left';c.fillText('TIÊU CHÍ #'+sc.badge,62*U,24*U);c.restore()}
+  if(fr==='treasure'){const nb=S.scenes.filter(s=>s.kind==='body').length;const y0=H*(H>W?.055:.07);
+    c.save();c.fillStyle='#f3e2b3';c.strokeStyle='#8a5a2b';c.lineWidth=3*U;rr(30*U,y0-26*U,262*U,56*U,10*U);c.fill();c.stroke();
+    c.save();c.translate(62*U,y0+2*U);c.rotate(Math.sin(t*1.7)*.6);c.fillStyle='#c0392b';c.beginPath();c.moveTo(0,-18*U);c.lineTo(6*U,0);c.lineTo(-6*U,0);c.fill();c.fillStyle='#2c3e50';c.beginPath();c.moveTo(0,18*U);c.lineTo(6*U,0);c.lineTo(-6*U,0);c.fill();c.restore();
+    c.fillStyle='#5b3a1a';c.font=`800 ${24*U}px ${FH}`;c.textAlign='left';c.fillText(`MANH MỐI ${sc.badge||''}/${nb}`,88*U,y0+3*U);c.restore();
+    const py=H*.94,px0=40*U,px1=W-70*U;c.save();c.setLineDash([10*U,10*U]);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=4*U;c.beginPath();for(let x=px0;x<=px1;x+=8*U){const yy=py+Math.sin(x/(50*U))*8*U;x===px0?c.moveTo(x,yy):c.lineTo(x,yy)}c.stroke();c.restore();
+    c.save();c.strokeStyle='#e63946';c.lineWidth=7*U;c.lineCap='round';c.beginPath();c.moveTo(px1+6*U,py-16*U);c.lineTo(px1+34*U,py+12*U);c.moveTo(px1+34*U,py-16*U);c.lineTo(px1+6*U,py+12*U);c.stroke();c.restore();
+    const k=+sc.badge||1;const prog=clamp((k-1+clamp(lt/S.tl.items[i].dur,0,1))/Math.max(1,nb),0,1);const mx=px0+(px1-px0)*prog;drawPin(mx,py+Math.sin(mx/(50*U))*8*U-4*U,14*U,th.a)}
+  if(fr==='quiz'){const y0=H*(H>W?.055:.07);if(sc.badge){c.fillStyle=th.a;rr(30*U,y0-24*U,150*U,50*U,25*U);c.fill();c.fillStyle='#fff';c.font=`800 ${26*U}px ${FH}`;c.textAlign='center';c.fillText('CÂU '+sc.badge,105*U,y0+2*U)}
+    if(sc.quiz){const rem=clamp(1-(lt-.3)/1.6,0,1);const rx=W-70*U;c.lineWidth=8*U;c.strokeStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(rx,y0+4*U,30*U,0,7);c.stroke();c.strokeStyle=rem>0?th.s:'#22c55e';c.beginPath();c.arc(rx,y0+4*U,30*U,-Math.PI/2,-Math.PI/2+Math.PI*2*(rem>0?rem:1));c.stroke();c.fillStyle='#fff';c.font=`800 ${26*U}px ${FH}`;c.textAlign='center';c.fillText(rem>0?String(Math.ceil(rem*3)):'✓',rx,y0+6*U)}}
   if(fr==='doc'){const bh=H>W?H*.07:H*.1;c.fillStyle='#000';c.fillRect(0,0,W,bh);c.fillRect(0,H-bh,W,bh);c.fillStyle='rgba(255,255,255,.7)';c.font=`600 ${18*U}px ${FB}`;c.textAlign='right';c.fillText('THẾ GIỚI XANH · TẬP '+(1+(S.seed%9)),W-30*U,bh/2)}
   c.restore();
 }
 function drawSubs(t,i,th){
-  if(!$('#optSubs').checked)return;const s=subAt(t);if(!s)return;
-  c.save();c.font=`700 ${34*U}px ${FB}`;const lines=wrap(s,W*.84);const lh=44*U;const fr=S.concept?.frame;
-  let by=H*(H>W?.8:.82);if(fr==='news')by=H-64*U-lines.length*lh-40*U;if(fr==='doc')by=H*(H>W?.84:.78)-lines.length*lh;if(fr==='player'&&S.scenes[i]?.kind==='body')by=H*(H>W?.62:.6)-lines.length*lh-40*U;
-  if(S.scenes[i]?.kind==='outro')by=H*.86;
-  const tw=Math.max(...lines.map(l=>c.measureText(l).width));c.fillStyle='rgba(0,0,0,.5)';rr(W/2-tw/2-22*U,by-12*U,tw+44*U,lines.length*lh+20*U,18*U);c.fill();
-  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='top';lines.forEach((l,k)=>c.fillText(l,W/2,by+k*lh));c.restore();
+  if(!$('#optSubs').checked)return;const si=subInfo(t);if(!si)return;const st=$('#subStyle')?.value||'box';
+  c.save();const big=st==='bold';c.font=big?`800 ${44*U}px ${FH}`:`700 ${34*U}px ${FB}`;const lines=wrap(si.s,W*(big?.8:.84));const lh=(big?54:44)*U;const fr=S.concept?.frame;const kind=S.scenes[i]?.kind;
+  let by=H*(H>W?.8:.82);if(fr==='news')by=H-64*U-lines.length*lh-40*U;if(fr==='doc')by=H*(H>W?.84:.78)-lines.length*lh;if(fr==='player'&&kind==='body')by=H*(H>W?.62:.6)-lines.length*lh-40*U;
+  if(fr==='treasure'&&kind==='body')by=Math.min(by,H*.9-lines.length*lh-24*U);if(kind==='outro')by=H*.86;if(kind==='map'&&W>H)by=H-18*U-lines.length*lh;if(by+lines.length*lh>H-16*U)by=H-16*U-lines.length*lh;
+  const tw=Math.max(...lines.map(l=>c.measureText(l).width));
+  if(!big){c.fillStyle='rgba(0,0,0,.5)';rr(W/2-tw/2-22*U,by-12*U,tw+44*U,lines.length*lh+20*U,18*U);c.fill()}
+  const nw=si.s.split(/\s+/).filter(Boolean).length;const nAct=st==='box'?-1:Math.min(nw,Math.floor(si.p*nw*1.06)+1);
+  c.textBaseline='top';c.textAlign='left';const sp=c.measureText(' ').width;let wi=0;
+  lines.forEach((l,k)=>{let x=W/2-c.measureText(l).width/2;const y=by+k*lh;
+    l.split(' ').forEach(w=>{const ww=c.measureText(w).width;const said=nAct<0||wi<nAct;const cur=wi===nAct-1;
+      if(big){c.save();if(cur){c.translate(x+ww/2,y+lh/2);c.scale(1.1,1.1);c.translate(-(x+ww/2),-(y+lh/2))}c.lineJoin='round';c.lineWidth=10*U;c.strokeStyle=th.d;c.strokeText(w,x,y);c.fillStyle=cur?th.s:'#fff';c.fillText(w,x,y);c.restore()}
+      else{c.fillStyle=st==='karaoke'&&said?th.s:'#fff';c.fillText(w,x,y)}
+      x+=ww+sp;wi++})});
+  c.restore();
 }
 function drawBar(t,th){
   if(!$('#optBar').checked||!S.tl)return;const n=S.scenes.length,gap=6*U,m=24*U,y=14*U,w=(W-2*m-gap*(n-1))/n;
@@ -1095,6 +3516,7 @@ function render(t){
   const cur=next&&t>tStart+TR_T/2?i+1:i;const sc=S.scenes[cur];
   drawFx(t,sc.fx||S.concept?.fx||['leaves'],th);
   drawFrame(cur,t,t-S.tl.items[cur].start,th);
+  if(sc.kind==='body'||sc.kind==='map'){const lt2=t-S.tl.items[cur].start;drawLogo(lt2,'corner');if(sc.kind==='body'&&S.concept?.cap!=='quiz')drawPromo(lt2,'body',th)}
   drawSubs(t,cur,th);drawBar(t,th);
   S.media.forEach(m=>{if(m.type==='video'&&m.el&&!activeVids.has(m.el)&&!m.el.paused)m.el.pause()});
   $('#time').textContent=fmt(t)+' / '+fmt(S.tl.total);
@@ -1105,20 +3527,23 @@ function refreshPreview(t){if(t!==undefined)previewT=t;if(S.scenes.length)buildT
 $('#seek').oninput=()=>{if(P.playing)stopPlayback();previewT=+$('#seek').value;render(previewT)};
 
 /* =================== NHẠC NỀN TỰ SÁNG TÁC =================== */
-async function generateMusic(dur,seed){
-  // Tổng hợp trực tiếp bằng JS (nhanh): đàn ukulele kiểu Karplus-Strong, marimba, bass, trống nhẹ
+async function generateMusic(dur,seed,style='vui'){
+  // Tổng hợp trực tiếp bằng JS (nhanh). 4 phong cách: vui (ukulele), lofi (đàn điện, trống swing, tiếng đĩa than), sang (piano, pad), nhietdoi (marimba, nhịp dembow)
   const sr=44100,N=Math.ceil(sr*dur);const buf=ac().createBuffer(2,N,sr);const L=buf.getChannelData(0),R=buf.getChannelData(1);
-  const r=mulberry32(seed);
-  const bpm=98+Math.floor(r()*22),bt=60/bpm,bar=bt*4;const root=[57,58,60,62,63,65][Math.floor(r()*6)];
+  const r=mulberry32(seed);const BPM={vui:[98,22],lofi:[72,14],sang:[64,14],nhietdoi:[98,14]}[style]||[98,22];
+  const bpm=BPM[0]+Math.floor(r()*BPM[1]),bt=60/bpm,bar=bt*4;const root=[57,58,60,62,63,65][Math.floor(r()*6)];
   const PROGS=[[0,7,9,5],[0,5,7,5],[9,5,0,7],[0,9,5,7],[5,7,0,9],[0,4,9,5],[0,2,5,7]];const prog=PROGS[Math.floor(r()*PROGS.length)];
   const minor=o=>[9,4,2,11].includes(o%12);const mf=n=>440*Math.pow(2,(n-69)/12);
   const cache={};
-  function pluckWave(n){const k='p'+n;if(cache[k])return cache[k];const P=Math.max(2,Math.round(sr/mf(n)));const out=new Float32Array(Math.floor(sr*.6));const rb=mulberry32(n*7919+1);
-    const line=new Float32Array(P);let prev=0;for(let i=0;i<P;i++){const x=rb()*2-1;prev=prev*.5+x*.5;line[i]=prev}
-    let idx=0;for(let i=0;i<out.length;i++){const cur=line[idx],nx=line[(idx+1)%P];line[idx]=.4985*(cur+nx);out[i]=cur;idx=(idx+1)%P}
+  function pluckWave(n){const k='uk'+n;if(cache[k])return cache[k];const Pn=Math.max(2,Math.round(sr/mf(n)));const out=new Float32Array(Math.floor(sr*.6));const rb=mulberry32(n*7919+1);
+    const line=new Float32Array(Pn);let prev=0;for(let i=0;i<Pn;i++){const x=rb()*2-1;prev=prev*.5+x*.5;line[i]=prev}
+    let idx=0;for(let i=0;i<out.length;i++){const cur=line[idx],nx=line[(idx+1)%Pn];line[idx]=.4985*(cur+nx);out[i]=cur;idx=(idx+1)%Pn}
     const fl=Math.floor(sr*.08);for(let i=0;i<fl;i++)out[out.length-1-i]*=i/fl;return cache[k]=out}
   function sineWave(key,f,len,decay,partial){if(cache[key])return cache[key];const out=new Float32Array(Math.floor(sr*len));const w=2*Math.PI*f/sr;
     for(let i=0;i<out.length;i++){const t=i/sr;out[i]=Math.sin(w*i)*Math.exp(-t*decay)*Math.min(1,i/60)+(partial?Math.sin(w*4*i)*Math.exp(-t*decay*5)*.3:0)}return cache[key]=out}
+  function keyWave(key,f,len,decay,harm,att){if(cache[key])return cache[key];const out=new Float32Array(Math.floor(sr*len));const w=2*Math.PI*f/sr;const A=Math.max(1,Math.floor(sr*att));
+    for(let i=0;i<out.length;i++){const t=i/sr;let v=0;for(let h=0;h<harm.length;h++)v+=Math.sin(w*(h+1)*i)*harm[h]*Math.exp(-t*decay*(1+h*.6));out[i]=v*Math.min(1,i/A)}
+    const fl=Math.floor(sr*.05);for(let i=0;i<fl&&i<out.length;i++)out[out.length-1-i]*=i/fl;return cache[key]=out}
   const kickW=(()=>{const out=new Float32Array(Math.floor(sr*.22));let ph=0;for(let i=0;i<out.length;i++){const t=i/sr;const f=45+95*Math.exp(-t*25);ph+=2*Math.PI*f/sr;out[i]=Math.sin(ph)*Math.exp(-t*14)}return out})();
   const noiseW=(len,dec,hp)=>{const out=new Float32Array(Math.floor(sr*len));const rn=mulberry32(len*1e5|0);let p=0;for(let i=0;i<out.length;i++){const x=rn()*2-1;const y=hp?x-p:x*.6+p*.4;p=x;out[i]=y*Math.exp(-(i/sr)*dec)}return out};
   const hatW=noiseW(.05,70,true),snapW=noiseW(.14,26,false);
@@ -1126,22 +3551,48 @@ async function generateMusic(dur,seed){
   const STRUM=[[0,1,1.5,2.5,3,3.5],[0,1,2,2.5,3.5],[0,.5,1.5,2,3],[0,1.5,2,3,3.5]];const strum=STRUM[Math.floor(r()*STRUM.length)];
   const PENTA=[0,2,4,7,9,12,14,16];const motifA=Array.from({length:8},()=>r()<.7?PENTA[Math.floor(r()*PENTA.length)]:null);const motifB=Array.from({length:8},()=>r()<.6?PENTA[Math.floor(r()*PENTA.length)]:null);
   const bars=Math.ceil(dur/bar);
-  for(let b=0;b<bars;b++){const t0=b*bar;const off=prog[b%4];const cr=root+off;const third=minor(off)?3:4;const chord=[cr+12,cr+12+third,cr+19,cr+24];
-    strum.forEach((s,k)=>{const tt=t0+s*bt;const down=k%2===0;chord.forEach((n,j)=>add(pluckWave(n),tt+(down?j:chord.length-1-j)*.012,down?.2:.13,(j-1.5)*.2))});
-    add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0,.4);if(r()<.6)add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0+bt*2,.32);
-    if(b>=2){add(kickW,t0,.5);add(kickW,t0+bt*2,.5);if(b%4===3)add(kickW,t0+bt*3.5,.35);for(let k=0;k<8;k++)add(hatW,t0+k*bt/2,k%2?.08:.13,.3);add(snapW,t0+bt,.22,-.1);add(snapW,t0+bt*3,.22,-.1)}
-    if(b>=4){const mot=(Math.floor(b/2)%2)?motifB:motifA;const oct=(Math.floor(b/8)%2)?12:0;mot.forEach((n,k)=>{if(n!==null){const nn=root+12+n+oct;add(sineWave('m'+nn,mf(nn),.8,6,true),t0+k*bt/2,.22,.25)}})}
+  for(let b=0;b<bars;b++){const t0=b*bar;const off=prog[b%4];const cr=root+off;const third=minor(off)?3:4;
+    if(style==='lofi'){
+      const sev=minor(off)?10:11;const ch=[cr,cr+third,cr+7,cr+sev].map(n=>n+12);
+      ch.forEach((n,j)=>add(keyWave('ep'+n,mf(n),2.2,1.6,[1,.35,.12],.012),t0+j*.018,.16,(j-1.5)*.25));
+      ch.slice(1).forEach((n,j)=>add(keyWave('ep'+n,mf(n),2.2,1.6,[1,.35,.12],.012),t0+bt*2.5+j*.02,.09,(j-1)*.25));
+      add(sineWave('lb'+cr,mf(cr-12),bt*2.4,1.6,false),t0,.42);add(sineWave('ls'+cr,mf(cr-12),bt*1.2,2,false),t0+bt*2.75,.3);
+      if(b>=1){add(kickW,t0,.48);add(kickW,t0+bt*2.5,.4);add(snapW,t0+bt,.2);add(snapW,t0+bt*3,.2);for(let k=0;k<8;k++)add(hatW,t0+k*bt/2+(k%2?bt*.17:0),k%2?.05:.08,.2)}
+      if(b>=2&&b%2===0){const mot=(b/2)%2?motifB:motifA;mot.forEach((n,k)=>{if(n!==null&&k%2===0){const nn=root+24+n;add(keyWave('lm'+nn,mf(nn),1.4,3,[1,.2],.004),t0+k*bt/2,.12,.3)}})}
+    }else if(style==='sang'){
+      const ch=[cr,cr+third,cr+7,cr+12,cr+12+third,cr+19];
+      add(keyWave('pad'+cr,mf(cr),bar*1.05,.25,[1,.5,.25],.5),t0,.12,-.2);add(keyWave('pad'+(cr+third),mf(cr+third),bar*1.05,.25,[1,.4],.5),t0,.09,.2);
+      for(let k=0;k<8;k++){const n=ch[k<6?k:10-k]+12;add(keyWave('pn'+n,mf(n),1.8,2.2,[1,.4,.15,.05],.003),t0+k*bt/2,.15,(k%3-1)*.3)}
+      add(keyWave('pb'+cr,mf(cr-12),bar,1.2,[1,.3],.005),t0,.34);
+      if(b>=4&&b%4===2)motifA.forEach((n,k)=>{if(n!==null){const nn=root+24+n;add(keyWave('pm'+nn,mf(nn),1.6,2.5,[1,.3,.1],.003),t0+k*bt/2,.1,.1)}});
+      if(b>=2){add(kickW,t0,.22);add(hatW,t0+bt*2,.05)}
+    }else if(style==='nhietdoi'){
+      const ch=[cr+12,cr+12+third,cr+19];
+      [.5,1.5,2.5,3.5].forEach(s=>ch.forEach((n,j)=>add(sineWave('mr'+n,mf(n),.5,8,true),t0+s*bt+j*.008,.13,(j-1)*.3)));
+      [0,1.5,2.5].forEach((s,k)=>add(sineWave('nb'+cr,mf(cr-12),bt*.9,4,false),t0+s*bt,k?.34:.42));
+      if(b>=2){for(let k=0;k<4;k++)add(kickW,t0+k*bt,.42);[.75,1.5,2.75,3.5].forEach(s=>add(snapW,t0+s*bt,.2,-.1));for(let k=0;k<16;k++)add(hatW,t0+k*bt/4,k%4===2?.1:.05,.35)}
+      if(b>=2){const mot=(Math.floor(b/2)%2)?motifB:motifA;const oct=(Math.floor(b/8)%2)?12:0;mot.forEach((n,k)=>{if(n!==null){const nn=root+12+n+oct;add(sineWave('nm'+nn,mf(nn),.6,7,true),t0+k*bt/2,.2,.25)}})}
+    }else{
+      const chord=[cr+12,cr+12+third,cr+19,cr+24];
+      strum.forEach((s,k)=>{const tt=t0+s*bt;const down=k%2===0;chord.forEach((n,j)=>add(pluckWave(n),tt+(down?j:chord.length-1-j)*.012,down?.2:.13,(j-1.5)*.2))});
+      add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0,.4);if(r()<.6)add(sineWave('b'+cr,mf(cr-12),bt*1.6,3,false),t0+bt*2,.32);
+      if(b>=2){add(kickW,t0,.5);add(kickW,t0+bt*2,.5);if(b%4===3)add(kickW,t0+bt*3.5,.35);for(let k=0;k<8;k++)add(hatW,t0+k*bt/2,k%2?.08:.13,.3);add(snapW,t0+bt,.22,-.1);add(snapW,t0+bt*3,.22,-.1)}
+      if(b>=4){const mot=(Math.floor(b/2)%2)?motifB:motifA;const oct=(Math.floor(b/8)%2)?12:0;mot.forEach((n,k)=>{if(n!==null){const nn=root+12+n+oct;add(sineWave('m'+nn,mf(nn),.8,6,true),t0+k*bt/2,.22,.25)}})}
+    }
   }
+  if(style==='lofi'){const rn=mulberry32(seed^0x5bd1e995);for(let i=0;i<N;i++){const nz=(rn()*2-1)*.006;L[i]+=nz;R[i]+=nz;if(rn()<.00025){const a=(rn()-.5)*.5;for(let j=0;j<20&&i+j<N;j++){const v=a*Math.exp(-j/3);L[i+j]+=v;R[i+j]+=v}}}}
   let peak=0;for(let i=0;i<N;i++){const a=Math.abs(L[i]),b2=Math.abs(R[i]);if(a>peak)peak=a;if(b2>peak)peak=b2}
   const g=peak>0?.8/peak:1;const fi=sr*1.2,fo=sr*2.5;
   for(let i=0;i<N;i++){let e=g;if(i<fi)e*=i/fi;if(i>N-fo)e*=(N-i)/fo;L[i]=Math.tanh(L[i]*e*1.1);R[i]=Math.tanh(R[i]*e*1.1)}
   await sleep(0);return buf;
 }
+function musicStyle(){const v=$('#musicStyle')?.value||'auto';return v==='auto'?(MUSIC_BY_CONCEPT[S.concept?.id]||S.concept?.music||'vui'):v}
 async function ensureMusic(){
   const mode=$('#musicMode').value;if(mode==='none')return null;if(mode==='file')return S.musicFile;
-  const need=(S.tl?.total||20)+2;if(S.musicBuf&&S.musicBuf.duration>=need-.01&&S.musicBuf._seed===S.musicSeed&&S.musicSeed)return S.musicBuf;
+  const st=musicStyle();const need=(S.tl?.total||20)+2;
+  if(S.musicBuf&&S.musicBuf.duration>=need-.01&&S.musicBuf._seed===S.musicSeed&&S.musicBuf._style===st&&S.musicSeed)return S.musicBuf;
   if(!S.musicSeed){S.musicSeed=((Math.random()*1e9)|0)+1}
-  status('Đang sáng tác nhạc nền…');const b=await generateMusic(need,S.musicSeed);b._seed=S.musicSeed;S.musicBuf=b;status('Đã có nhạc nền mới.');$('#musicInfo').textContent='Giai điệu #'+(S.musicSeed%10000);return b;
+  status('Đang sáng tác nhạc nền…');const b=await generateMusic(need,S.musicSeed,st);b._seed=S.musicSeed;b._style=st;S.musicBuf=b;status('Đã có nhạc nền mới.');$('#musicInfo').textContent=`${MUSIC_VI[st]||st} · giai điệu #${S.musicSeed%10000}`;return b;
 }
 $('#newMusic').onclick=async()=>{S.musicSeed=((Math.random()*1e9)|0)+1;S.musicBuf=null;if(S.scenes.length){buildTimeline();await ensureMusic()}else $('#musicInfo').textContent='Giai điệu mới sẽ dùng khi xem thử'};
 $('#musicMode').onchange=()=>{if($('#musicMode').value==='file')$('#musicIn').click()};
@@ -1179,30 +3630,190 @@ function stopPlayback(ended){
 }
 $('#playBtn').onclick=async()=>{if(P.playing){stopPlayback();return}if(!S.scenes.length){generateScript();}const from=previewT>=S.tl.total-.1?0:previewT;await startPlayback(from,false)};
 function pickMime(){const list=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.4D401F,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return list.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
+function srt(){buildTimeline();let n=1,out='';const f=s=>{const ms=Math.round(s*1000);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,se=Math.floor(ms/1000)%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(se).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`};
+  S.scenes.forEach((sc,i)=>{const w=voiceWindow(i);const ch=chunksOf(sc.text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;ch.forEach(cc=>{const d=(w.e-w.s)*cc.length/tot;out+=`${n++}\n${f(acc)} --> ${f(acc+d)}\n${cc}\n\n`;acc+=d})});return out}
+$('#srtBtn').onclick=()=>{if(!S.scenes.length)return;download(slug(readInfo().ten)+'.srt',new Blob([srt()],{type:'text/plain'}))};
+$('#txtBtn').onclick=()=>{if(!S.scenes.length)return;buildTimeline();const t=`Ý tưởng: ${S.concept?.name}\n\n`+S.scenes.map((s,i)=>`[${fmt(S.tl.items[i].start)}] ${s.kind==='intro'?'MỞ ĐẦU':s.kind==='outro'?'KẾT':s.kind==='map'?'KẾT NỐI':'CẢNH '+i} | ${s.caption}\n${s.text}`).join('\n\n');download(slug(readInfo().ten)+'-kich-ban.txt',new Blob([t],{type:'text/plain'}))};
+
+/* =================== v2: KẾT NỐI VỊ TRÍ =================== */
+function parseKN(s){return String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)\s*[–—\-:|]\s*([^–—\-:|]*\d[^–—\-:|]*)$/);return m?{name:m[1].trim(),time:m[2].trim()}:{name:l,time:''}}).filter(x=>x.name).slice(0,6)}
+function knSpeech(kn){return kn.map((x,i)=>x.time?(i===0?`chỉ ${x.time} là tới ${x.name}`:`${x.time} tới ${x.name}`):`gần ${x.name}`).join(', ')}
+const MAP_T=['Từ {ten}, {knlist}. Đi đâu cũng gần xịt {end}!','Vị trí thì khỏi bàn nha: {knlist}, tiện ơi là tiện.','Ở {ten} mà muốn đi chơi hả? {knlist}, dễ dàng luôn {end}.','Kết nối siêu tiện nè: {knlist}. Sống xanh mà vẫn gần phố {end}.'];
+const MAP_CAPS=['Kết nối siêu tiện','Đi đâu cũng gần','Vị trí vàng','Bản đồ kết nối'];
+const MUSIC_BY_CONCEPT={'ban-tin':'nhietdoi','top':'nhietdoi','vlog':'nhietdoi','la-thu':'sang','tai-lieu':'sang','playlist':'lofi','tan-lam':'lofi','hai-mua':'lofi'};
+const MUSIC_VI={vui:'Vui tươi',lofi:'Chill lofi',sang:'Sang trọng',nhietdoi:'Nhiệt đới'};
+function drawPin(x,y,r,col){c.save();c.translate(x,y);c.fillStyle=col;c.beginPath();c.arc(0,-r*1.2,r,Math.PI*.85,Math.PI*2.15);c.lineTo(0,0);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,-r*1.2,r*.42,0,7);c.fill();c.restore()}
+function drawHeart(x,y,s,col){c.save();c.fillStyle=col;c.beginPath();c.moveTo(x,y+s/4);c.bezierCurveTo(x,y,x-s/2,y,x-s/2,y+s/4);c.bezierCurveTo(x-s/2,y+s/2,x,y+s*.75,x,y+s);c.bezierCurveTo(x,y+s*.75,x+s/2,y+s/2,x+s/2,y+s/4);c.bezierCurveTo(x+s/2,y,x,y,x,y+s/4);c.fill();c.restore()}
+function drawMapScene(sc,lt,p,m,th){
+  const d=INFO;const kn=d.kn.length?d.kn:[{name:'Trung tâm thành phố',time:''}];
+  if(m){drawMedia(m,p,sc.motion||'zoomIn',0,0,W,H);c.fillStyle=th.d+'c8';c.fillRect(0,0,W,H)}else bgGradient(th,lt);
+  c.save();c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=2*U;const gs=64*U;for(let x=(lt*6*U)%gs;x<W;x+=gs){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=gs){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.restore();
+  drawCaption(sc,lt,th);
+  const portrait=H>W;const x0=portrait?W*.14:W*.27;const y0=H*(portrait?.34:.43);const y1=H*(portrait?.74:.8);const n=kn.length;const step=(y1-y0)/n;
+  const ys=kn.map((_,i)=>y0+step*(i+.8));
+  const lp=E.inOut(clamp((lt-.4)/(.5+n*.45),0,1));
+  c.save();c.setLineDash([16*U,12*U]);c.lineDashOffset=-lt*30*U;c.strokeStyle=th.s;c.lineWidth=7*U;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+(ys[n-1]-y0)*lp);c.stroke();c.restore();
+  const hp=E.back(clamp((lt-.1)/.5,0,1));if(hp>0){c.save();c.translate(x0,y0);c.scale(hp,hp);drawPin(0,0,30*U,th.a);c.restore()}
+  c.save();c.globalAlpha*=clamp((lt-.3)/.4,0,1);c.font=`800 ${36*U}px ${FH}`;c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=10*U;c.fillText(wrap(d.ten||'Dự án',W*.7)[0]||'',x0+44*U,y0-36*U);c.restore();
+  kn.forEach((k,i)=>{const a=.6+i*.45;const pp=E.back(clamp((lt-a)/.45,0,1));if(pp<=0)return;const y=ys[i];
+    c.save();c.fillStyle='#fff';c.beginPath();c.arc(x0,y,13*U*pp,0,7);c.fill();c.fillStyle=th.p;c.beginPath();c.arc(x0,y,7*U*pp,0,7);c.fill();
+    const cw=W*(portrait?.74:.52),chh=Math.min(step*.82,92*U),cxx=x0+38*U;c.globalAlpha*=clamp((lt-a)/.3,0,1);c.translate((1-E.out(clamp((lt-a)/.45,0,1)))*W*.3,0);
+    c.fillStyle='rgba(255,255,255,.94)';rr(cxx,y-chh/2,cw,chh,Math.min(chh/2,30*U));c.fill();
+    let tw=0;if(k.time){c.font=`800 ${24*U}px ${FH}`;tw=Math.max(110*U,c.measureText(k.time).width+30*U);c.fillStyle=th.a;rr(cxx+cw-tw-10*U,y-22*U,tw,44*U,22*U);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(k.time,cxx+cw-10*U-tw/2,y+1*U)}
+    c.fillStyle=th.d;c.font=`700 ${Math.min(28*U,chh*.38)}px ${FB}`;c.textAlign='left';c.textBaseline='middle';let nm=k.name;const maxw=cw-tw-44*U;while(c.measureText(nm).width>maxw&&nm.length>4)nm=nm.slice(0,-2);if(nm!==k.name)nm=nm.trimEnd()+'…';c.fillText(nm,cxx+22*U,y+1*U);
+    c.restore()});
+}
+
+/* =================== v2: THƯƠNG HIỆU (logo, QR, sticker ưu đãi) =================== */
+let LOGO=null,LOGO_URL=null;
+function setLogo(url,persist){LOGO_URL=url||null;if(!url){LOGO=null;$('#logoInfo').textContent='';try{localStorage.removeItem('nx_logo')}catch(e){}refreshPreview();return}
+  const im=new Image();im.onload=()=>{LOGO=im;$('#logoInfo').textContent='Đã có logo ✓';refreshPreview()};im.src=url;if(persist){try{localStorage.setItem('nx_logo',url)}catch(e){}}}
+$('#logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,512/Math.max(im.naturalWidth,im.naturalHeight));const cc=document.createElement('canvas');cc.width=Math.max(1,Math.round(im.naturalWidth*s));cc.height=Math.max(1,Math.round(im.naturalHeight*s));cc.getContext('2d').drawImage(im,0,0,cc.width,cc.height);setLogo(cc.toDataURL('image/png'),true);URL.revokeObjectURL(im.src)};im.onerror=()=>alert('Không đọc được file logo.');im.src=URL.createObjectURL(f);e.target.value=''};
+$('#logoClr').onclick=()=>setLogo(null);
+try{const lu=localStorage.getItem('nx_logo');if(lu)setLogo(lu,false)}catch(e){}
+function drawLogo(lt,mode){
+  if(!LOGO||!LOGO.naturalWidth)return;const big=mode==='big'||mode==='cover';const maxW=(big?260:140)*U,maxH=(big?110:60)*U;
+  const s=Math.min(maxW/LOGO.naturalWidth,maxH/LOGO.naturalHeight);const w=LOGO.naturalWidth*s,h=LOGO.naturalHeight*s;const pad=10*U;let x,y;
+  if(big){x=W/2-w/2;y=(mode==='cover'?56:50)*U}
+  else{const pos=mode==='tl'?'tl':($('#logoPos').value||'tr');const mx=26*U,my=36*U;x=pos[1]==='r'?W-w-mx-pad:mx+pad;
+    y=pos[0]==='t'?my+pad:H-h-my-pad;
+    if(pos[0]==='t'&&mode!=='tl'&&['news','rec','quiz','clock','heart','treasure','doc'].includes(S.concept?.frame))y+=66*U;
+    if(pos[0]==='b'&&['news','treasure','doc'].includes(S.concept?.frame))y-=70*U}
+  c.save();c.globalAlpha*=big?clamp(lt/.6,0,1):.92;c.fillStyle='rgba(255,255,255,.9)';rr(x-pad,y-pad,w+2*pad,h+2*pad,12*U);c.fill();c.drawImage(LOGO,x,y,w,h);c.restore();
+}
+function drawPromo(lt,mode,th){
+  const txt=($('#promo').value||'').trim();if(!txt)return;const p=E.back(clamp((lt-.5)/.5,0,1));if(p<=0)return;
+  const portrait=H>W;const R=(mode==='cover'?120:92)*U;let x,y;
+  if(mode==='outro'){x=W-R-(portrait?20:24)*U;y=H*(portrait?.15:.17)}
+  else if(mode==='cover'){x=W-R-30*U;y=H*(portrait?.3:.32)}
+  else{x=W-R-24*U;y=H*(portrait?.6:.52);const fr=S.concept?.frame;if(fr==='player')y=H*(portrait?.45:.4);if(fr==='countdown')y=H*(portrait?.5:.66)}
+  const pul=1+Math.sin(lt*4)*.035;
+  c.save();c.translate(x,y);c.rotate(-.14+Math.sin(lt*1.5)*.03);c.scale(p*pul,p*pul);
+  c.beginPath();for(let k=0;k<32;k++){const a=k/32*Math.PI*2;const rr2=k%2?R*.86:R;c.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}c.closePath();
+  c.fillStyle=th.a;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14*U;c.fill();c.shadowColor='transparent';c.strokeStyle='#fff';c.lineWidth=3*U;c.beginPath();c.arc(0,0,R*.74,0,7);c.stroke();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';let fs=26*U*(R/(92*U));c.font=`800 ${fs}px ${FH}`;let lines=wrap(txt,R*1.3);
+  while(lines.length>3&&fs>14*U){fs-=2*U;c.font=`800 ${fs}px ${FH}`;lines=wrap(txt,R*1.35)}
+  lines=lines.slice(0,4);const lh=fs*1.05;lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*lh));c.restore();
+}
+let QRC={k:null,m:null};
+function qrMat(link){if(QRC.k===link)return QRC.m;let m=null;try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(link,'Byte');q.make();const n=q.getModuleCount();m={n,d:[]};for(let r=0;r<n;r++)for(let k=0;k<n;k++)m.d.push(q.isDark(r,k))}catch(e){m=null}QRC={k:link,m};return m}
+function drawQR(x,y,size,lt,th){
+  const link=($('#qrLink').value||'').trim();if(!link)return;const m=qrMat(link);if(!m)return;const p=E.back(clamp((lt-.9)/.5,0,1));if(p<=0)return;const pad=size*.08;
+  c.save();c.translate(x+size/2,y+size/2);c.scale(p,p);c.translate(-size/2,-size/2);
+  c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14*U;rr(-pad,-pad,size+2*pad,size+2*pad+34*U,14*U);c.fill();c.shadowColor='transparent';
+  const cs=size/m.n;c.fillStyle='#0b1f18';for(let r=0;r<m.n;r++)for(let k=0;k<m.n;k++)if(m.d[r*m.n+k])c.fillRect(k*cs,r*cs,cs+.6,cs+.6);
+  c.fillStyle=th.d;c.font=`700 ${19*U}px ${FB}`;c.textAlign='center';c.textBaseline='middle';c.fillText('Quét để xem chi tiết',size/2,size+pad+14*U);c.restore();
+}
+
+/* =================== v2: ẢNH BÌA =================== */
+function drawCover(){
+  setSize();INFO=readInfo();const th=theme();const d=INFO;const m=S.media.find(x=>x.ok);
+  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+  if(m)drawMedia(m,.5,'zoomIn',0,0,W,H);else bgGradient(th,0);
+  const g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,th.d+'f2');c.fillStyle=g;c.fillRect(0,0,W,H);
+  drawVine(-10*U,H*.1,.35,W*.55,1,th,false);drawVine(W+10*U,H*.95,Math.PI+.35,W*.55,1,th,true);
+  const portrait=H>W;const hook=(S.scenes[0]?.caption)||d.slogan||'Sống xanh giữa phố';
+  c.textAlign='center';c.textBaseline='middle';c.font=`800 ${44*U}px ${FH}`;const hl=wrap(hook,W*.8).slice(0,2);const hy=H*(portrait?.5:.36);
+  hl.forEach((l,i)=>{const tw=c.measureText(l).width;c.fillStyle=th.s;rr(W/2-tw/2-24*U,hy+i*62*U-31*U,tw+48*U,62*U,16*U);c.fill();c.fillStyle=th.d;c.fillText(l,W/2,hy+i*62*U+2*U)});
+  c.font=`800 ${(portrait?96:80)*U}px ${FH}`;c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=20*U;
+  const tl=wrap((d.ten||'Ngôi nhà xanh').toUpperCase(),W*.88).slice(0,3);const ty=hy+hl.length*62*U+60*U;tl.forEach((l,i)=>c.fillText(l,W/2,ty+i*(portrait?96:80)*U));c.shadowColor='transparent';
+  const iy=ty+tl.length*(portrait?96:80)*U;c.font=`700 ${30*U}px ${FB}`;c.fillStyle='#fff';[d.vitri,d.hotline?('Hotline '+d.hotline):''].filter(Boolean).forEach((l,i)=>c.fillText(wrap(l,W*.9)[0],W/2,iy+i*44*U));
+  c.restore();drawLogo(5,'cover');drawPromo(5,'cover',th);
+}
+$('#coverBtn').onclick=()=>{if(P.playing)stopPlayback();drawCover();try{cv.toBlob(b=>{if(b)download(slug(readInfo().ten)+'-anh-bia.png',b);setTimeout(()=>refreshPreview(),300)},'image/png')}catch(e){alert('Không xuất được ảnh bìa: có ảnh từ link bị chặn (CORS). Hãy tải ảnh về máy rồi kéo thả vào.');refreshPreview()}};
+
+/* =================== v2: QUẢN LÝ CẢNH =================== */
+function renumberBadges(){const c0=S.concept;if(!c0)return;const bodies=S.scenes.filter(s=>s.kind==='body');bodies.forEach((s,i)=>{if(c0.frame==='countdown')s.badge=String(bodies.length-i);else if(c0.badgeK)s.badge=String(i+1)})}
+$('#addScene').onclick=()=>{
+  if(!S.scenes.length)return generateScript();const d=readInfo();const rnd=mulberry32((Date.now()^(Math.random()*1e9))>>>0);const cx={d,rnd,ai:Math.floor(rnd()*7)};
+  const media=S.media.filter(m=>m.ok);const used=new Set(S.scenes.map(s=>s.mediaId));const mm=media.find(x=>!used.has(x.id))||media[Math.floor(rnd()*media.length)];
+  const oi=S.scenes.findIndex(s=>s.kind==='outro');const conc=S.concept||CONCEPTS[0];
+  S.scenes.splice(oi<0?S.scenes.length:oi,0,{id:uid(),kind:'body',mediaId:mm?.id||null,caption:fill(pick(EXTRA_CAPS,rnd),cx),text:fill(pickFresh(EXTRAS,rnd),cx),badge:'',fx:null,tint:'',color:'',motion:conc.shake?'shake':pick(MOTIONS,rnd),transition:pick(conc.tr,rnd)});
+  renumberBadges();saveMem();renderScenes();refreshPreview();status('Đã thêm một cảnh trước cảnh kết. Bạn sửa chữ và lời thoại cho cảnh mới nha.');
+};
+
+/* =================== v2: LƯU / MỞ DỰ ÁN =================== */
+const PROJ_IDS=['f_ten','f_vitri','f_dt','f_pn','f_gia','f_hotline','f_cdt','f_mc','f_ti','f_slogan','f_kn','aspect','quality','theme','logoPos','qrLink','promo','pace','subStyle','musicStyle','musicMode','musicVol','voiceVol'];
+const PROJ_CHECKS=['optSubs','optFx','optBar','optMap'];
+function projectData(withLogo=true){const media=S.media.filter(m=>m.ok);return {app:'nha-xanh-studio',v:2,savedAt:new Date().toISOString(),
+  fields:Object.fromEntries(PROJ_IDS.map(id=>[id,$('#'+id)?$('#'+id).value:''])),checks:Object.fromEntries(PROJ_CHECKS.map(id=>[id,!!$('#'+id)?.checked])),
+  concept:S.concept?.id||null,seed:S.seed,musicSeed:S.musicSeed,logo:withLogo?LOGO_URL:null,
+  media:S.media.map(m=>({name:m.name,type:m.type,url:m.orig||null})),
+  scenes:S.scenes.map(sc=>({kind:sc.kind,media:media.findIndex(m=>m.id===sc.mediaId),mediaName:getMedia(sc.mediaId)?.name||sc._mn||null,caption:sc.caption,text:sc.text,badge:sc.badge||'',fx:sc.fx||null,tint:sc.tint||'',color:sc.color||'',quiz:sc.quiz,motion:sc.motion,transition:sc.transition,durOverride:sc.durOverride||0}))}}
+function relinkMedia(){const ok=S.media.filter(m=>m.ok);let ch=false;S.scenes.forEach(sc=>{if(sc.mediaId&&getMedia(sc.mediaId))return;if(sc._mn){const f=ok.find(m=>m.name===sc._mn);if(f){sc.mediaId=f.id;ch=true;return}}if(sc._mi>=0&&ok[sc._mi]){sc.mediaId=ok[sc._mi].id;ch=true}});return ch}
+function loadProject(p){
+  if(!p||p.app!=='nha-xanh-studio')return alert('File này không phải dự án Nhà Xanh Studio.');
+  if(P.playing)stopPlayback();
+  Object.entries(p.fields||{}).forEach(([id,v])=>{const el=$('#'+id);if(el){el.value=v;try{localStorage.setItem('nx_'+id,v)}catch(e){}}});
+  Object.entries(p.checks||{}).forEach(([id,v])=>{const el=$('#'+id);if(el)el.checked=v});
+  if(p.logo)setLogo(p.logo,true);
+  S.concept=CONCEPTS.find(x=>x.id===p.concept)||S.concept;S.seed=p.seed||S.seed;S.musicSeed=p.musicSeed||0;S.musicBuf=null;
+  const have=new Set(S.media.map(m=>m.orig).filter(Boolean));(p.media||[]).forEach(m=>{if(m.url&&!have.has(m.url))addUrl(m.url)});
+  S.scenes=(p.scenes||[]).map(s=>({id:uid(),kind:s.kind,mediaId:null,_mi:s.media,_mn:s.mediaName,caption:s.caption||'',text:s.text||'',badge:s.badge||'',fx:s.fx||null,tint:s.tint||'',color:s.color||'',quiz:s.quiz,motion:s.motion||'zoomIn',transition:s.transition||'fade',durOverride:s.durOverride||0}));
+  relinkMedia();initParticles();renderConcepts();renderScenes();refreshPreview(0);
+  const missing=(p.media||[]).filter(m=>!m.url).length;
+  status(`Đã mở dự án: ${S.scenes.length} cảnh.`+(missing?` Hãy kéo thả lại ${missing} file ảnh/video từ máy, công cụ tự gắn vào đúng cảnh theo tên file.`:'')+' Giọng đọc đã thu không lưu trong file dự án.');
+}
+let saveT=0;
+function saveSessionSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!S.scenes.length)return;try{localStorage.setItem('nx_session',JSON.stringify(projectData(false)))}catch(e){}},600)}
+$('#saveProj').onclick=()=>{if(!S.scenes.length)return alert('Chưa có kịch bản để lưu.');download(slug(readInfo().ten)+'-du-an.json',new Blob([JSON.stringify(projectData(true),null,1)],{type:'application/json'}));status('Đã lưu file dự án. Lần sau bấm 📂 Mở dự án để làm tiếp.')};
+$('#openProj').onclick=()=>$('#projIn').click();
+$('#projIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{loadProject(JSON.parse(await f.text()))}catch(er){alert('Không đọc được file dự án: '+er.message)}e.target.value=''};
+$('#restoreProj').onclick=()=>{try{loadProject(JSON.parse(localStorage.getItem('nx_session')))}catch(e){alert('Không mở lại được dự án gần nhất.')}};
+try{const ss=JSON.parse(localStorage.getItem('nx_session')||'null');if(ss&&ss.scenes&&ss.scenes.length){const b=$('#restoreProj');b.style.display='';b.textContent=`↩ Mở lại dự án gần nhất (${ss.fields?.f_ten||'chưa đặt tên'}, ${new Date(ss.savedAt).toLocaleString('vi-VN')})`}}catch(e){}
+
+/* =================== v2: XUẤT VIDEO (một bản / nhiều bản) =================== */
+function recordVideo(){return new Promise(async(resolve,reject)=>{
+  const A=ac();let stream;try{stream=cv.captureStream(30)}catch(e){reject(new Error('Không thể ghi video: có ảnh hoặc video từ link bị chặn bảo mật (CORS). Hãy tải file đó về máy rồi kéo thả vào.'));return}
+  buildTimeline();await ensureMusic();
+  P.recDest=A.createMediaStreamDestination();
+  const ms=new MediaStream([...stream.getVideoTracks(),...P.recDest.stream.getAudioTracks()]);
+  const mime=pickMime();const q=+$('#quality').value;
+  let rec;try{rec=new MediaRecorder(ms,mime?{mimeType:mime,videoBitsPerSecond:q>=1080?9e6:5e6,audioBitsPerSecond:192000}:undefined)}catch(e){rec=new MediaRecorder(ms)}
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
+    const name=`${slug(readInfo().ten)}-${S.concept?.id||'video'}-${new Date().toISOString().slice(0,10)}-${String(S.seed%1000).padStart(3,'0')}.${ext}`;P.recDest=null;
+    resolve({blob,name,ext,dur:S.tl.total,concept:S.concept?S.concept.emoji+' '+S.concept.name:''})};
+  P.onEnd=()=>setTimeout(()=>rec.state!=='inactive'&&rec.stop(),400);
+  previewT=0;render(0);rec.start(500);await startPlayback(0,true);
+})}
+function showResults(list){
+  $('#dl').innerHTML='✅ Xong! '+list.map(r=>{const url=URL.createObjectURL(r.blob);r.url=url;return `<div style="margin-top:6px"><a href="${url}" download="${r.name}">⬇ ${esc(r.name)}</a> <small>(${r.concept}, ${fmt(r.dur)}, ${(r.blob.size/1048576).toFixed(1)} MB)</small></div>`}).join('')+
+    `<video src="${list[list.length-1].url}" controls style="width:100%;margin-top:8px;border-radius:10px;max-height:300px"></video>`;
+}
+function setExportBusy(b){['exportBtn','batchBtn','coverBtn'].forEach(id=>{const el=$('#'+id);if(el)el.disabled=b});$('#exportBtn').textContent=b?'⏺ Đang ghi…':'🎬 Xuất video'}
 $('#exportBtn').onclick=async()=>{
   if(P.playing)stopPlayback();if(!S.scenes.length)return alert('Tạo kịch bản trước nha (tab ③).');
   if(!window.MediaRecorder||!cv.captureStream)return alert('Trình duyệt chưa hỗ trợ xuất video. Hãy dùng Chrome, Edge hoặc Firefox bản mới.');
   const hasVoice=S.fullVoice||S.scenes.some(s=>s.voice);
   if(!hasVoice&&!confirm('Chưa có giọng đọc nào được thu hoặc tạo (giọng trình duyệt không ghi được vào file video).\n\nVẫn xuất video chỉ có nhạc nền và phụ đề?'))return;
   const missing=S.scenes.filter(s=>!s.voice).length;if(hasVoice&&!S.fullVoice&&missing&&!confirm(`Có ${missing} cảnh chưa có giọng đọc. Vẫn xuất?`))return;
-  const A=ac();let stream;try{stream=cv.captureStream(30)}catch(e){return alert('Không thể ghi video: có ảnh hoặc video từ link bị chặn bảo mật (CORS). Hãy tải file đó về máy rồi kéo thả vào.\n\n'+e.message)}
-  P.recDest=A.createMediaStreamDestination();
-  const ms=new MediaStream([...stream.getVideoTracks(),...P.recDest.stream.getAudioTracks()]);
-  const mime=pickMime();const q=+$('#quality').value;
-  let rec;try{rec=new MediaRecorder(ms,mime?{mimeType:mime,videoBitsPerSecond:q>=1080?9e6:5e6,audioBitsPerSecond:192000}:undefined)}catch(e){rec=new MediaRecorder(ms)}
-  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const btn=$('#exportBtn');btn.disabled=true;btn.textContent='⏺ Đang ghi…';status('Đang dựng video theo thời gian thực, đừng chuyển tab nha…');
-  rec.onstop=()=>{const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
-    const name=`${slug(readInfo().ten)}-${S.concept?.id||'video'}-${new Date().toISOString().slice(0,10)}.${ext}`;const url=URL.createObjectURL(blob);
-    $('#dl').innerHTML=`✅ Xong! <a href="${url}" download="${name}">⬇ Tải ${name}</a> (${(blob.size/1048576).toFixed(1)} MB)<br><video src="${url}" controls style="width:100%;margin-top:8px;border-radius:10px;max-height:300px"></video>`;
-    btn.disabled=false;btn.textContent='🎬 Xuất video';status(`Đã xuất ${ext.toUpperCase()} ${fmt(S.tl.total)}.`);P.recDest=null};
-  P.onEnd=()=>setTimeout(()=>rec.state!=='inactive'&&rec.stop(),400);
-  previewT=0;render(0);rec.start(500);await startPlayback(0,true);
+  setExportBusy(true);status('Đang dựng video theo thời gian thực, đừng chuyển tab nha…');
+  try{const r=await recordVideo();showResults([r]);status(`Đã xuất ${r.ext.toUpperCase()} ${fmt(r.dur)}.`)}catch(e){alert(e.message);status('Xuất video lỗi.')}finally{setExportBusy(false)}
 };
-function srt(){buildTimeline();let n=1,out='';const f=s=>{const ms=Math.round(s*1000);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,se=Math.floor(ms/1000)%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(se).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`};
-  S.scenes.forEach((sc,i)=>{const w=voiceWindow(i);const ch=chunksOf(sc.text);const tot=ch.reduce((a,b)=>a+b.length,0);let acc=w.s;ch.forEach(cc=>{const d=(w.e-w.s)*cc.length/tot;out+=`${n++}\n${f(acc)} --> ${f(acc+d)}\n${cc}\n\n`;acc+=d})});return out}
-$('#srtBtn').onclick=()=>{if(!S.scenes.length)return;download(slug(readInfo().ten)+'.srt',new Blob([srt()],{type:'text/plain'}))};
-$('#txtBtn').onclick=()=>{if(!S.scenes.length)return;buildTimeline();const t=`Ý tưởng: ${S.concept?.name}\n\n`+S.scenes.map((s,i)=>`[${fmt(S.tl.items[i].start)}] ${s.kind==='intro'?'MỞ ĐẦU':s.kind==='outro'?'KẾT':'CẢNH '+i} | ${s.caption}\n${s.text}`).join('\n\n');download(slug(readInfo().ten)+'-kich-ban.txt',new Blob([t],{type:'text/plain'}))};
+$('#batchBtn').onclick=async()=>{
+  if(P.playing)stopPlayback();if(!window.MediaRecorder||!cv.captureStream)return alert('Trình duyệt chưa hỗ trợ xuất video.');
+  const n=+$('#batchN').value||3,auto=$('#batchTts').checked;
+  if(!confirm(`Công cụ sẽ tự tạo và xuất ${n} video, mỗi video một ý tưởng, câu thoại và giai điệu khác nhau (mất khoảng ${n} lần thời lượng video).`+(auto?'':'\n\nCác kịch bản mới chưa có giọng đọc, nên video chỉ có nhạc nền và phụ đề. Tick "Tự tạo giọng FPT.AI" nếu muốn có giọng.')+'\n\nTiếp tục?'))return;
+  setExportBusy(true);const out=[];
+  try{for(let k=0;k<n;k++){generateScript();if(auto){status(`Bản ${k+1}/${n}: đang tạo giọng đọc…`);await ttsMissing(true)}
+      status(`Đang xuất bản ${k+1}/${n}: ${S.concept.emoji} ${S.concept.name}… (giữ tab mở nha)`);out.push(await recordVideo());showResults(out)}
+    status(`Đã xuất ${out.length} phiên bản khác nhau. Dùng để chạy thử quảng cáo xem bản nào hiệu quả nhất.`)}
+  catch(e){alert(e.message);status(`Dừng ở bản ${out.length+1}.`)}finally{setExportBusy(false)}
+};
+async function ttsMissing(quiet){
+  let ok=0,fail=0,last='';const todo=S.scenes.filter(s=>!s.voice);
+  for(const sc of todo){status(`Đang tạo giọng ${ok+fail+1}/${todo.length}…`);try{await ttsScene(sc);ok++}catch(e){fail++;last=e.message;if(ok===0)break}}
+  renderScenes();refreshPreview();if(fail&&!quiet)alert('Tạo giọng lỗi: '+last+'\n\nNếu lỗi do CORS hoặc mạng: tạo file MP3 trên trang của nhà cung cấp rồi bấm 📁 để tải lên.');
+  status(`Tạo giọng xong: ${ok} cảnh thành công, ${fail} lỗi.`);return {ok,fail};
+}
+$('#ttsAll').onclick=async()=>{if(!S.scenes.length)return alert('Tạo kịch bản trước nha.');await ttsMissing(false)};
+
+/* ---- cập nhật xem thử khi đổi cài đặt ---- */
+['logoPos','qrLink','promo','subStyle'].forEach(id=>$('#'+id).addEventListener('input',()=>{refreshPreview();saveSessionSoon()}));
+$('#pace').addEventListener('change',()=>{if(S.scenes.length)renderScenes();refreshPreview()});
+$('#musicStyle').addEventListener('change',()=>{S.musicBuf=null;$('#musicInfo').textContent='Phong cách: '+$('#musicStyle').selectedOptions[0].text});
+$('#f_kn').addEventListener('change',()=>refreshPreview());
 
 /* =================== BẢNG REPO =================== */
 const REPOS=[
@@ -1227,7 +3838,7 @@ $('#repoTable').innerHTML='<tr><th>Repo</th><th>Nền tảng</th><th>Dùng để
 /* =================== KHỞI ĐỘNG =================== */
 renderConcepts();setSize();render(0);
 if(document.fonts)document.fonts.ready.then(()=>refreshPreview());
-window.NX={S,generateScript,render,buildTimeline,startPlayback,stopPlayback,ensureMusic,addUrl,extractInfo};
+window.NX={S,generateScript,render,buildTimeline,startPlayback,stopPlayback,ensureMusic,addUrl,extractInfo,drawCover,projectData,loadProject,recordVideo,generateMusic,setLogo};
 </script>
 </body>
 </html>
